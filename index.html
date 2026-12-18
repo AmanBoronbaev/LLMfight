@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#111916">
+<title>КАНАТ — горная станция · Biamino</title>
+<meta name="description" content="Горная станция в Тянь-Шане. Разберите здание на слои, пройдите по перрону и прокатитесь над долиной. Интерактивный архитектурный проект Biamino.">
+<meta property="og:url" content="https://amanboronbaev.github.io/LLMfight/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="КАНАТ · Biamino"><meta property="og:description" content="От несущего каркаса до полёта над долиной. Архитектура в реальном времени."><meta property="og:image" content="https://amanboronbaev.github.io/LLMfight/assets/kanat.jpg">
+<link rel="icon" href="./assets/sign.svg"><link rel="preload" href="assets/kanat.jpg" as="image" fetchpriority="high"><link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="overview" class="waiting">
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="symbol" viewBox="0 0 50 40"><path d="M1 35 18 4h8L9 35zm12 0L30 4h7L20 35zm12 0 12-22 12 22h-8l-4-8-4 8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1L21 11Q22.5 12 21 13L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.4 7M4 4v6h6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 1 1 9.5 3.4a9 9 0 0 0 11 11.1Z"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 4 10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="cab" viewBox="0 0 24 24"><path d="M2 5 22 1m-10 2v5M5 8h14l2 6-1 6H4l-1-6zM4 15h16M12 8v7"/></symbol>
+<symbol id="walkIcon" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 13 2-4 5-2 4 5 4 1M12 8l-2 7-5 6m5-7 5 2 2 6"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1 12Q12-3 23 12 12 27 1 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+<symbol id="flip" viewBox="0 0 24 24"><path d="M3 8h18l-4-4M21 16H3l4 4"/></symbol>
+</defs></svg>
+<div id="world"><div id="poster"></div><canvas id="view" aria-label="Трёхмерный макет горной станции"></canvas></div>
+<div class="veil"></div><div id="cut"></div>
+<header>
+<a class="brand" href="https://biamino.tech/" target="_blank" rel="noopener" aria-label="Biamino"><svg viewBox="0 0 50 40"><use href="#symbol"/></svg><span>BIAMINO</span></a>
+<nav class="glass" id="modes" aria-label="Режим просмотра">
+<button data-mode="overview" class="chosen"><svg><use href="#eye"/></svg>Обзор</button>
+<button data-mode="build"><svg><use href="#layers"/></svg>Сборка</button>
+<button data-mode="walk"><svg><use href="#walkIcon"/></svg>Перрон</button>
+<button data-mode="ride"><svg><use href="#cab"/></svg>Поездка</button>
+</nav>
+<div class="tools">
+<button id="night" class="glass round" aria-label="Переключить на вечер" title="День и вечер"><svg><use href="#sun"/></svg></button>
+<button id="sound" class="glass round" aria-label="Включить звук" title="Звук"><svg><use href="#muted"/></svg></button>
+<button id="snap" class="glass round desktop" aria-label="Сохранить кадр" title="Сохранить кадр"><svg><use href="#photo"/></svg></button>
+<button id="wide" class="glass round desktop" aria-label="На весь экран" title="На весь экран"><svg><use href="#full"/></svg></button>
+<button id="about" class="glass round" aria-label="О проекте и исследовании" title="О проекте и исследовании"><svg><use href="#info"/></svg></button>
+</div></header>
+<div class="orbittools glass"><button id="zoomin" aria-label="Приблизить"><svg><use href="#plus"/></svg></button><button id="zoomout" aria-label="Отдалить"><svg><use href="#minus"/></svg></button><button id="resetCam" aria-label="Исходный ракурс"><svg><use href="#reset"/></svg></button></div>
+<div id="measurements" hidden aria-hidden="true"></div>
+<div id="buildActions"><button id="focus" class="glass" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="2"/></svg><span>Крупный план</span></button>
+<button id="measure" class="glass" aria-pressed="true" title="Размеры подиума или расстояния между осями крайних опор">
+<svg viewBox="0 0 24 24"><path d="M2 15 15 2l7 7-13 13Z M5.5 11.5l2 2 M9 8l3 3 M12.5 4.5l2 2"/></svg>Размеры</button></div>
+<main>
+<section id="overview" class="ui">
+<div class="project"><p class="eyebrow"><span class="dot"></span>Тянь-Шань<span class="slash">/</span> Кыргызстан</p>
+<h1>КАНАТ</h1><p class="subtitle">Горная станция канатной дороги</p>
+<div class="buttons"><button class="action hot" id="film"><svg><use href="#play"/></svg>Кинопролёт</button><button class="action outline" id="passport">О проекте <svg><use href="#up"/></svg></button></div></div>
+<button id="profile" aria-label="Профиль трассы, начать поездку">
+<span class="micro"><span>Профиль трассы</span><svg><use href="#up"/></svg></span>
+<svg class="profileSvg" viewBox="0 0 280 70" aria-hidden="true"></svg>
+<span class="metrics"><span><strong id="length">—</strong> м пути</span><span><strong>108</strong> м перепад</span></span>
+</button>
+</section>
+<section id="build" class="ui"><div class="buildText"><p class="eyebrow" id="stepIndex">Монтаж</p><h2 id="stepTitle">Готовая станция</h2><p id="stepDesc"></p></div><div class="buildTools"><div class="buttons"><button id="explode" class="action outline"><svg><use href="#layers"/></svg><span>Разнести слои</span></button><button id="autoBuild" class="action hot" aria-label="Показать монтаж"><svg><use href="#play"/></svg><span>Собрать</span></button></div><div id="steps"></div></div></section>
+<section id="walk" class="ui"><div class="walkInfo"><p class="eyebrow">Верхняя станция</p><h2 id="walkTitle">Путь к кабине</h2><p id="walkHint">WASD или стрелки для движения · Потяни, чтобы осмотреться</p></div><button class="action hot" id="board">Пройти в кабину <svg><use href="#arrow"/></svg></button></section>
+<section id="ride" class="ui"><div class="rideName"><button class="eyebrow glass" id="rideTag" title="Сменить кабину"><span id="rideLabel">Кабина 01 · Спуск</span><svg><use href="#flip"/></svg></button><h2 id="height">2 840 м</h2><p id="remaining"></p></div><div class="rideControls"><div class="buttons" id="cams"><button data-cam="side" class="chosen">Снаружи</button><button data-cam="pov">В кабине</button><button data-cam="aerial">Сверху</button></div><div class="timeline glass"><button id="go" aria-label="Пауза"><svg><use href="#pause"/></svg></button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Положение на маршруте"><span class="num" id="runM">0 м</span><button id="reverse" aria-label="Сменить направление"><svg><use href="#flip"/></svg></button><button id="speed">1×</button></div></div></section>
+<section id="tour" class="ui"><div class="filmName"><p class="eyebrow" id="chapter"></p><h2 id="caption"></h2></div><div class="timeline glass"><button id="tourPlay" aria-label="Пауза"><svg><use href="#pause"/></svg></button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Ход кинопролёта"><span class="num" id="clock"></span><button id="leaveFilm" aria-label="Завершить кинопролёт"><svg><use href="#close"/></svg></button></div></section>
+</main>
+<div id="joystick"><i></i></div><div id="notice" role="status"></div>
+<footer><a href="research/index.html" id="researchLink">Сравнить 22 моста <svg><use href="#up"/></svg></a><span class="footerhint">Вращай мышью · Колесо для приближения</span><span>BIAMINO.TECH <i></i> 2026</span></footer>
+<div id="startwait" role="status" aria-label="Загружаем 3D"><b></b></div>
+<div id="prepare" aria-hidden="true">Загружаем 3D</div>
+<dialog id="infoPanel"><div class="dialogTop"><b>BIAMINO &nbsp; / &nbsp; КАНАТ</b><button class="round" id="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+<div class="sheet">
+<p class="eyebrow"><span class="dot"></span>Эскизный проект · 01</p><h2>Верхняя станция</h2><p>Два крыла из гнутоклеёной древесины укрывают перрон, с которого красная кабина уходит в долину. Открой «Сборку», чтобы увидеть, как несущий каркас опирается на скальный уступ.</p>
+<div class="fig"><svg id="elevation" viewBox="0 0 560 210" aria-label="Продольный профиль с отметками опор"></svg></div>
+<div class="spec"><div><strong>30 × 34 м</strong>Подиум</div><div><strong>1 020 м²</strong>Площадь подиума</div><div><strong>3</strong>Опоры линии</div><div><strong id="detailLen"></strong>По оси каната</div></div>
+<div class="calc"><div class="calcTop"><b>Время в пути</b><strong id="duration"></strong></div><label for="velocity">Скорость кабины <span id="vel"></span></label><input id="velocity" type="range" min="1" max="8" step="0.5" value="5"><p>Расчёт для постоянной скорости без разгона и остановок. Демонстрационная поездка ускорена.</p></div>
+<h3>Две кабины на одной линии</h3><p>В «Поездке» нажми на номер кабины над высотой. Камера останется на месте, и ты сможешь сравнить салон 01 от Opus с салоном 02 от Astra.</p><h3>Как создавали станцию</h3><p>Сначала 22 участника построили по одному мосту на одинаковых условиях. Затем мы разделили работу над станцией между моделями по их сильным сторонам.</p>
+<dl><dt>GPT-6.3 Astra · Codex</dt><dd>Обе станции, рельеф, кабины 02 и 03, сборка сцены</dd><dt>Claude Opus 5.5</dt><dd>Пассажирская кабина 01</dd><dt>Gemini 4 Neon</dt><dd>Основание, перрон и ограждения</dd><dt>Gemini 4 Hydrogen</dt><dd>Опоры трассы</dd><dt>Claude Fable 5.2</dt><dd>Привод станции</dd><dt>Kimi K3.1 Pro</dt><dd>Кривая каната и расчёт длины</dd></dl>
+<a class="sheetlink" href="media/KANAT.mp4" target="_blank" rel="noopener">Смотреть видео · 38 с <svg><use href="#up"/></svg></a><a class="sheetlink" href="research/index.html">Сравнить 22 моста <svg><use href="#up"/></svg></a><a class="sheetlink" href="https://github.com/AmanBoronbaev/LLMfight" target="_blank" rel="noopener">Исходный код на GitHub <svg><use href="#up"/></svg></a>
+<p class="legal">Станция, трасса и высотные отметки вымышлены. Геометрия служит для демонстрации идеи. Несущая способность, динамика и безопасность не рассчитывались.</p>
+</div></dialog>
+<div id="fallback" hidden><p id="fallText">Браузер не запустил WebGL 2. Открой альбом проекта.</p><button id="album" class="action hot">Смотреть кадры <svg><use href="#arrow"/></svg></button><a href="media/KANAT.mp4">Видео · 38 с ↗</a><a href="research/index.html">Исследование ↗</a></div>
+<noscript><div id="noscript">Для прогулки нужен JavaScript. <a href="media/KANAT.mp4">Посмотреть видео ↗</a></div></noscript>
+<script>
+/* Keep the last selected entry point while the initial scene is compiling. */
+window.addEventListener('click',function enter(e){
+  if(!document.body.classList.contains('waiting')||window.KANAT){
+    window.removeEventListener('click',enter,true);return
+  }
+  const dest=e.target.closest('#film,#profile,#modes button,#passport,#about,#night');
+  if(dest){window.kanatStart=dest;e.stopImmediatePropagation()}
+},true)
+</script>
+<script defer src="assets/three.js"></script>
+<script defer src="src/travel.js"></script><script defer src="src/deck.js"></script><script defer src="src/tower.js"></script><script defer src="src/drive.js"></script><script defer src="src/terrain.js"></script><script defer src="src/station.js"></script><script defer src="src/cabin.js"></script><script defer src="src/cabin2.js"></script>
+<script defer src="src/lodge.js"></script><script defer src="src/world.js"></script><script defer src="src/sound.js"></script><script defer src="src/measure.js"></script><script defer src="src/app.js"></script>
+</body></html>
