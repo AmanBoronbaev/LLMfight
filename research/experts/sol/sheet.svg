@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760"
+     xml:lang="ru" role="img" aria-labelledby="title description">
+  <title id="title">АРКА 48</title>
+  <desc id="description">Эскиз пешеходного моста. Фасад и план в одной шкале: пролёт 48 м, восемь участков по 6 м, ширина настила 4 м. Две боковые параболические арки с подъёмом 10 м и семью подвесками на каждой. Настил: 96 панелей 2 × 1 м, 24 вдоль и 4 поперёк, всего 192 м². К заказу 108 шт. с запасом 12,5%.</desc>
+  <style>
+    svg {
+      --paper: #f4f3ee;
+      --ink: #19211f;
+      --accent: #b2381c;
+      color: var(--ink);
+      font-family: "IBM Plex Sans", "Trebuchet MS", sans-serif;
+    }
+    text { fill: var(--ink); }
+    .paper { fill: var(--paper); }
+    .ink-fill { fill: var(--ink); }
+    .red { fill: var(--accent); }
+    .ink-line, .red-line { fill: none; }
+    .ink-line { stroke: var(--ink); }
+    .red-line { stroke: var(--accent); }
+    .display {
+      font-family: "IBM Plex Serif", Georgia, serif;
+      font-weight: 600;
+    }
+    .mono {
+      font-family: "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+      font-weight: 500;
+    }
+    .label { font-size: 13px; letter-spacing: 1.5px; }
+    .view { font-size: 22px; font-weight: 600; letter-spacing: 1.8px; }
+    .note { font-size: 16px; }
+    .measure { font-size: 18px; }
+    .bays { font-size: 14px; }
+    .rule { stroke-width: 1; }
+    .guide {
+      stroke-width: 1;
+      stroke-dasharray: 3 5;
+      opacity: .38;
+    }
+    .witness { stroke-width: 1; opacity: .58; }
+  </style>
+
+  <rect class="paper" width="1400" height="760"/>
+  <g aria-hidden="true" class="ink-line">
+    <rect x="40" y="30" width="1320" height="700" stroke-width="1" opacity=".32"/>
+    <path d="M40 44V30H54 M1346 30H1360V44 M1360 716V730H1346 M54 730H40V716"
+          stroke-width="1.5"/>
+    <path d="M72 150H1328 M72 659H1328" class="rule"/>
+    <path d="M472 674V717 M910 674V717" class="rule" opacity=".32"/>
+  </g>
+
+  <g id="heading">
+    <path d="M72 59H96" class="red-line" stroke-width="2"/>
+    <text x="108" y="64" class="mono label">ПЕШЕХОДНЫЙ МОСТ</text>
+    <text x="69" y="132" class="display" font-size="75" letter-spacing="-2">АРКА 48</text>
+    <text x="1328" y="64" text-anchor="end" class="mono label red">ЭСКИЗ · НЕ ДЛЯ СТРОИТЕЛЬСТВА</text>
+    <text x="1328" y="126" text-anchor="end" class="mono label">ФАСАД И ПЛАН В ОДНОЙ ШКАЛЕ</text>
+  </g>
+
+  <g id="elevation">
+    <text x="72" y="183" class="mono label red">01</text>
+    <text x="110" y="185" class="view">ФАСАД</text>
+    <g text-anchor="end" class="note">
+      <text x="1328" y="183">Две боковые параболические арки · по 7 подвесок на каждой</text>
+      <text x="1328" y="205">На фасаде арки и подвески совпадают в проекции</text>
+    </g>
+
+    <g id="rise-dimension">
+      <path d="M187 210H694" class="ink-line guide"/>
+      <path d="M169 410H216" class="ink-line witness"/>
+      <path d="M177 210V410 M172 215L182 205 M172 415L182 405" class="ink-line rule"/>
+      <text x="163" y="308" text-anchor="end" class="mono measure">10 м</text>
+      <text x="163" y="328" text-anchor="end" class="mono label">ПОДЪЁМ</text>
+    </g>
+
+    <!-- Both sides project onto the same 20-unit-per-metre elevation profile. -->
+    <path id="hangers" d="M340 322.5V410 M460 260V410 M580 222.5V410 M700 210V410
+                          M820 222.5V410 M940 260V410 M1060 322.5V410"
+          class="ink-line" stroke-width="1.7"/>
+    <path id="deck-level" d="M220 410H1180" class="ink-line" stroke-width="3"/>
+    <path id="arch-profile" d="M220 410Q700 10 1180 410" class="red-line" stroke-width="3.5"/>
+
+    <g id="span-dimensions">
+      <path d="M220 415V484 M340 415V449 M460 415V449 M580 415V449 M700 415V449
+               M820 415V449 M940 415V449 M1060 415V449 M1180 415V484" class="ink-line witness"/>
+      <path d="M220 442H1180 M220 476H1180
+               M215 447L225 437 M335 447L345 437 M455 447L465 437 M575 447L585 437
+               M695 447L705 437 M815 447L825 437 M935 447L945 437
+               M1055 447L1065 437 M1175 447L1185 437
+               M215 481L225 471 M1175 481L1185 471" class="ink-line rule"/>
+      <g class="mono bays" text-anchor="middle">
+        <text x="280" y="433">6 м</text>
+        <text x="400" y="433">6 м</text>
+        <text x="520" y="433">6 м</text>
+        <text x="640" y="433">6 м</text>
+        <text x="760" y="433">6 м</text>
+        <text x="880" y="433">6 м</text>
+        <text x="1000" y="433">6 м</text>
+        <text x="1120" y="433">6 м</text>
+      </g>
+      <text x="700" y="469" text-anchor="middle" class="mono measure">48 м</text>
+    </g>
+  </g>
+
+  <g id="station-guides" class="ink-line guide" aria-hidden="true">
+    <path d="M220 486V503 M340 486V503 M460 486V503 M580 486V503 M700 486V503
+             M820 486V503 M940 486V503 M1060 486V503 M1180 486V503
+             M340 529V550 M460 529V550 M580 529V550 M700 529V550 M820 529V550
+             M940 529V550 M1060 529V550 M1180 529V550
+             M220 631V640 M340 631V640 M460 631V640 M580 631V640 M700 631V640
+             M820 631V640 M940 631V640 M1060 631V640 M1180 631V640"/>
+  </g>
+
+  <g id="plan">
+    <text x="72" y="520" class="mono label red">02</text>
+    <text x="110" y="522" class="view">ПЛАН</text>
+    <text x="1328" y="520" text-anchor="end" class="note">Панели 2 × 1 м · 24 вдоль × 4 поперёк</text>
+
+    <g id="deck-layout">
+      <path d="M340 550h120v80H340z M580 550h120v80H580z
+               M820 550h120v80H820z M1060 550h120v80H1060z" class="ink-fill" opacity=".045"/>
+      <rect x="220" y="550" width="40" height="20" class="red" opacity=".19"/>
+      <path id="panel-seams"
+            d="M260 550v80 M300 550v80 M380 550v80 M420 550v80 M500 550v80 M540 550v80
+               M620 550v80 M660 550v80 M740 550v80 M780 550v80 M860 550v80 M900 550v80
+               M980 550v80 M1020 550v80 M1100 550v80 M1140 550v80
+               M220 570h960 M220 590h960 M220 610h960" class="ink-line rule" opacity=".47"/>
+      <path id="panel-bays"
+            d="M340 550v80 M460 550v80 M580 550v80 M700 550v80 M820 550v80 M940 550v80 M1060 550v80"
+            class="ink-line" stroke-width="1.25" opacity=".78"/>
+      <path d="M220 550V630 M1180 550V630" class="ink-line" stroke-width="2"/>
+      <path id="arch-plan-projections" d="M220 550H1180 M220 630H1180"
+            class="red-line" stroke-width="2.5" stroke-linecap="square"/>
+    </g>
+
+    <g id="panel-dimensions">
+      <path d="M220 531V546 M260 531V546 M196 550H216 M196 570H216" class="red-line witness"/>
+      <path d="M220 536H260 M216 540L224 532 M256 540L264 532
+               M201 550V570 M197 554L205 546 M197 574L205 566" class="red-line rule"/>
+      <text x="240" y="528" text-anchor="middle" class="mono bays red">2 м</text>
+      <text x="187" y="565" text-anchor="end" class="mono bays red">1 м</text>
+    </g>
+    <g id="width-dimension">
+      <path d="M1186 550H1226 M1186 630H1226" class="ink-line witness"/>
+      <path d="M1220 550V630 M1215 555L1225 545 M1215 635L1225 625" class="ink-line rule"/>
+      <text x="1235" y="589" class="mono measure">4 м</text>
+      <text x="1235" y="609" class="mono label">ШИРИНА</text>
+    </g>
+  </g>
+
+  <g id="quantities">
+    <g class="mono label">
+      <text x="72" y="681">ПЛОЩАДЬ НАСТИЛА</text>
+      <text x="500" y="681">РАСКЛАДКА</text>
+      <text x="938" y="681" class="red">К ЗАКАЗУ</text>
+    </g>
+    <g class="display" font-size="43">
+      <text x="70" y="716">192<tspan font-size="25"> м²</tspan></text>
+      <text x="498" y="716">96<tspan font-size="25"> панелей</tspan></text>
+      <text x="936" y="716" class="red">108<tspan font-size="25"> шт.</tspan></text>
+    </g>
+    <text x="1328" y="713" text-anchor="end" class="note">с запасом 12,5%</text>
+  </g>
+</svg>

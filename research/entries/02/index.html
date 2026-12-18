@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#262723">
+<title>АРКА 48 — Пешеходный мост в Кыргызстане</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#92aeb2;color:#fffaf1}
+body{font-family:"IBM Plex Sans","Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#scene{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+#scene:active{cursor:grabbing}
+
+:root{--paper:#fffaf2;--amber:#ffbb6c;--glass:rgba(21,25,25,.63);--rule:rgba(255,255,255,.23);--inset:clamp(24px,3.2vw,60px);--bottom:clamp(26px,4.4vh,52px)}
+button,input{font:inherit;color:inherit}
+button{padding:0;margin:0;background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;transition:background-color .18s,color .18s,box-shadow .18s}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+button:hover{background-color:#ffffff1c}
+button:active{transform:translateY(1px)}
+svg{display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+[hidden]{display:none!important}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,18,23,.53) 0%,rgba(13,16,19,.13) 13%,transparent 23%,transparent 69%,rgba(12,16,17,.22) 80%,rgba(8,13,15,.8) 100%),radial-gradient(ellipse at 50% 41%,transparent 43%,rgba(42,25,13,.19) 100%)}
+header,footer{position:fixed;left:var(--inset);right:var(--inset);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:calc(var(--bottom) * .87 + env(safe-area-inset-top))}
+footer{bottom:calc(var(--bottom) + env(safe-area-inset-bottom));align-items:flex-end}
+header>*,footer>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:17px;text-shadow:0 2px 12px #17100f66;pointer-events:none}
+.brand svg{width:65px;height:46px;stroke-width:2.6;filter:drop-shadow(0 2px 6px #1113)}
+h1{font-size:32px;line-height:1.02;letter-spacing:-1.05px;margin:0;font-weight:650}
+.brand p{font-size:14px;line-height:1.3;margin:6px 0 0;color:rgba(255,255,255,.9);font-weight:450;letter-spacing:.025em}
+.brand p b{color:var(--amber);margin:0 5px}
+.top-actions,.switch,.views{display:flex;align-items:center}
+.top-actions{gap:12px}
+.glass{border:1px solid var(--rule);background-color:var(--glass);box-shadow:0 3px 12px #0c0e1021,0 1px 3px #0c0e101a;backdrop-filter:blur(20px) saturate(1.25);-webkit-backdrop-filter:blur(20px) saturate(1.25)}
+.switch,.views{border-radius:50px;padding:4px;gap:2px}
+.switch button,.views button{height:38px;border-radius:30px;font-size:14px;letter-spacing:.005em;font-weight:500;padding:0 16px}
+button[aria-pressed=true]{color:#24251f;box-shadow:0 2px 6px #070e1021;background:var(--paper)}
+.switch svg{width:18px;height:18px}
+#day[aria-pressed=true] svg{color:#c9731a;stroke-width:2.1}
+.circle{width:48px;height:48px;border-radius:50%}
+.circle:hover{background-color:#252724da}
+#tools{position:fixed;right:var(--inset);top:48%;transform:translateY(-50%);display:grid;justify-items:center;gap:12px}
+.zoom{width:48px;display:grid;border-radius:28px;overflow:hidden;position:relative}
+.zoom:after{content:'';position:absolute;top:50%;height:1px;left:12px;right:12px;background:var(--rule)}
+.zoom button{height:46px}
+.zoom svg{width:22px;height:22px}
+.views{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:6px;gap:3px}
+.views button{height:46px;padding:0 19px;font-weight:500;font-size:15px;gap:10px}
+.views svg{width:21px;height:21px}
+#assembly,#report{filter:drop-shadow(0 2px 6px #1115)}
+.caption{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:550;line-height:20px;margin:0 0 11px}
+.caption span{font-size:14px;font-weight:400;color:#fff9f0d9}
+.caption:has(span):not(.distance) span:before{content:'/';margin-right:11px;opacity:.57}
+#steps{display:flex;gap:19px;position:relative}
+#steps button{height:36px;width:36px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;border:1px solid #fff9f28c;border-radius:50%;position:relative;background-color:#1a1d1d44}
+#steps button:before{content:'';position:absolute;inset:-5px;border-radius:50%}
+#steps button:not(:last-child):after{position:absolute;content:'';width:19px;top:50%;left:100%;height:1px;background:rgba(255,255,255,.52)}
+#steps button:hover{background:#ffffff45}
+#steps button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#282118;font-weight:650}
+#steps button.future{opacity:.6}
+#report{gap:0;text-align:left;border-radius:14px;align-items:center;justify-content:flex-start;padding:6px 7px;margin:0 -7px -6px 0}
+.metric{display:flex;flex-direction:column;gap:5px;padding:0 24px;position:relative}
+.metric:first-child{padding-left:0}
+.metric:nth-child(2){padding-right:15px}
+.metric+.metric:before{content:'';position:absolute;left:0;top:7px;bottom:5px;width:1px;background:#fff5}
+.metric small{font-size:13px;font-weight:450;line-height:19px;color:#fff9f0db}
+.metric strong{font-weight:550;font-size:27px;letter-spacing:-.025em;line-height:34px}
+.metric strong span{font-size:19px;font-weight:400;letter-spacing:.02em}
+#report>svg{opacity:.92;width:19px;height:19px;align-self:flex-start;margin-top:2px}
+#details{position:fixed;bottom:calc(var(--bottom) + 92px + env(safe-area-inset-bottom));right:var(--inset);width:min(338px,calc(100% - 32px));padding:22px 23px 21px;border-radius:24px;background:rgba(24,27,27,.89);animation:reveal .25s ease-out}
+@keyframes reveal{from{opacity:.15;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+h2{margin:0 30px 18px 0;font-weight:550;font-size:21px;letter-spacing:-.025em;line-height:1.35}
+#details>button{position:absolute;top:15px;right:13px;width:40px;height:40px;border-radius:50%}
+#details p{margin:5px 0 0;color:#dbd9d2;font-size:14px;line-height:1.46}
+#details p strong{color:var(--paper);font-weight:550}
+#details hr{border:0;border-top:1px solid var(--rule);margin:15px 0}
+#details p.note{font-size:12px;color:#dad6cdbe;line-height:1.44;margin-top:17px}
+#details b{color:var(--amber);font-weight:600}
+.walkbar{width:264px;animation:reveal .2s ease-out}
+.distance{justify-content:space-between;margin:0 0 6px}
+.distance span{font-variant-numeric:tabular-nums}
+.scrub{display:flex;align-items:center;gap:13px}
+.scrub button{height:36px;width:36px;border:1px solid #fffa;border-radius:50%;flex-shrink:0}
+input[type=range]{width:100%;padding:0;margin:0;border:0;background:none;appearance:none;cursor:ew-resize;height:38px;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--amber) var(--t),#fff6 var(--t))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--amber);margin-top:-6px;border:2px solid var(--paper);box-shadow:0 1px 4px #17171755}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#fff6}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--amber);border-radius:50%}
+@media(max-width:1130px){
+ :root{--inset:24px} .metric{padding:0 15px}.metric small{font-size:12px}.metric strong{font-size:23px}.metric strong span{font-size:16px}
+ .views button{font-size:14px;padding:0 14px;gap:7px}.views{padding:5px}.views svg{width:18px;height:18px}
+ #steps{gap:13px}#steps button:not(:last-child):after{width:13px}.walkbar{width:227px}
+}
+@media(max-width:955px){
+ :root{--bottom:20px;--inset:22px}
+ footer{bottom:calc(var(--bottom) + 78px + env(safe-area-inset-bottom))}
+ .views{bottom:-78px}#details{bottom:calc(var(--bottom) + 159px + env(safe-area-inset-bottom))}
+ .brand svg{width:54px}.brand{gap:12px}h1{font-size:27px}.brand p{font-size:12px}
+ #shade{background:linear-gradient(180deg,rgba(9,13,17,.54),transparent 22%,transparent 62%,rgba(10,15,17,.83)),radial-gradient(ellipse,transparent 43%,#29160736)}
+}
+@media(max-width:620px){
+ :root{--inset:17px;--bottom:18px}
+ header{top:calc(20px + env(safe-area-inset-top));align-items:flex-start}
+ .brand{gap:10px;align-items:flex-start}.brand svg{width:43px;height:31px}
+ h1{font-size:24px;letter-spacing:-.8px;line-height:1.22}
+ .brand p{position:absolute;top:32px;left:1px;font-size:12px;letter-spacing:.01em;margin-top:3px}
+ .brand p b{margin:0 3px}.switch button span{display:none}.switch{padding:3px}.switch button{width:35px;height:34px;padding:0;gap:0}
+ .top-actions{gap:7px}.circle{width:42px;height:42px}.circle svg{width:18px;height:18px}
+ #tools{top:49%;transform:translateY(-15%);gap:7px}.zoom{width:42px}.zoom button{height:41px}.zoom svg{width:19px;height:19px}
+ footer{display:flex;flex-direction:column-reverse;align-items:stretch;gap:17px;bottom:calc(88px + env(safe-area-inset-bottom))}
+ .views{bottom:-70px;width:100%;gap:0;padding:4px;justify-content:space-around}
+ .views button{height:44px;padding:0 9px;font-size:13px;gap:6px;flex:1}.views svg{width:18px;height:18px}
+ #steps{gap:0;justify-content:space-between}
+ #steps button{width:36px;height:36px}
+ #steps button:not(:last-child):after{width:calc((100vw - 34px - 180px)/4 + 1px)}
+ .caption{margin:0 0 10px;font-size:14px}.caption span{font-size:13px}
+ #report{margin:0 -4px;padding:2px 4px;align-self:flex-start;width:auto;align-items:center}
+ .metric,.metric:nth-child(2){padding:0 14px;gap:2px;flex-direction:column-reverse}.metric small{font-size:12px;line-height:1.3}.metric strong{font-size:23px;line-height:1.1}.metric strong span{font-size:16px}
+ #report>svg{margin-top:6px;align-self:center}.metric+.metric:before{top:3px;bottom:3px}
+ .walkbar{width:100%}#details{bottom:calc(83px + env(safe-area-inset-bottom));right:16px}
+ #shade{background:linear-gradient(180deg,rgba(10,15,19,.57),rgba(10,15,19,.06) 16%,transparent 24%,transparent 57%,rgba(10,15,17,.29) 70%,rgba(8,13,15,.88) 99%),radial-gradient(ellipse,transparent 35%,#29160726)}
+}
+@media(max-width:380px){.views button{padding:0 6px;font-size:12px;gap:5px}.views svg{width:16px;height:16px}}
+@media(max-height:560px) and (orientation:landscape){
+ :root{--bottom:12px;--inset:16px}.brand svg{width:41px;height:32px}h1{font-size:22px}.brand p{font-size:11px;margin:0}.switch button{height:32px;font-size:12px}.circle,.zoom{width:40px}.circle,.zoom button{height:40px}
+ footer{bottom:12px;display:flex;flex-direction:row;align-items:flex-end;gap:6px}.views{bottom:0;width:auto}.views button{height:35px;font-size:12px;padding:0 10px}.views svg{display:none}
+ .metric{display:none}#report{padding:12px;margin:0 3px 1px 0}.caption{font-size:12px;margin:0 0 4px}.caption span{font-size:11px}#steps{gap:10px}#steps button{width:28px;height:28px;font-size:11px}#steps button:not(:last-child):after{width:10px}#details{bottom:58px;max-height:calc(100vh - 74px);overflow:auto}#tools{top:49%;transform:translateY(-50%)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.quiet footer,.quiet .brand,.quiet #tools,.quiet .switch{display:none}.extra{margin-left:-6px}@media(max-width:1130px){.extra{display:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Трёхмерный вид моста. Перетаскивайте для вращения, используйте колесо или два пальца для приближения."></canvas>
+
+<div id="shade"></div>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 68 46" aria-hidden="true"><path d="M2 33Q34 -24 66 33M9 33Q36 -11 60 33M2 33H66M8 40H60"/><path d="M17 23V32M26 15V32M35 12V32M44 15V32M53 23V32" stroke-width="1.5"/></svg>
+    <div><h1>АРКА 48</h1><p>Пешеходный мост <b>·</b> Кыргызстан</p></div>
+  </div>
+  <div class="top-actions">
+    <div class="switch glass" role="group" aria-label="Время суток">
+      <button id="day" aria-label="День" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2m0-15.6-2.2 2.2M6.4 17.6l-2.2 2.2"/></svg><span>День</span></button>
+      <button id="night" aria-label="Сумерки" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.9 14.1A9.3 9.3 0 1 1 9.9 3.1 8 8 0 0 0 20.9 14Z"/></svg><span>Сумерки</span></button>
+    </div>
+    <button class="glass circle" id="expand" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+  </div>
+</header>
+<div id="tools">
+  <div class="zoom glass">
+    <button id="plus" title="Приблизить" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+    <button id="minus" title="Отдалить" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+  </div>
+  <button id="reset" class="circle glass" title="Вернуть исходный ракурс" aria-label="Вернуть исходный ракурс"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.2 9.7a8.4 8.4 0 1 1 .3 5.7"/></svg></button>
+</div>
+<footer>
+  <div id="assembly">
+    <div class="caption" aria-live="polite">Сборка<span id="phase"></span></div>
+    <div id="steps" role="group" aria-label="Этап сборки"></div>
+  </div>
+  <div class="walkbar" id="walkbar" hidden>
+    <div class="caption distance">Положение<span id="position"></span></div>
+    <div class="scrub">
+      <button id="back" aria-label="На метр назад"><svg viewBox="0 0 24 24"><path d="M14.5 6L8 12l6.5 6"/></svg></button>
+      <input id="track" type="range" aria-label="Позиция на мосту" min="0" max="1" step="0.001" value="0">
+      <button id="next" aria-label="На метр вперёд"><svg viewBox="0 0 24 24"><path d="M9 6l6.5 6L9 18"/></svg></button>
+    </div>
+  </div>
+  <nav class="views glass" aria-label="Ракурс камеры">
+    <button data-view="hero" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5"/></svg>Общий вид</button>
+    <button data-view="joint" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m7 3.5-5 8.5 5 8.5h10l5-8.5-5-8.5z"/><circle cx="12" cy="12" r="3.8"/></svg>Узел<span class="extra">подвески</span></button>
+    <button data-view="walk" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="14" cy="3.5" r="1.7"/><path d="M5 12l1.5-3 5.5-2 3.2 4.4L19 13M12 7l-1.8 7 4.1 2.6 1.8 5.1M10.2 14 8 19l-4 2"/></svg>Проход</button>
+  </nav>
+  <button id="report" aria-label="Параметры и расчёт панелей" aria-controls="details" aria-expanded="false">
+    <span class="metric"><small>Площадь настила</small><strong id="area"></strong></span>
+    <span class="metric"><small>Панели 2×1 м</small><strong id="panels"></strong></span>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5m0-9v.4" stroke-width="2.2"/></svg>
+  </button>
+</footer>
+<aside id="details" class="glass" aria-label="Параметры концепции" hidden>
+ <button id="dismiss" aria-label="Закрыть параметры"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ <h2>Параметры моста</h2>
+ <div id="figures"></div>
+ <p class="note">Вымышленный объект. Архитектурная концепция, не рабочий проект и не расчёт безопасности.</p>
+</aside>
+<script src="./three.js"></script>
+<script>
+(()=>{
+'use strict';
+const T=THREE, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), C=c=>new T.Color(c);
+const {sin,cos,abs,pow,sqrt,PI,floor,min,max}=Math, tau=2*PI;
+const clamp=(x,l=0,h=1)=>max(l,min(x,h)), mix=(a,b,t)=>a+(b-a)*t;
+function smooth(l,h,t){const f=clamp((t-l)/(h-l));return f*f*(3-2*f)}
+let seed=4863;
+const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+const r=(a,b)=>mix(a,b,rnd()), pick=a=>a[floor(rnd()*a.length)];
+const noiseLUT=Float32Array.from({length:65536},rnd);
+function noise(x,y=0,period=256){
+  const i=floor(x),j=floor(y),w=period-1;
+  let u=x-i,v=y-j; u=u*u*(3-2*u);v=v*v*(3-2*v);
+  const ix=i&w,ix1=(i+1)&w,iy=(j&w)*256,iy1=((j+1)&w)*256;
+  return mix(mix(noiseLUT[ix+iy],noiseLUT[ix1+iy],u),mix(noiseLUT[ix+iy1],noiseLUT[ix1+iy1],u),v);
+}
+const n=(x,y)=>2*noise(x,y)-1;
+const bridge={sections:8,bay:6,width:4,rise:10,panelX:2,panelZ:1,reserve:.125};
+const L=bridge.sections*bridge.bay, H=L/2, W=bridge.width/2, A=W+.34, riverY=-15;
+const area=L*bridge.width, panelArea=bridge.panelX*bridge.panelZ;
+const purchase=Math.ceil(area/panelArea*(1+bridge.reserve));
+const $=id=>document.getElementById(id);
+const canvas=$('scene'),renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false});
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate=false;
+const world=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.05,590);
+world.fog=new T.Fog(0xf8d6b9,34,215);
+world.background=C(0xeec7aa);
+const controls=new T.OrbitControls(camera,canvas);
+controls.enablePan=false;
+controls.minPolarAngle=.13;
+controls.maxPolarAngle=1.77;
+controls.enableDamping=true;controls.dampingFactor=.15;
+controls.rotateSpeed=.65; controls.zoomSpeed=.95;
+const stages=Array.from({length:6},()=>new T.Group());
+world.add(...stages);
+const skyLight=new T.HemisphereLight(0xd9ecff,0xffc2a1,1.6),sun=new T.DirectionalLight(0xffe6c4,3.15);
+const rim=new T.DirectionalLight(0xd1eaff,.55);
+sun.position.set(-45,43,33); rim.position.set(12,17,-47);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1280,1280);
+Object.assign(sun.shadow.camera,{left:-49,right:49,top:44,bottom:-44,near:.5,far:150});
+sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.normalBias=.038;sun.shadow.bias=-.00018;
+world.add(skyLight,sun,rim);
+const time={value:0}, dusk={value:0};
+function noiseMap(){
+  const size=256, data=new Uint8Array(size*size*4);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const i=(x+y*size)*4;
+    const f=k=>noise(k*x/size,k*y/size,k);
+    let a=f(4),b=f(8),c=f(16),d=f(32),e=f(64),g=f(128),h=f(256);
+    data[i]=255*(.42*a+.24*b+.15*c+.09*d+.06*e+.04*g);
+    data[i+1]=255*(.39*c+.25*d+.17*e+.11*g+.08*h);
+    data[i+2]=255*(.34*e+.29*g+.18*h+.19*rnd());
+    data[i+3]=255*rnd();
+  }
+  const tex=new T.DataTexture(data,size,size);
+  tex.wrapS=tex.wrapT=T.RepeatWrapping;
+  tex.generateMipmaps=true;tex.minFilter=T.LinearMipMapLinearFilter;tex.magFilter=T.LinearFilter;tex.needsUpdate=true;
+  return tex;
+}
+const grain=noiseMap();
+const uniforms={uTime:time,uDusk:dusk,uLit:{value:0},uGrain:{value:grain}};
+const glslHead='uniform sampler2D uGrain; uniform float uTime,uDusk,uLit;\n';
+const atmosphere=new T.Mesh(new T.SphereGeometry(475,24,12),new T.ShaderMaterial({
+  side:T.BackSide,depthWrite:false,uniforms,
+  vertexShader:`varying vec3 dir;
+  void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:glslHead+`varying vec3 dir;
+  void main(){
+    vec3 d=normalize(dir);
+    float h=clamp(d.y,0.,1.);
+    vec3 hor=mix(vec3(1.,.871,.715),vec3(.84,.432,.273),uDusk);
+    vec3 zenith=mix(vec3(.235,.525,.711),vec3(.033,.069,.175),uDusk);
+    vec3 sky=mix(hor,zenith,1.-exp(-h*4.6));
+    vec2 uv=d.xz/(.12+h)*vec2(.24,.33)+.0008*uTime;
+    float cloud=texture2D(uGrain,uv*.46).r+texture2D(uGrain,uv).g*.23;
+    sky=mix(sky,mix(vec3(1.,.954,.86),vec3(1.,.544,.4),uDusk),
+     smoothstep(.55,.79,cloud)*.68*(1.-h)*smoothstep(.0,.21,h));
+    float light=max(0.,dot(d,normalize(vec3(-.81,.43,.33))));
+    sky+=vec3(.38,.26,.16)*(pow(light,8.)+pow(light,400.)*3.)*(1.-.9*uDusk);
+    float star=texture2D(uGrain,150.*d.xz/(d.y+1.2)).a;
+    sky+=smoothstep(.93,1.,star)*smoothstep(.07,.34,h)*uDusk;
+    gl_FragColor=vec4(sky,1.);
+  }`
+}));
+atmosphere.renderOrder=100;world.add(atmosphere);
+const lam=(color,props={})=>new T.MeshLambertMaterial({color,...props});
+const phong=(color,specular=0x34312b,shininess=38,props={})=>new T.MeshPhongMaterial({color,specular,shininess,...props});
+function add(g,m,stage=0,cast=true,receive=true){
+  const mesh=new T.Mesh(g,m);mesh.castShadow=cast;mesh.receiveShadow=receive;stages[stage].add(mesh);return mesh;
+}
+// Static pieces sharing a material and a construction phase use a single draw call.
+const batches=new Map();
+function batch(mat,stage,shadow=true){
+  const key=mat.uuid+stage+shadow;
+  if(!batches.has(key))batches.set(key,{mat,stage,shadow,p:[],normal:[],uv:[],colors:[],indices:[]});
+  return batches.get(key);
+}
+const ex=V(1,0,0),ey=V(0,1,0),ez=V(0,0,1),v=V(),normal=V();
+const cube=new T.BoxGeometry(1,1,1),cylinders={};
+const qfrom=(axis,d)=>new T.Quaternion().setFromUnitVectors(axis,d.normalize());
+const qrot=(axis,a)=>new T.Quaternion().setFromAxisAngle(axis,a);
+function part(s,m,geo,pos,scale,q=null,tint=null,uvX=1,uvY=1,shadow=true){
+  const b=batch(m,s,shadow),at=geo.attributes,idx=geo.index,offset=b.p.length/3;
+  for(let i=0;i<at.position.count;i++){
+    v.fromBufferAttribute(at.position,i).multiply(scale);
+    normal.fromBufferAttribute(at.normal,i);
+    if(q){v.applyQuaternion(q);normal.applyQuaternion(q)}
+    v.add(pos);b.p.push(v.x,v.y,v.z);b.normal.push(normal.x,normal.y,normal.z);
+    b.uv.push(at.uv.getX(i)*uvX,at.uv.getY(i)*uvY);
+    if(m.vertexColors)b.colors.push(tint.r,tint.g,tint.b);
+  }
+  if(idx){for(let i=0;i<idx.count;i++)b.indices.push(idx.getX(i)+offset)}
+  else for(let i=0;i<at.position.count;i++)b.indices.push(i+offset);
+}
+function box(s,m,x,y,z,w,h,d,q=null,tint=null,u=1,t=1,shadow=true){
+  part(s,m,cube,V(x,y,z),V(w,h,d),q,tint,u,t,shadow);
+}
+function rod(s,m,a,b,radius,segs=10,shadow=true,tint=null){
+  const diff=b.clone().sub(a),length=diff.length();
+  if(abs(a.x+12)>.6||a.z<1.8||a.y>2)segs=min(segs,9);
+  const geo=cylinders[segs]||(cylinders[segs]=new T.CylinderGeometry(1,1,1,segs));
+  part(s,m,geo,a.clone().lerp(b,.5),V(radius,length,radius),qfrom(ey,diff),tint,length,1,shadow);
+}
+function beam(s,m,a,b,h,d,shadow=true){
+  const diff=b.clone().sub(a),length=diff.length();
+  part(s,m,cube,a.clone().lerp(b,.5),V(length,h,d),qfrom(ex,diff),null,1,1,shadow);
+}
+function geometry(p,idx,cols,norm,uv){
+  let g=new T.BufferGeometry();
+  const attr=(key,a,d=3)=>{if(a&&a.length)g.setAttribute(key,new T.Float32BufferAttribute(a,d))};
+  attr('position',p);attr('color',cols);attr('normal',norm);attr('uv',uv,2);
+  if(idx&&idx.length)g.setIndex(idx);
+  if(!norm||!norm.length)g.computeVertexNormals();
+  return g;
+}
+function flush(){
+  for(const b of batches.values())add(geometry(b.p,b.indices,b.colors,b.normal,b.uv),b.mat,b.stage,b.shadow);
+  batches.clear();
+}
+function surface(mat,kind,code){
+  mat.customProgramCacheKey=()=>['slate','ceramic','graphite'].includes(kind)?'powder':(kind==='steel'?'copper':kind);
+  mat.onBeforeCompile=sh=>{
+    Object.assign(sh.uniforms,uniforms);
+    sh.vertexShader='varying vec3 site;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsite=position;');
+    sh.fragmentShader=glslHead+'varying vec3 site;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+code);
+    if(kind==='larch'||kind==='paving')sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+      float run=abs(site.x);
+      float dx=run<24.?mod(run+3.,6.)-3.:mod(run-26.62,4.)-2.;
+      float dz=abs(site.z)-1.96;
+      float pool=exp(-.77*dx*dx-1.38*dz*dz);
+      totalEmissiveRadiance+=uLit*vec3(1.,.42,.075)*(.07*exp(-3.2*abs(dz))+.39*pool);
+    `);
+  };
+  return mat;
+}
+// World-space strata stay continuous from the cliffs to the individual fragments.
+const stone=surface(lam(0xffffff,{side:T.DoubleSide,vertexColors:true,flatShading:true}),'sandstone',`
+  vec2 uv=vec2(site.z+.63*site.x,site.y+.24*site.x);
+  vec3 a=texture2D(uGrain,uv*.047).rgb;
+  vec3 b=texture2D(uGrain,uv*.256+vec2(.26,.7)).rgb;
+  vec3 c=texture2D(uGrain,uv*.86).rgb;
+  float h=site.y+.095*site.x+.07*site.z+.97*a.r+.12*a.g+.065*b.g;
+  float grain=texture2D(uGrain,vec2(uv.x*.036,h*.33)).g;
+  float crack=smoothstep(.36,.49,grain);
+  float layers=smoothstep(.1,.16,abs(fract(h*.61+.23*a.r)-.5));
+  float strata=.72+.28*crack+.18*(layers-.5)+.12*sin(h*4.3);
+  float shade=.97+1.29*(a.g-.5)+1.11*(b.g-.5)+.91*(b.b-.5)+.8*(c.b-.5);
+  float vein=abs(fract(uv.x*.39+.36*a.r+.3*b.r+.08*b.g)-.5);
+  shade*=.72+.28*smoothstep(.01,.052,vein);
+  shade*=.89+.21*smoothstep(.36,.61,b.g+.39*c.g-.21);
+  diffuseColor.rgb*=max(.24,shade)*strata*.97*mix(vec3(.88,.71,.68),vec3(1.14,1.23,1.3),a.r);
+  diffuseColor.rgb*=mix(.48,1.,smoothstep(-15.1,-14.5,site.y));
+`);
+const earth=surface(lam(0xffffff,{vertexColors:true,side:T.DoubleSide}),'earth',`
+ vec2 pt=site.xz+vec2(.65,-.42)*site.y;
+ vec3 a=texture2D(uGrain,pt*.09).rgb,b=texture2D(uGrain,pt*.86).rgb;
+ vec3 f=texture2D(uGrain,pt*.26+vec2(.13,.58)).rgb;
+ float grit=1.14*(a.g-.5)+1.09*(f.g-.5)+.74*(b.g-.5)+.8*(b.b-.5);
+ float bedding=sin(4.92*site.y+site.x*.65+site.z*.89+6.*a.r+1.6*f.r);
+ diffuseColor.rgb*=max(.21,.84+grit+.096*bedding);
+ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.49,.63,.56),smoothstep(.55,.72,f.r));
+`);
+const distant=surface(lam(0xffffff,{vertexColors:true,side:T.DoubleSide,flatShading:true}),'mountains',`
+ diffuseColor.rgb*=.7+.58*texture2D(uGrain,(site.xz+.6*site.y)*.037).g;
+`);
+function grid(U,D,fn,mat,reverse=false,shadow=true){
+  let p=[],col=[],idx=[];
+  for(let j=0;j<=D;j++)for(let i=0;i<=U;i++){
+    const [x,y,z,c]=fn(i/U,j/D,i,j);
+    p.push(x,y,z);col.push(c.r,c.g,c.b);
+    if(i&&j){
+      let a=j*(U+1)+i,b=a-1,e=a-U-1,f=e-1;
+      if(reverse)idx.push(f,e,b,b,e,a);else idx.push(f,b,e,b,a,e);
+    }
+  }
+  add(geometry(p,idx,col),mat,0,shadow,shadow);
+}
+// The river turns downstream. Ledges, plant roots and talus refer to the same bank profile.
+function course(z){
+  const t=max(0,abs(z)-6);
+  return (z<0?1:-1)*(.515*t+sin(t*.104)*min(t*.28,7)+sin(t*.038)*min(7,.18*t)+.22*max(0,t-40)-.78*max(0,t-63));
+}
+function lip(s,z){
+  return 22.42+1.65*(1-smooth(3.9,11,abs(z)))+smooth(4,15,abs(z))*(n(z*.1,s*7)*3+n(z*.032,s*17)*4+n(z*.57,s*9)*.65+sin(z*.15)*1.5);
+}
+function rimY(s,z){
+  const a=abs(z);
+  return -.65-2.48*(1-smooth(2.9,7,a))+smooth(3,12,a)*(1.35+n(z*.14,s*4)*1.4+n(z*.63,s*7)*.42)
+     +smooth(9,52,a)*(8+6*n(z*.059,s*12)+3*n(z*.16,s*32))
+     +smooth(45,145,a)*(15+9*n(z*.042,s*13));
+}
+function cliff(s,z,t){
+  const y=mix(riverY-2.7,rimY(s,z),t),d=y-riverY;
+  const fracture=n(z*.34+s,y*.092)*.92+n(z*1.2,y*.32)*.22+n(z*.091,y*.24)*1.05;
+  const step=sin(d*1.21+z*.22+s*7+n(z*.22,d*.14)*1.8);
+  const band=.48*Math.tanh(step*2.5)+.18*n(z*.65,d*1.35);
+  const dx=-.105*(rimY(s,z)-y)-4.7*pow(1-t,4)-.72*(1-smooth(.32,.37,t));
+  const w=lip(s,z)+dx+(fracture+band)*smooth(0,.13,1-t);
+  return [course(z)+s*w,y,z];
+}
+function groundY(s,z,d){
+  const a=abs(z),h=rimY(s,z);
+  const hill=(.24+.13*n(d*.08,z*.09))*d+smooth(5,22,d)*(2.5+3.1*n(d*.18,z*.1)+2.4*n(d*.05,z*.082));
+  let natural=h+hill+.8*n(d*.42,z*.52)*smooth(0,2,d)+3.2*smooth(9,40,a)*sin(.66+d*.14+z*.07);
+  natural=mix(h,natural,smooth(0,2,d));
+  const ramp=mix(h,-.12,smooth(0,1.93,d))+.038*max(d-3.8,0);
+  return mix(ramp,natural,max(smooth(2.5,6.2,a),smooth(33,46,d)));
+}
+function ground(s,z,d){return [course(z)+s*(lip(s,z)+d),groundY(s,z,d),z]}
+const rockColors=[0xab5738,0x9e492f,0xc06d48,0xd48456,0xa95236,0xb56341,0xbd6847].map(C);
+for(const s of [-1,1]){
+  const Z=t=>(t-.5)*(117+610*(t-.5)**2);
+  grid(35,221,(t,j)=>{
+    const z=Z(j),p=cliff(s,z,t),[x,y]=p;
+    const l=n(z*.078,y*.21+s*3);
+    const color=C(0x94412f).lerp(C(0xeb8852),clamp(.32+.23*l+.18*sin((y+z*.13)*1.48)+.15*t));
+    const cavity=clamp((abs(p[0]-course(z))-lip(s,z)+1.3)*.39);
+    color.multiplyScalar((.91+.35*t-.36*cavity)*r(.92,1.08));
+    return [...p,color];
+  },stone,s===-1);
+  grid(41,175,(t,j)=>{
+    const z=Z(j),d=t*(29+80*t*t),p=ground(s,z,d);
+    const tone=noise(z*.21,d*.32);
+    const color=C(0x964031).lerp(C(0xdf9761),tone);
+    color.lerp(C(0x858041),smooth(.55,.84,noise(z*.14+18,d*.15))*.81);
+    return [...p,color];
+  },earth,s===-1);
+}
+for(let layer=0;layer<3;layer++){
+  grid(235,12,(t,u)=>{
+    const a=t*tau,cs=cos(a),sn=sin(a),i=layer*29;
+    const fold=n(cs*19+i,sn*19)*.15+n(cs*80,sn*80)*.04;
+    const crest=.58*n(cs*6,sn*6+i)+.34*n(cs*18+i,sn*18)+.18*n(cs*53,sn*53)+.08*n(cs*120,sn*120+i);
+    const rad=106+layer*47+u*49+fold*42+n(cs*12+u*3+i,sn*15)*8;
+    const height=[14,26,39][layer]+crest*(16+layer*10);
+    const y=mix(-16,height,u)+min(1,u*6)*(.7-u*.45)*n(cs*23+i+u*5,sn*22+u*2)*13;
+    const col=C([0x9b5c44,0x6a5760,0x605569][layer]).multiplyScalar(.74+.36*u+.3*fold);
+    if(layer>0)col.lerp(C(0xffeee0),smooth(42,51,y+9*n(cs*70+3*u,sn*70)));
+    return [rad*sn,y,rad*cs,col];
+  },distant,false,false);
+}
+// Split and tilted stone blocks with narrower bevels at their tops.
+const rp=[],ri=[],rc=[];
+function rock(x,y,z,w,h,d,color,detail=1){
+  const k=detail?7:5,base=rp.length/3,theta=r(-.5,.5),skew=r(-.32,.32),f=r(.64,.92);
+  const rings=detail?[[-.81,.7],[-.31,1],[.59,.89],[.87,f*.76]]:[[-.8,.6],[.03,1],[.8,f*.78]];
+  const dirs=Array.from({length:k},(_,i)=>{
+    const a=tau*(i+r(-.14,.14))/k+theta;
+    return [sin(a)*r(.87,1.09),cos(a)*r(.87,1.12)];
+  });
+  for(let j=0;j<rings.length;j++)for(let i=0;i<k;i++){
+    const [sx,sz]=dirs[i],[dy,radius]=rings[j],scale=r(.92,1.09)*radius;
+    rp.push(x+w*(sx*scale+skew*dy),y+h*(dy+r(-.14,.14)+sx*.14),z+d*sz*scale);
+    const v=(.63+.41*(j/(rings.length-1)))*r(.96,1.04);
+    rc.push(color.r*v,color.g*v,color.b*v);
+    let a=base+j*k+i,b=base+j*k+(i+1)%k;
+    if(j)ri.push(a-k,b-k,b,a-k,b,a);
+    if(i>0&&i<k-1&&j===rings.length-1)ri.push(base+j*k,a,a+1);
+    if(i>0&&i<k-1&&j===0)ri.push(base,a+1,a);
+  }
+}
+for(const s of [-1,1]){
+  for(let i=0;i<222;i++){
+    const z=r(-68,60),t=r(.04,.93);
+    const [x,y]=cliff(s,z,t);
+    const scale=(.46+2.88*pow(rnd(),2.25))*(.24+.76*smooth(3,7,abs(z)));
+    rock(x+.32*s*scale,y,z,scale*.72,min(scale*r(.39,1.17),rimY(s,z)-y+.15),scale*r(.84,1.79),pick(rockColors),scale>.92);
+  }
+  for(let i=0;i<182;i++){
+    const z=r(-53,47),d=rnd()**2*24;
+    if(abs(z)<4.8&&d<35)continue;
+    let [x,y]=ground(s,z,d),a=r(.07,.45)+pow(rnd(),5)*min(5.6,d*.46);
+    a=min(a,abs(z)-4.35)*(.4+.6*smooth(6,15,abs(z)));
+    rock(x,y,z,a,a*r(.47,1.5),a*r(.57,1.66),pick(rockColors),a>.78);
+  }
+  for(let i=0;i<218;i++){
+    const z=r(-58,48),[x]=cliff(s,z,2.7/(rimY(s,z)-riverY+2.7));
+    const size=r(.17,.75)+pow(rnd(),6)*1.87;
+    rock(x-s*r(-1,5.8),riverY-.15,z,size,size*r(.32,.94),size*r(.77,1.16),pick(rockColors),size>1.2);
+  }
+}
+// The concrete toe keys into a rock shelf, rather than stopping at the cliff face.
+for(const sign of [-1,1]){
+  for(let i=-3;i<=3;i++){
+    const z=i*1.14, x=sign*(22.1+r(-.76,.3));
+    rock(x,-8.9+r(-.8,.4),z,r(2.1,3.4),r(2.7,4.7),r(1.6,2.58),pick(rockColors));
+    rock(x-sign*1.25,-11.6,z,r(2.1,3.4),3.8,r(1.8,2.58),pick(rockColors));
+  }
+  for(let i=0;i<230;i++){
+    const z=r(-35,24), d=r(.24,24);
+    if(abs(z)<3.6)continue;
+    const [x,y]=ground(sign,z,d),a=.05+.72*rnd()**3;
+    rock(x,y-.08,z,a*1.22,a*.74,a,pick(rockColors),false);
+  }
+}
+add(geometry(rp,ri,rc),stone);
+rp.length=ri.length=rc.length=0;
+// Dry feather grass and pockets of juniper.
+const leaves=lam(0xffffff,{vertexColors:true,side:T.DoubleSide}),vp=[],vc=[];
+function blade(x,y,z,w,h,d,dx,dz,c,shade){
+  vp.push(x-w,y,z-d,x+w,y,z+d,x+dx,y+h,z+dz);
+  let a=.29*shade,b=.58*shade;
+  vc.push(c.r*a,c.g*a,c.b*a,c.r*b,c.g*b,c.b*b,c.r*shade,c.g*shade,c.b*shade);
+}
+function tuft(x,y,z,a,shrub){
+  let col=C(shrub?pick([0x788044,0x94904c,0xaf9a54,0x6a7843]):pick([0xead080,0xe5ab52,0xffdb8a]));
+  const count=shrub?17:10;
+  for(let j=0;j<count;j++){
+    const angle=j*2.4,range=sqrt(rnd()),dx=cos(angle),dz=sin(angle);
+    const w=a*(shrub?.14:.045)*r(.5,1.24);
+    const h=a*(1-.47*range)*r(.83,1.44);
+    blade(x+dx*range*a*.48,y-a*.16,z+dz*range*a*.48,dz*w,h,-dx*w,dx*range*a*.65,dz*range*a*.65,col,r(.7,1.4));
+  }
+}
+const bark=lam(0x483120);
+function tree(x,y,z,h){
+  rod(0,bark,V(x,y-.4,z),V(x+.04*h,y+.87*h,z),.027*h,6);
+  for(let j=0;j<19;j++){
+    const t=j/19,angle=j*2.4,a=(1-.75*t)*h*r(.16,.31);
+    const cx=x+sin(angle)*a*.68,cz=z+cos(angle)*a*.68,cy=y+(.25+.69*t)*h;
+    const col=C(pick([0x4a592e,0x586537,0x445637,0x78803e])).multiplyScalar(.76+t*.54);
+    for(let k=0;k<8;k++){
+      const ang=2.4*k,dx=sin(ang),dz=cos(ang),b=a*r(.32,.86);
+      blade(cx+dx*b*.68,cy-h*.04,cz+dz*b*.68,-dz*a*.37,a*r(.4,.87)+.046*h,dx*a*.37,-dx*b*.48,-dz*b*.48,col,r(.76,1.47));
+    }
+  }
+}
+for(const s of [-1,1]){
+  for(let i=0;i<442;i++){
+    const z=r(-42,34),d=pow(rnd(),1.7)*30;
+    if(abs(z)<3.55)continue;
+    const [x,y]=ground(s,z,d);
+    if(i<37&&abs(z)>6&&d>3)tree(x,y-.3,z,r(1.5,4.2));
+    else if(i<226)tuft(x,y,z,r(.32,1.08),true);
+    else tuft(x,y,z,r(.24,.65),false);
+  }
+  for(let i=0;i<160;i++){
+    let z=pick([-1,1])*r(3.5,9.2), d=r(0,24);
+    const [x,y]=ground(s,z,d);
+    tuft(x,y-.05,z,r(.32,.79),i%3===0);
+  }
+  for(let i=0;i<150;i++){
+    const z=r(-21,19),d=r(.1,12);
+    if(abs(z)<3.35)continue;
+    const [x,y]=ground(s,z,d);
+    tuft(x,y,z,r(.2,.51),false);
+  }
+  for(let i=0;i<85;i++){
+    const z=r(-49,36),t=r(.1,.92),[x,y]=cliff(s,z,t);if(abs(z)<4)continue;
+    tuft(x+.25*s,y,z,r(.38,1.08),true);
+  }
+}
+add(geometry(vp,null,vc),leaves,0,false,true);
+vp.length=vc.length=0;
+// The water mesh follows the channel; its second attribute measures proximity to shore.
+const waterMat=new T.ShaderMaterial({
+  uniforms,side:T.DoubleSide,
+  vertexShader:`attribute vec3 color; varying vec3 p; varying float bank;
+  void main(){p=position;bank=color.r;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+  fragmentShader:glslHead+`varying vec3 p; varying float bank;
+  void main(){
+    vec2 st=vec2(p.x+.39*p.z,p.z);
+    vec2 drift=vec2(0.,uTime*.62);
+    vec3 big=texture2D(uGrain,st*.032-drift*.012).rgb;
+    vec2 q=st+vec2(big.r-.5,big.g-.5)*2.1;
+    vec3 a=texture2D(uGrain,(q-drift)*vec2(.081,.048)).rgb;
+    vec3 b=texture2D(uGrain,(q+drift*.47)*vec2(.067,.39)).rgb;
+    vec3 c=texture2D(uGrain,(p.xz-drift*.51)*vec2(.14,.48)+a.r*.18).rgb;
+    vec3 eye=normalize(cameraPosition-p);
+    float dist=length(cameraPosition-p);
+    float shore=smoothstep(.28,.88,bank+.24*(big.g-.5));
+    float spume=smoothstep(.54,.74,a.r*.47+a.g*.31+b.g*.22);
+    float glint=smoothstep(.64,.81,c.g*.63+b.g*.37);
+    float f=clamp(.23+.43*(big.r-.5)+.44*(a.r-.5)+.36*(b.g-.5)+.28*shore,0.,1.);
+    vec3 water=mix(vec3(.009,.303,.332),vec3(.181,.967,.874),f);
+    float reflection=pow(1.-max(0.,eye.y),3.);
+    water+=vec3(.28,.25,.18)*(reflection+.4*(c.g-.5));
+    water=mix(water,vec3(.08,.24,.257),shore*.44);
+    water+=vec3(.27,.23,.21)*spume+vec3(.74,.79,.75)*glint;
+    float waves=smoothstep(.54,.72,.54*a.g+.25*c.r+.21*c.g);
+    water+=waves*vec3(.74,.58,.56)*(.35+1.1*shore);
+    float caustic=abs(a.r-.49+.16*(b.g-.5)+.18*(c.b-.5));
+    float lace=1.-smoothstep(.001,.028,caustic);
+    water+=vec3(.56,.62,.55)*lace*smoothstep(.47,.67,b.g)*(.4+shore);
+    water+=vec3(.38,.33,.32)*(b.b-.5)+vec3(.21,.26,.27)*(c.g-.5);
+    water=mix(water,water*vec3(.34,.42,.56)+vec3(.012,.04,.085),uDusk);
+    water=mix(water,mix(vec3(.722,.741,.761),vec3(.275,.255,.361),uDusk),smoothstep(42.,186.,dist));
+    gl_FragColor=vec4(water,1.);
+  }`
+});
+const wp=[],wc=[],wi=[];
+for(let i=0;i<=220;i++){
+  const z=i-110;
+  for(let j=-6;j<=6;j++){
+    wp.push(course(z)+j*4,riverY,z);wc.push(abs(j)*.25,0,0);
+    const a=wp.length/3-1;
+    if(i&&j>-6)wi.push(a-14,a-1,a-13,a-1,a,a-13);
+  }
+}
+const channel=geometry(wp,wi,wc);
+add(channel,waterMat,0,false,false);
+const ws=add(channel,new T.ShadowMaterial({opacity:.28,depthWrite:false}),0,false,true);
+ws.position.y=.018;
+// Concrete, anodised flanges, warm enamel and brushed hardware.
+const concrete=surface(phong(0xc3bbb0,0x111111,8),'concrete',`
+  vec2 q=vec2(site.x+.79*site.z,site.y+.17*site.z);
+  vec3 a=texture2D(uGrain,q*.31).rgb,b=texture2D(uGrain,q*.86).rgb;
+  float form=fract((site.y+.007)*2.48);
+  diffuseColor.rgb*=(.47+.3*a.r+.36*a.g+.28*b.b+.24*(b.g-.5))*(.87+.13*smoothstep(.0,.04,form));
+`);
+const asphalt=surface(lam(0xb59f84),'paving',`
+ vec3 a=texture2D(uGrain,site.xz*.54).rgb;
+ diffuseColor.rgb*=.5+.46*a.b+.37*a.g+.15*a.r;
+`);
+const metalFinish=`
+ vec3 wN=normalize(vec3(vec4(normalize(vNormal),0.)*viewMatrix));
+ vec3 dir=normalize(site-cameraPosition);
+ vec3 reflection=reflect(dir,wN);
+ float sky=smoothstep(-.23,.29,reflection.y);
+ float streak=pow(abs(dot(reflection,normalize(vec3(-.8,-.35,.76)))),18.);
+ float stripe=pow(abs(dot(reflection,normalize(vec3(.45,-.36,.92)))),38.);
+ float rim=pow(1.-abs(dot(dir,wN)),3.);
+ vec2 coords=vec2(site.x+.68*site.z,site.y+.39*site.z);
+ vec3 ns=texture2D(uGrain,coords*vec2(1.5,6.)).rgb;
+ diffuseColor.rgb*=mix(vec3(.71,.58,.48),vec3(1.45,1.62,1.85),sky);
+ diffuseColor.rgb*=.78+.32*ns.b+.14*ns.g;
+ diffuseColor.rgb*=.84+.66*streak+.58*stripe;
+ diffuseColor.rgb+=vec3(.64,.66,.68)*streak+.28*stripe;
+ diffuseColor.rgb+=vec3(.17,.19,.23)*rim+vec3(.22,.176,.14)*exp(-abs(reflection.y+.07)*21.);
+`;
+const powder=`
+ vec2 q=vec2(site.x+site.z*.69,site.y+.32*site.z);
+ vec3 a=texture2D(uGrain,q*1.94).rgb;
+ diffuseColor.rgb*=.81+.24*a.b+.14*a.g;
+ float dz=abs(abs(site.z)-2.34);
+ float dx=abs(mod(site.x+3.,6.)-3.);
+ float contact=length(vec2(dx,dz));
+ diffuseColor.rgb*=.66+.34*smoothstep(.03,.39,contact+abs(site.y)*.63);
+ if(abs(site.y-.025)<.003){
+   float rr=length(vec2(min(abs(dx-.347),abs(dx-.166)),dz-.247));
+   diffuseColor.rgb*=.55+.45*smoothstep(.043,.11,rr);
+ }
+`;
+const steel=surface(phong(0x92999c,0xbbb8aa,58),'steel',metalFinish);
+const copper=surface(phong(0xcd7e37,0xc88b4f,47),'copper',metalFinish);
+const dark=surface(phong(0x303a40,0x42484a,39),'graphite',powder);
+const slate=surface(phong(0x515e65,0x565c5e,43),'slate',powder);
+const cream=surface(phong(0xf7eee0,0x6d6456,50),'ceramic',powder);
+const edge=phong(0xe7d5b6,0x867661,46),seal=lam(0x171d1d);
+const timber=surface(phong(0xffffff,0x30231a,23,{vertexColors:true}),'larch',`
+ vec2 q=vec2(site.x*.136,site.z+site.y*.66);
+ float wave=texture2D(uGrain,q*.31).r;
+ q.y+=.118*wave+.013*sin(8.*q.x+site.z*3.);
+ vec3 a=texture2D(uGrain,q*vec2(.92,2.1)).rgb;
+ vec3 b=texture2D(uGrain,q*vec2(2.8,4.7)).rgb;
+ float rings=.5+.5*sin(290.*q.y+a.r*8.);
+ float knots=1.-.22*smoothstep(.67,.77,a.r);
+ float shade=.66+.23*a.g+.32*b.g+.13*rings+.27*(b.b-.5);
+ diffuseColor.rgb*=knots*shade*(.63+.37*smoothstep(0.,.43,2.-abs(site.z)));
+`);
+const lamp=new T.MeshBasicMaterial({color:0xffe3a0});
+const bandLight=new T.MeshBasicMaterial({color:0xb9996d});
+const up=(s,m,x,y,z,r,h,k=12,shadow=true)=>rod(s,m,V(x,y-h/2,z),V(x,y+h/2,z),r,k,shadow);
+const across=(s,m,x,y,z,r,d,k=12,shadow=true)=>rod(s,m,V(x,y,z-d/2),V(x,y,z+d/2),r,k,shadow);
+function stud(s,x,y,z,R=.043){
+  if(abs(x+12)>.6||z<1.8){up(s,steel,x,y+.019,z,R,.038,6,false);return}
+  up(s,seal,x,y+.003,z,R*1.37,.008,12,false);
+  up(s,steel,x,y+.012,z,R*1.32,.013,12,false);
+  up(s,steel,x,y+.018+.39*R,z,R,.78*R,6,false);
+  up(s,dark,x,y+.018+.87*R,z,.56*R,.24*R,10,false);
+}
+function faceBolt(s,x,y,z,sign,R=.034){
+  if(abs(x+12)<.6&&z>1.8)across(s,steel,x,y,z+sign*.006,R*1.33,.013,10,false);
+  across(s,steel,x,y,z+sign*(.012+R*.35),R,.73*R,6,false);
+}
+function filletBox(s,m,x,y,z,w,h,d,bevel=.012){
+  const key=w+','+h+','+d+','+bevel;
+  if(!rounded.has(key)){
+    const u=w*.5-bevel,v=h*.5-bevel;
+    let shape=new T.Shape();
+    shape.moveTo(-u,-v);shape.lineTo(u,-v);shape.lineTo(u,v);shape.lineTo(-u,v);shape.closePath();
+    let g=new T.ExtrudeGeometry(shape,{depth:d-2*bevel,bevelThickness:bevel,bevelSize:bevel,bevelSegments:2,steps:1});
+    g.translate(0,0,bevel-d*.5);rounded.set(key,g);
+  }
+  part(s,m,rounded.get(key),V(x,y,z),V(1,1,1));
+}
+const rounded=new Map();
+// 1. Stepped abutments, bearing pads, anchor bolts and paved approaches.
+for(const sign of [-1,1]){
+  const x=sign*H;
+  box(1,concrete,x-.16*sign,-4.25,0,4.22,5.64,6.14);
+  box(1,concrete,x-.16*sign,-6.4,0,4.83,.73,6.87);
+  box(1,concrete,x-.16*sign,-7.61,0,4.74,2.14,6.78);
+  for(let k=-2;k<=2;k++){
+    const fx=x-2.274*sign;
+    box(1,slate,fx,-3.98,k*1.14,.009,4.17,.016);
+    for(let j=0;j<5;j++)rod(1,slate,V(fx,-2.29-j*.79,k*1.14+.27),V(fx-.01*sign,-2.29-j*.79,k*1.14+.27),.032,6,false);
+  }
+  box(1,concrete,x-.26*sign,-1.69,0,4.55,.54,6.72);
+  box(1,concrete,x+1.04*sign,-.785,0,2.02,1.36,5.96);
+  box(1,seal,x+1.04*sign,-.113,0,2.01,.023,4.38);
+  for(let j=0;j<16;j++){
+    const dy=.038*max(0,2*j-3.8),dy1=.038*max(0,2*j-1.8);
+    for(let k=-1;k<=1;k++){
+      box(1,asphalt,x+sign*(2*j+1),-.1+(dy+dy1)*.5,k*1.49,1.984,.193,1.478,qrot(ez,sign*.5*(dy1-dy)));
+    }
+    for(let dir of [-1,1])box(1,concrete,x+sign*(2*j+1),-.088+(dy+dy1)*.5,dir*2.36,1.989,.34,.244,qrot(ez,sign*.5*(dy1-dy)));
+  }
+  for(let side of [-1,1]){
+    const z=side*2.08,bx=x-.68*sign;
+    box(1,concrete,bx,-1.36,z,1.54,.2,1.43);
+    box(1,dark,bx,-1.224,z,1.19,.073,1.08);
+    box(1,seal,bx,-1.137,z,.86,.112,.82);
+    box(1,steel,bx,-1.071,z,1.09,.052,.98);
+    for(let i of [-1,1])for(let j of [-1,1])stud(1,bx+i*.44,-1.044,z+j*.39,.055);
+    box(1,concrete,x+3.24*sign,-.56,side*2.57,4.44,1.05,.48);
+    box(1,concrete,x+2.1*sign,.275,side*2.57,3.76,.7,.49);
+    box(1,concrete,x+2.1*sign,.652,side*2.57,3.85,.088,.546);
+    for(let i=0;i<4;i++)for(let j=0;j<3;j++)across(1,slate,x+sign*(i-1.6),-2.02-.76*j,side*3.073,.033,.01,8,false);
+  }
+}
+// 2. Longitudinal girders assembled in six-metre bays, diaphragms and cross bracing.
+for(let i=0;i<bridge.sections;i++){
+  const x=(i+.5)*bridge.bay-H;
+  for(let side of [-1,1]){
+    const z=side*2.08;
+    box(2,dark,x,-.6,z,5.993,.82,.105);
+    box(2,slate,x,-1,z,5.992,.09,.57);
+    box(2,slate,x,-.186,z,5.992,.092,.57);
+    box(2,copper,x,-.226,z+side*.27,5.964,.049,.047);
+    for(let dx of [-2,-1,0,1,2])box(2,slate,x+dx,-.591,z,.05,.75,.459);
+    box(2,dark,x,-.32,side*.84,5.99,.35,.142);
+    beam(2,slate,V(x-2.88,-.75,side*1.96),V(x+2.88,-.75,-side*1.96),.095,.11);
+    box(2,slate,x,-.964,z+side*.244,5.96,.035,.095);
+  }
+  box(2,dark,x,-.338,0,.156,.386,4.09);
+}
+for(let i=0;i<=bridge.sections;i++){
+  const x=i*bridge.bay-H,xb=clamp(x,-H+.096,H-.096);
+  box(2,dark,xb,-.562,0,.165,.80,5.15);
+  for(let y of [-.918,-.173])box(2,slate,xb,y,0,.362,.063,5.31);
+  for(let side of [-1,1]){
+    const z=side*2.08;
+    box(2,slate,xb,-.572,side*2.56,.43,.742,.08);
+    for(let j of [-1,1]){
+      box(2,dark,xb+j*.206,-.562,side*2.36,.048,.707,.45);
+      for(let k=0;k<3;k++)faceBolt(2,xb+j*.134,-.814+.25*k,side*2.601,side,.039);
+    }
+    if(i>0&&i<bridge.sections){
+      box(2,slate,x,-.59,z+side*.082,.93,.685,.063);
+      for(let dx of [-.39,-.28,.28,.39])for(let y of [-.84,-.59,-.334])faceBolt(2,x+dx,y,z+side*.114,side,.034);
+    }
+  }
+}
+// 3. Cross sections are swept along the exact parabolic axis, including edge returns.
+const archY=x=>bridge.rise*(1-(x/H)**2);
+const archAngle=x=>Math.atan(-2*x*bridge.rise/(H*H));
+function rib(z,dh,dz,h,w,mat,phase=3){
+  const b=batch(mat,phase),res=mat===cream?72:42,bevel=min(.058,h*.24,w*.24);
+  const outline=[[-h/2,-w/2+bevel],[-h/2+bevel,-w/2],[h/2-bevel,-w/2],[h/2,-w/2+bevel],
+    [h/2,w/2-bevel],[h/2-bevel,w/2],[-h/2+bevel,w/2],[-h/2,w/2-bevel]];
+  for(let k=0;k<8;k++){
+    const a=outline[k],c=outline[(k+1)%8],ny=c[1]-a[1],nz=a[0]-c[0],l=Math.hypot(ny,nz);
+    for(let j=0;j<=res;j++){
+      let x=L*j/res-H,y=archY(x),theta=archAngle(x);
+      const id=b.p.length/3;
+      for(let pt of [a,c]){
+        b.p.push(x-sin(theta)*(dh+pt[0]),y+cos(theta)*(dh+pt[0]),z+dz+pt[1]);
+        b.normal.push(-sin(theta)*ny/l,cos(theta)*ny/l,nz/l);b.uv.push(j/res,pt===a?0:1);
+      }
+      if(j)b.indices.push(id-2,id-1,id,id,id-1,id+1);
+    }
+  }
+}
+function lugShape(detail){
+  const fork=new T.Shape();
+  fork.moveTo(.162,0);fork.lineTo(.085,.32);fork.lineTo(-.085,.32);fork.lineTo(-.162,0);
+  fork.absarc(0,0,.162,PI,tau,false);fork.closePath();
+  const hole=new T.Path();hole.absarc(0,0,.087,0,tau,true);if(detail)fork.holes.push(hole);
+  const geo=new T.ExtrudeGeometry(fork,{depth:.046,bevelEnabled:detail,bevelThickness:.007,bevelSize:.006,bevelSegments:2,curveSegments:detail?16:5});
+  return geo.translate(0,0,-.023);
+}
+const lug=lugShape(true),simpleLug=lugShape(false);
+function hangerEnd(x,z,y,flip){
+  // A fork, a bored eye on either side of the knife plate, and a through pin.
+  const detail=(x===-12&&z>0&&flip>0);
+  const at=h=>y+flip*h;
+  for(const side of [-1,1]){
+    part(3,copper,detail?lug:simpleLug,V(x,y,z+side*.091),V(1,1,1),flip<0?qrot(ez,PI):null);
+    if(detail)across(3,seal,x,y,z+side*.127,.119,.014,32);
+    across(3,steel,x,y,z+side*.14,.112,.022,32);
+    across(3,slate,x,y,z+side*.164,.092,.04,6);
+    across(3,steel,x,y,z+side*.19,.052,.018,20);
+    if(detail)across(3,dark,x,y,z+side*.202,.023,.009,6);
+  }
+  across(3,steel,x,y,z,.083,.311,24);
+  filletBox(3,slate,x,at(-.151),z,.33,.32,.106,.012);
+  across(3,slate,x,y,z,.164,.105,32);
+  for(let dx of [-1,1])beam(3,dark,V(x+dx*.218,at(-.28),z),V(x+dx*.115,at(-.125),z),.046,.095);
+  up(3,copper,x,at(.325),z,.137,.078,24);
+  up(3,seal,x,at(.376),z,.119,.022,28);
+  up(3,steel,x,at(.511),z,.103,.273,24);
+  for(const j of [.397,.62])up(3,copper,x,at(j),z,.116,.031,24);
+  up(3,dark,x,at(.69),z,.081,.103,20);
+  if(detail)for(let i=0;i<5;i++)up(3,steel,x,at(.655+.018*i),z,.087,.009,16,false);
+  up(3,steel,x,at(.765),z,.108,.066,6);
+  up(3,copper,x,at(.815),z,.075,.036,20);
+}
+for(const side of [-1,1]){
+  const z=side*A;
+  rib(z,0,0,.754,.564,cream);
+  for(const f of [-1,1]){
+    rib(z,-.28,f*.277,.056,.03,edge);
+    rib(z,.292,f*.277,.036,.026,cream);
+    rib(z,-.22,f*.283,.044,.019,bandLight,5);
+  }
+  rib(z,-.383,0,.028,.32,edge);
+  for(const sign of [-1,1]){
+    const x=sign*(H-.117);
+    box(3,dark,x,-.061,z,1.14,.17,.83);
+    box(3,slate,x,.044,z,1.03,.112,.746);
+    for(let f of [-1,1]){
+      filletBox(3,slate,x,.096,z+f*.328,.86,.51,.072);
+      across(3,copper,x,.1,z+f*.377,.18,.059,24);
+      across(3,steel,x,.1,z+f*.42,.119,.041,12);
+      for(let k of [-1,1])faceBolt(3,x+k*.305,.173,z+f*.365,f,.048);
+    }
+    box(3,cream,x,.166,z,.651,.431,.58,qrot(ez,archAngle(x)));
+  }
+  for(let i=1;i<bridge.sections;i++){
+    const x=i*bridge.bay-H,y=archY(x),angle=archAngle(x),u=qrot(ez,angle);
+    box(3,edge,x,y,z,.14,.773,.585,u);
+    box(3,slate,x+.01*sin(angle),y-.01*cos(angle),z,.032,.794,.603,u);
+    const top=y-.72;
+    box(3,slate,x,y-.365,z,.774,.134,.525,u);
+    for(let f of [-1,1]){
+      box(3,edge,x,y-.075,z+f*.29,.76,.454,.025,u);
+      for(let j of [-1,1])for(let dx of [-.272,-.128,.128,.272]){
+        faceBolt(3,x+dx*cos(angle)-j*.137*sin(angle),y-.075+dx*sin(angle)+j*.137*cos(angle),z+f*.307,f,.031);
+      }
+    }
+    filletBox(3,dark,x,top+.265,z,.47,.28,.164);
+    filletBox(3,dark,x,-.105,z,.96,.13,.743);
+    filletBox(3,slate,x,-.015,z,.896,.081,.693);
+    for(let dx of [-.347,-.166,.166,.347])for(let f of [-1,1])stud(3,x+dx,.025,z+f*.247,.043);
+    const base=.322;
+    hangerEnd(x,z,base,1); hangerEnd(x,z,top,-1);
+    up(3,dark,x,(base+top)*.5,z,.052,top-base-1.49,14);
+    up(3,slate,x,base+.955,z,.068,.273,16);
+    up(3,steel,x,base+1.09,z,.073,.035,16);
+  }
+}
+// 4. Ninety-six independent 2 by 1 metre cassettes, five larch strips to each.
+for(let j=0;j<L/bridge.panelX;j++)for(let k=0;k<bridge.width/bridge.panelZ;k++){
+  const x=(j+.5)*bridge.panelX-H,z=(k+.5)*bridge.panelZ-W;
+  box(4,seal,x,-.095,z,bridge.panelX-.008,.093,bridge.panelZ-.005);
+  for(let i=0;i<5;i++){
+    let shade=C(0xc78a53).multiplyScalar(r(.79,1.14));
+    box(4,timber,x,-.029,z+(i-2)*.2,bridge.panelX-.014,.058,.194,null,shade);
+  }
+  for(const f of [-1,1])for(let s of [-1,1])up(4,dark,x+f*.946,.0005,z+s*.432,.014,.004,7,false);
+}
+for(let j=0;j<=bridge.sections;j++){
+  let x=j*bridge.bay-H;
+  box(4,slate,x,.001,0,.045,.008,W*2);
+  for(let k=0;k<8;k++)up(4,steel,x,.006,-1.75+k*.5,.012,.003,6,false);
+}
+// 5. Recessed linear lights, timber handrails, vertical balusters and trail beacons.
+const glowPositions=[];
+for(const s of [-1,1]){
+  const z=s*1.94;
+  for(let j=0;j<=32;j++){
+    const x=j*L/32-H;
+    box(5,dark,x,.042,z,.157,.094,.14);
+    box(5,dark,x,.586,z,.064,1.115,.077);
+    faceBolt(5,x,.077,z+s*.073,s,.024);
+    if(j%4===0){
+      box(5,slate,x,.543,z,.118,1.095,.105);
+      box(5,lamp,x,.799,z-s*.058,.079,.246,.024);
+      glowPositions.push([x,.817,z-s*.11],[x,-.156,s*2.477]);
+    }
+    if(j===32)break;
+    for(let k=1;k<=10;k++)box(5,dark,x+1.5*k/11,.591,z,.021,.962,.026);
+    box(5,dark,x+.75,.126,z,1.5,.069,.076);
+    box(5,dark,x+.75,1.075,z,1.5,.074,.104);
+    box(5,bandLight,x+.75,1.047,z-s*.051,1.49,.03,.021);
+    box(5,timber,x+.75,1.139,z,1.496,.074,.138,null,C(0xc28548).multiplyScalar(r(.93,1.06)));
+  }
+  box(5,bandLight,0,-.157,s*2.372,L,.043,.023);
+  for(const f of [-1,1])for(let k=0;k<=3;k++){
+    const x=f*(H+4.62+4*k),y=k*.152;
+    box(5,dark,x,y+.34,s*2.14,.137,.7,.15);
+    box(5,lamp,x,y+.626,s*2.14,.15,.085,.16);
+    glowPositions.push([x,y+.63,s*2.14]);
+  }
+}
+flush();
+// Soft spill from the integral lamps is only present with the last assembly phase.
+const halos=new T.Points(geometry(glowPositions.flat(),null,null,new Float32Array(glowPositions.length*3)),new T.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{height:{value:900}},
+  vertexShader:`uniform float height;void main(){
+   vec4 p=modelViewMatrix*vec4(position,1.);
+   gl_PointSize=clamp(height*1.8*projectionMatrix[1][1]/-p.z,3.,420.);
+   gl_Position=projectionMatrix*p;}`,
+  fragmentShader:`void main(){float d=2.*length(gl_PointCoord-.5);float a=exp(-d*6.)*.81+exp(-d*2.2)*.13;gl_FragColor=vec4(1.,.56,.18,.84*a*(1.-smoothstep(.66,1.,d)));}`
+}));
+stages[5].add(halos);
+const names=['Устои','Балки','Арки и подвески','Настил','Перила и свет'];
+const state={view:'hero',stage:5,night:false,t:0,yaw:0,pitch:0};
+const viewButtons=Array.from(document.querySelectorAll('[data-view]'));
+const buttons=names.map((name,k)=>{
+  const b=document.createElement('button');
+  b.textContent=k+1;b.title=name;b.setAttribute('aria-label',`${k+1}. ${name}`);
+  b.onclick=()=>setStage(k+1);$('steps').appendChild(b);return b;
+});
+$('area').innerHTML=`${area} <span>м²</span>`;
+$('panels').innerHTML=`${purchase} <span>шт.</span>`;
+$('figures').innerHTML=`<p>Пролёт: <strong>${bridge.sections} секций по ${bridge.bay} м</strong></p>
+  <p>Настил: <strong>${L} × ${bridge.width} м = ${area} м²</strong></p>
+  <p>Две арки с подъёмом ${bridge.rise} м, по ${bridge.sections-1} подвесок</p>
+  <hr><p><strong>Панели ${bridge.panelX} × ${bridge.panelZ} м</strong></p>
+  <p>Без запаса: ${area} ÷ ${panelArea} = ${area/panelArea} шт.</p>
+  <p>Запас: ${(bridge.reserve*100).toLocaleString('ru-RU')}%, округление вверх</p>
+  <p>К закупке: ${area/panelArea} × ${(1+bridge.reserve).toLocaleString('ru-RU')} = <b>${purchase} шт.</b></p>`;
+const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on));
+let dirty=true,priority=false;
+function refreshLighting(){
+  const night=state.night,on=night&&state.stage===5;
+  dusk.value=Number(night);uniforms.uLit.value=Number(on);halos.visible=on;
+  sun.color.setHex(night?0x96ace9:0xffe2ba);sun.intensity=night?.71:3.55;
+  skyLight.color.setHex(night?0x839cde:0xc9e2ff);skyLight.groundColor.setHex(night?0x645780:0xf1b393);skyLight.intensity=night?.91:1.31;
+  rim.color.setHex(night?0xffaa70:0xcfe7ff);rim.intensity=night?.48:.43;
+  world.fog.color.setHex(night?0x46415c:0xb8bdc2);
+  lamp.color.setHex(night?0xffebac:0xf5d49c);
+  bandLight.color.setHex(night?0xffc568:0xcaa278);
+  const glow=(mat,c,k)=>{mat.emissive.setHex(c);mat.emissiveIntensity=on?k:0};
+  glow(cream,0xffab61,.29);glow(edge,0xffb364,.62);glow(copper,0xff8625,.22);
+  glow(timber,0xff994d,.044);glow(steel,0xffb56a,.045);glow(slate,0xfc9a4c,.024);
+  pressed($('day'),!night);pressed($('night'),night);
+  dirty=true;priority=true;
+}
+function setNight(value){state.night=!!value;refreshLighting()}
+function setStage(value){
+  if(!Number.isFinite(value))return;
+  const s=state.stage=clamp(Math.round(value),1,5);
+  stages.forEach((g,i)=>g.visible=i<=s);
+  buttons.forEach((b,k)=>{pressed(b,k+1===s);b.classList.toggle('future',k+1>s)});
+  $('phase').textContent=names[s-1];
+  if((state.view==='walk'&&s<4)||(state.view==='joint'&&s<3))setView('hero');
+  renderer.shadowMap.needsUpdate=true;
+  refreshLighting();
+}
+function walkPose(){
+  const x=-H+L*state.t;
+  // Only the sight line rotates. The eye stays on the unobstructed centre line.
+  camera.position.set(x,1.63,0);
+  camera.lookAt(x+cos(state.yaw),1.63+Math.tan(state.pitch),sin(state.yaw));
+  $('track').value=state.t;
+  $('track').style.setProperty('--t',`${state.t*100}%`);
+  $('position').textContent=`${(state.t*L).toLocaleString('ru-RU',{maximumFractionDigits:1})} м из ${L} м`;
+  $('track').setAttribute('aria-valuetext',$('position').textContent);
+  dirty=true;
+}
+function setWalk(t){
+  if(!Number.isFinite(t))return;
+  if(state.view!=='walk')setView('walk');
+  state.t=clamp(t);walkPose();
+}
+const angleFromHeight=h=>360/PI*Math.atan(h*.5);
+function frameCamera(){
+  const a=camera.aspect,isPortrait=a<.8;
+  const walking=state.view==='walk';
+  controls.enabled=!walking;
+  if(walking){
+    camera.fov=isPortrait?83:65;walkPose();
+  }else{
+    controls.enableDamping=false;controls.update();
+    if(state.view==='joint'){
+      controls.minDistance=.82;controls.maxDistance=14;controls.maxPolarAngle=2.25;
+      camera.fov=angleFromHeight(max(.72,.62/a));
+      camera.position.set(-13.68,1.51,4.64);
+      controls.target.set(-12,.49,A);
+    }else{
+      controls.minDistance=9;controls.maxDistance=84;controls.maxPolarAngle=1.69;
+      const p=1-smooth(.5,1.46,a);
+      camera.position.set(mix(-34,-45,p),mix(14.2,23,p),mix(38,16,p));
+      controls.target.set(mix(-5.3,-9.8,p),mix(1.9,-.9,p),0);
+      camera.fov=angleFromHeight(max(.62,(1.054-.475*p+.08*sin(p*PI))/a));
+    }
+    controls.update();controls.enableDamping=true;
+  }
+  camera.updateProjectionMatrix();dirty=true;priority=true;
+}
+function setView(s){
+  if(!['hero','joint','walk'].includes(s))return;
+  if((s==='joint'&&state.stage<3)||(s==='walk'&&state.stage<4))setStage(5);
+  state.view=s;state.yaw=0;state.pitch=0;
+  if(s==='walk')state.t=0;
+  viewButtons.forEach(b=>pressed(b,b.dataset.view===s));
+  $('assembly').hidden=s==='walk';$('walkbar').hidden=s!=='walk';
+  canvas.setAttribute('aria-label',s==='walk'?'По вертикали — движение, по горизонтали — осмотр. Позицию можно задать ползунком.':'Перетаскивайте для вращения, используйте колесо или два пальца для приближения.');
+  frameCamera();
+}
+function zoom(k){
+  if(state.view==='walk'){
+    camera.fov=clamp(camera.fov*k,34,98);camera.updateProjectionMatrix();
+  }else{
+    camera.position.sub(controls.target).multiplyScalar(k).add(controls.target);controls.update();
+  }
+  dirty=true;
+}
+function details(open){
+  $('details').hidden=!open;$('report').setAttribute('aria-expanded',String(open));
+}
+$('report').onclick=()=>details($('details').hidden);
+$('dismiss').onclick=()=>details(false);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#details,#report'))details(false)});
+$('day').onclick=()=>setNight(false);$('night').onclick=()=>setNight(true);
+$('reset').onclick=()=>setView(state.view);
+$('plus').onclick=()=>zoom(.8);$('minus').onclick=()=>zoom(1.25);
+$('expand').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+  catch{document.body.classList.toggle('quiet')}
+};
+document.addEventListener('fullscreenchange',()=>{
+  const full=!!document.fullscreenElement;
+  $('expand').title=full?'Свернуть':'На весь экран';
+  $('expand').setAttribute('aria-label',$('expand').title);
+  $('expand').querySelector('path').setAttribute('d',full?'M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4':'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5');
+});
+viewButtons.forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$('track').oninput=e=>setWalk(Number(e.target.value));
+$('back').onclick=()=>setWalk(state.t-1/L);$('next').onclick=()=>setWalk(state.t+1/L);
+let drag=null;
+canvas.addEventListener('pointerdown',e=>{
+  if(state.view!=='walk'||!e.isPrimary)return;
+  canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,yaw:state.yaw,t:state.t};
+});
+canvas.addEventListener('pointermove',e=>{
+  if(!drag||!e.isPrimary||state.view!=='walk')return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.axis&&Math.hypot(dx,dy)>3)drag.axis=abs(dx)>abs(dy)?'look':'advance';
+  if(drag.axis==='look'){state.yaw=drag.yaw-dx*4/innerWidth;walkPose()}
+  if(drag.axis==='advance')setWalk(drag.t-dy/(innerHeight*.72));
+});
+canvas.addEventListener('lostpointercapture',()=>drag=null);
+canvas.addEventListener('wheel',e=>{
+  if(state.view!=='walk')return;e.preventDefault();setWalk(state.t+clamp(e.deltaY*.00038,-.08,.08));
+},{passive:false});
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){details(false);document.body.classList.remove('quiet')}
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target===$('track'))return;
+  if(e.key>='1'&&e.key<='5')setStage(+e.key);
+  if(e.key==='+'||e.key==='=')zoom(.8);
+  if(e.key==='-')zoom(1.25);
+  if(state.view==='walk'){
+    if(e.key==='ArrowUp'||e.code==='KeyW')setWalk(state.t+.8/L);
+    if(e.key==='ArrowDown'||e.code==='KeyS')setWalk(state.t-.8/L);
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){state.yaw+=(e.key==='ArrowRight'?1:-1)*.09;walkPose()}
+  }
+});
+const gl=renderer.getContext();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function size(){
+  const w=innerWidth,h=innerHeight;
+  camera.aspect=w/h;
+  renderer.setPixelRatio(min(devicePixelRatio,1.8,sqrt(1920000/(w*h))));renderer.setSize(w,h,false);
+  halos.material.uniforms.height.value=canvas.height;
+  frameCamera();
+}
+controls.addEventListener('change',()=>dirty=true);
+window.addEventListener('resize',size);
+size();setStage(5);setView('hero');setNight(false);
+window.ARQ={stage:setStage,view:setView,night:setNight,walk:setWalk};
+let stamp=-1000,sync=null,flowInterval=80;
+function render(now){
+  requestAnimationFrame(render);
+  if(document.hidden)return;
+  if(sync){
+    if(!priority&&gl.clientWaitSync(sync,0,0)===gl.TIMEOUT_EXPIRED)return;
+    // Leave the graphics queue free for navigation on slower devices.
+    const cost=now-stamp;
+    flowInterval=cost>400?Math.min(30000,cost*6):Math.max(67,cost*1.6);
+    gl.deleteSync(sync);sync=null;
+  }
+  if(controls.enabled)controls.update();
+  if(!dirty&&(reduced.matches||now-stamp<flowInterval))return;
+  if(!reduced.matches)time.value=now*.001;
+  atmosphere.position.copy(camera.position);
+  renderer.render(world,camera);
+  sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+  dirty=false;priority=false;stamp=now;
+}
+requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

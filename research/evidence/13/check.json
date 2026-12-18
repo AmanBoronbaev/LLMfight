@@ -1,0 +1,648 @@
+{
+ "id": "13",
+ "engine": "WebGL2/Intel",
+ "sha": "3672487919c2defe45618d9bbd75a7715e89b091388933c03be6fffb10e546e8",
+ "shots": {
+  "hero": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 50,
+   "first": 5620,
+   "pos": [
+    34,
+    16,
+    40
+   ],
+   "dir": [
+    -0.63,
+    -0.24,
+    -0.74
+   ],
+   "calls": 199,
+   "tris": 64080,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nВращение — перетаскивание · зум — колесо / щипок"
+  },
+  "s1": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 93,
+   "first": 5620,
+   "pos": [
+    34,
+    16,
+    40
+   ],
+   "dir": [
+    -0.63,
+    -0.24,
+    -0.74
+   ],
+   "calls": 199,
+   "tris": 64080,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nВращение — перетаскивание · зум — колесо / щипок"
+  },
+  "s2": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 78,
+   "st": {
+    "BoxGeometry": 35,
+    "CylinderGeometry": 4,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 137,
+   "first": 5620,
+   "pos": [
+    34,
+    16,
+    40
+   ],
+   "dir": [
+    -0.63,
+    -0.24,
+    -0.74
+   ],
+   "calls": 52,
+   "tris": 46788,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nВращение — перетаскивание · зум — колесо / щипок"
+  },
+  "s3": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 178,
+   "st": {
+    "BoxGeometry": 77,
+    "CylinderGeometry": 46,
+    "TubeGeometry": 2,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 170,
+   "first": 5620,
+   "pos": [
+    34,
+    16,
+    40
+   ],
+   "dir": [
+    -0.63,
+    -0.24,
+    -0.74
+   ],
+   "calls": 152,
+   "tris": 60396,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nВращение — перетаскивание · зум — колесо / щипок"
+  },
+  "s4": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 179,
+   "st": {
+    "BoxGeometry": 78,
+    "CylinderGeometry": 46,
+    "TubeGeometry": 2,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 221,
+   "first": 5620,
+   "pos": [
+    34,
+    16,
+    40
+   ],
+   "dir": [
+    -0.63,
+    -0.24,
+    -0.74
+   ],
+   "calls": 153,
+   "tris": 60408,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nВращение — перетаскивание · зум — колесо / щипок"
+  },
+  "s5": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 280,
+   "first": 5620,
+   "pos": [
+    34,
+    16,
+    40
+   ],
+   "dir": [
+    -0.63,
+    -0.24,
+    -0.74
+   ],
+   "calls": 199,
+   "tris": 64080,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nВращение — перетаскивание · зум — колесо / щипок"
+  },
+  "night": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 345,
+   "first": 5620,
+   "pos": [
+    34,
+    16,
+    40
+   ],
+   "dir": [
+    -0.63,
+    -0.24,
+    -0.74
+   ],
+   "calls": 199,
+   "tris": 64080,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nДень\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nВращение — перетаскивание · зум — колесо / щипок"
+  },
+  "joint": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 379,
+   "first": 5620,
+   "pos": [
+    3.6,
+    10.7,
+    5.8
+   ],
+   "dir": [
+    -0.67,
+    -0.21,
+    -0.71
+   ],
+   "calls": 77,
+   "tris": 58396,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nВращение — перетаскивание · зум — колесо / щипок"
+  },
+  "walk0": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 409,
+   "first": 5620,
+   "pos": [
+    -26,
+    1.6,
+    0.35
+   ],
+   "dir": [
+    1,
+    -0.02,
+    -0.05
+   ],
+   "calls": 182,
+   "tris": 62028,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nПеретащите палец / мышь, чтобы пройти по мосту"
+  },
+  "walk5": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 448,
+   "first": 5620,
+   "pos": [
+    0,
+    1.6,
+    0.35
+   ],
+   "dir": [
+    1,
+    -0.02,
+    -0.05
+   ],
+   "calls": 95,
+   "tris": 56984,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nПеретащите палец / мышь, чтобы пройти по мосту"
+  },
+  "walk1": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 524,
+   "first": 5620,
+   "pos": [
+    26,
+    1.6,
+    0.35
+   ],
+   "dir": [
+    1,
+    -0.02,
+    -0.05
+   ],
+   "calls": 11,
+   "tris": 46136,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nПеретащите палец / мышь, чтобы пройти по мосту"
+  },
+  "reset": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 577,
+   "first": 5620,
+   "pos": [
+    34,
+    16,
+    40
+   ],
+   "dir": [
+    -0.63,
+    -0.24,
+    -0.74
+   ],
+   "calls": 199,
+   "tris": 64080,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nВращение — перетаскивание · зум — колесо / щипок"
+  },
+  "drag": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 602,
+   "first": 5620,
+   "pos": [
+    -10.08,
+    25.9,
+    47.95
+   ],
+   "dir": [
+    0.19,
+    -0.42,
+    -0.89
+   ],
+   "calls": 198,
+   "tris": 64060,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nВращение — перетаскивание · зум — колесо / щипок"
+  },
+  "zoom": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 618,
+   "first": 5620,
+   "pos": [
+    -12.84,
+    23.82,
+    40.1
+   ],
+   "dir": [
+    0.27,
+    -0.44,
+    -0.85
+   ],
+   "calls": 192,
+   "tris": 63964,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход\nВращение — перетаскивание · зум — колесо / щипок"
+  },
+  "mobile": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 65,
+   "first": 3353,
+   "pos": [
+    34,
+    16,
+    40
+   ],
+   "dir": [
+    -0.63,
+    -0.24,
+    -0.74
+   ],
+   "calls": 107,
+   "tris": 59352,
+   "scroll": [
+    390,
+    844
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход"
+  },
+  "mobilewalk": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 225,
+   "st": {
+    "BoxGeometry": 116,
+    "CylinderGeometry": 52,
+    "TubeGeometry": 4,
+    "TorusGeometry": 14,
+    "PlaneGeometry": 2,
+    "SphereGeometry": 1,
+    "IcosahedronGeometry": 36
+   },
+   "frames": 112,
+   "first": 3353,
+   "pos": [
+    -10.3,
+    1.6,
+    0.35
+   ],
+   "dir": [
+    1,
+    -0.02,
+    -0.05
+   ],
+   "calls": 104,
+   "tris": 58040,
+   "scroll": [
+    390,
+    844
+   ],
+   "buttons": 9,
+   "bad": [],
+   "text": "АРКА 48\nпешеходный мост · концепция\nНастил 48×4 = 192 м² · Панели 2×1 м: 108 шт. (запас 12,5%)\nСумерки\nСБОРКА\n1 · Устои\n2 · Балки\n3 · Арки и подвески\n4 · Настил\n5 · Перила и свет\nРАКУРС\nОбщий вид\nУзел подвески\nПроход"
+  }
+ },
+ "errors": [],
+ "network": [],
+ "sec": 33.125
+}

@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2c373a">
+<title>Арка 48 — пешеходный мост в Кыргызстане</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overscroll-behavior:none;overflow:hidden}
+body{font:14px Arial,Helvetica,sans-serif;color:#fff;background:#8cb5c1;-webkit-tap-highlight-color:transparent;--ink:#162426;--accent:#f3c28a;--line:#ffffff38;--edge:clamp(22px,3.5vw,70px);--safe:max(28px,env(safe-area-inset-bottom))}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}canvas:active{cursor:grabbing}canvas.walk{cursor:ew-resize}
+#screen{position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,#0e232d68 0%,#1421261e 16%,transparent 29%,transparent 64%,#101c2022 73%,#0b151bf0 112%);user-select:none}
+button,summary,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{border:none;background:none;display:flex;align-items:center;justify-content:center;gap:9px;margin:0;font-size:14px;font-weight:500;line-height:1.1;letter-spacing:.01em;border-radius:100px;transition:background .18s,color .18s,transform .18s}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:hover{background:#ffffff22}button:active{transform:scale(.96)}button[aria-pressed=true]{color:var(--ink);background:#fffaf0}
+svg{height:20px;width:20px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+header{position:absolute;top:max(33px,env(safe-area-inset-top));left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;align-items:flex-start}
+#brand{filter:drop-shadow(0 1px 7px #241d1748)}.eyebrow{font-size:10px;line-height:1.2;letter-spacing:.19em;text-transform:uppercase;font-weight:600;display:flex;gap:13px;align-items:center}
+#brand .eyebrow:before{content:"";display:inline-block;width:24px;height:2px;background:var(--accent)}
+h1{font-size:clamp(48px,4.8vw,76px);font-weight:500;line-height:.99;letter-spacing:-.045em;margin:10px 0 7px -3px}
+h1 span{font-weight:300;letter-spacing:-.05em}#sub{opacity:.9;font-size:14px;letter-spacing:.025em}
+.glass{background:rgba(17,28,31,.73);border:1px solid #fff3;box-shadow:0 4px 22px #0c1c201c;backdrop-filter:blur(17px) saturate(118%);-webkit-backdrop-filter:blur(17px) saturate(118%);pointer-events:auto}
+#toolbar,#light,#views,#assemble,.group,.bottom,.stageSlots,#zoom,.stats{display:flex;align-items:center}
+#toolbar{gap:10px}#light{padding:4px;border-radius:50px}#light button{height:38px;padding:0 17px;font-size:13px}#light svg{width:17px;height:17px}
+.circle{width:48px;height:48px;padding:0}.circle:hover{background:#29383cdd}
+#details{display:none;pointer-events:auto;position:absolute;right:var(--edge);top:96px;width:355px;color:var(--ink);background:#fcfaf3;border-radius:20px;box-shadow:0 18px 60px #1117;padding:25px 26px 24px;z-index:4;user-select:text;max-height:calc(100% - 135px);overflow:auto}#details.open{display:block}
+#details .eyebrow{color:#956034}#details h2{font-weight:500;font-size:27px;letter-spacing:-.035em;margin:13px 0 21px}#close{position:absolute;top:15px;right:15px;width:34px;height:34px;background:#e8e6df}
+#details dl{margin:0;line-height:1.4}#details dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #2337381f;padding:9px 0;font-size:13px}
+dt{color:#56605f}dd{text-align:right;margin:0;font-weight:600}
+#formula{color:#334643;line-height:1.5;padding:15px;background:#e8ede7;border-radius:11px;margin:18px 0 12px;font-variant-numeric:tabular-nums;font-size:13px}#formula strong{display:block;font-size:21px;font-weight:500;letter-spacing:-.03em}#details p{font-size:12px;line-height:1.45;color:#646560;margin:0}
+.bottom{position:absolute;left:var(--edge);bottom:var(--safe);right:var(--edge);justify-content:space-between;align-items:flex-end;gap:18px}
+#views,#assemble{height:58px;padding:5px;border-radius:40px}#views{gap:3px}#views button{padding:0 clamp(15px,1.4vw,27px);height:46px}
+#assemble{padding-left:24px;padding-right:7px;gap:18px}
+.stageSlots{gap:5px}.stageSlots button{position:relative;height:42px;width:42px;color:#ffffffb8;isolation:isolate;font-variant-numeric:tabular-nums;font-size:14px}
+.stageSlots button:after{content:"";position:absolute;bottom:3px;height:2px;width:13px;border-radius:5px;background:#efd4ad7a}
+.stageSlots button.filled{color:#fff}.stageSlots button.filled:after{background:var(--accent)}
+.stageSlots button[aria-pressed=true]{background:var(--accent);color:#201d17}.stageSlots button[aria-pressed=true]:after{display:none}
+.group{gap:12px}#zoom{border-radius:50px;padding:5px}#zoom button{height:46px;width:46px}#zoom i{display:block;width:1px;height:22px;background:var(--line)}
+#reset{width:58px;height:58px}
+.stats{position:absolute;left:var(--edge);bottom:calc(var(--safe) + 87px);gap:0;pointer-events:auto;border-radius:0;padding:0;justify-content:flex-start;text-align:left;text-shadow:0 1px 12px #0910127a}
+.stats:hover{background:none}.stats:active{transform:none}.datum{padding:0 24px;border-left:1px solid #ffffff42}.datum:first-child{border:0;padding-left:0}.datum strong{font-size:27px;font-weight:400;letter-spacing:-.04em;display:block;white-space:nowrap}.datum small{display:block;margin-top:6px;color:#fffdfaeb;font-size:12px;font-weight:400;letter-spacing:.015em}
+.stats svg{margin-left:-7px;width:15px;height:15px;align-self:flex-start;margin-top:8px}
+#caption{position:absolute;right:var(--edge);bottom:calc(var(--safe) + 93px);font-size:12px;line-height:1.5;letter-spacing:.02em;text-align:right;text-shadow:0 2px 6px #0009;max-width:40%}
+#caption b{display:block;font-weight:400;color:#ffedcd;font-size:18px;letter-spacing:-.02em;margin-bottom:5px}
+#guide{display:flex;gap:8px;align-items:center;justify-content:flex-end;color:#fffffff0}#guide svg{height:18px;width:18px}
+#travel{display:none;position:absolute;left:var(--edge);bottom:calc(var(--safe) + 82px);width:clamp(330px,35vw,560px);border-radius:21px;padding:15px 22px;pointer-events:auto}#travel>div{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}#distance{font-variant-numeric:tabular-nums;color:#ffdab3}
+#travel input{display:block;width:100%;margin:9px 0 0;height:20px;accent-color:var(--accent);touch-action:none;cursor:ew-resize}
+body.inWalk #travel{display:block}body.inWalk .stats,body.inWalk #zoom{display:none}
+@media(max-width:1000px){#assemble{gap:8px;padding-left:16px}.stageSlots{gap:2px}.stageSlots button{width:36px;height:36px}#views button{padding:0 13px;gap:5px}.group{gap:8px}#reset{height:48px;width:48px}#zoom button{width:35px;height:37px}#views,#assemble{height:49px}#views button{height:37px}.bottom{gap:7px}.stats{bottom:calc(var(--safe) + 76px)}.datum{padding:0 16px}}
+@media(max-width:830px) and (min-width:651px){#assemble>span{display:none}#views svg{display:none}#views button{font-size:13px;padding:0 11px}#caption{display:none}#light button{padding:0 10px}#travel{bottom:calc(var(--safe) + 75px)}}
+@media(max-width:650px){body{--edge:19px;--safe:max(18px,env(safe-area-inset-bottom))}header{top:max(24px,env(safe-area-inset-top))}h1{font-size:42px;margin:8px 0 5px -2px}.eyebrow{font-size:9px;gap:8px;letter-spacing:.16em}#brand .eyebrow:before{width:15px}#brand .eyebrow{max-width:190px}#sub{font-size:12px}#toolbar{gap:6px}#light button{padding:0;width:36px;height:36px}#light{padding:3px}#light span{display:none}#info{width:44px;height:44px}#info svg{width:19px}#details{width:calc(100% - 2 * var(--edge));top:82px;max-height:calc(100% - 110px)}
+#screen{background:linear-gradient(180deg,#0c20277d 0%,#0a1c2121 16%,transparent 31%,transparent 56%,#0c161d40 70%,#08151bea 100%)}.bottom{display:grid;grid-template-columns:1fr;gap:10px}#views,#assemble{width:100%;height:52px;justify-content:space-between}#views button{font-size:14px;flex:1;height:40px;padding:0 7px;gap:7px}#views svg{width:18px}
+#assemble{padding:4px 8px 4px 19px;font-size:13px}.stageSlots{gap:4px}.stageSlots button{width:clamp(34px,10.2vw,40px);height:40px}#assemble{grid-row:1}#views{grid-row:2}
+.group{position:absolute;right:0;bottom:calc(100% + 96px);flex-direction:column-reverse}#zoom{flex-direction:column;padding:3px}#zoom i{height:1px;width:22px}#zoom button{height:37px;width:37px}#reset{width:45px;height:45px}
+.stats{bottom:calc(var(--safe) + 139px);width:calc(100% - 2 * var(--edge));justify-content:space-between}.datum{padding:0 0 0 5vw}.datum strong{font-size:22px}.datum small{font-size:11px;margin-top:5px}.stats svg{display:none}#caption{bottom:calc(var(--safe) + 210px);left:var(--edge);text-align:left;max-width:75%;font-size:12px}#caption b{font-size:16px}#guide{display:none}
+#travel{width:calc(100% - 2 * var(--edge));bottom:calc(var(--safe) + 126px);padding:12px 18px;border-radius:16px}body.inWalk #caption{bottom:calc(var(--safe) + 206px)}
+}
+@media(max-width:370px){#brand .eyebrow{letter-spacing:.07em;font-size:8px}#brand h1{font-size:37px}#sub{font-size:11px}.datum{padding-left:4vw}.datum strong{font-size:20px}#views button{font-size:12px}.stageSlots{gap:2px}}
+@media(max-height:720px){#details{padding:18px 22px 19px;top:89px;max-height:calc(100% - 102px)}#details h2{font-size:23px;margin:8px 0 12px}#details dl div{padding:6px 0}#formula{padding:10px 13px;margin:12px 0}#formula strong{font-size:19px}}
+@media(max-height:560px){body{--safe:12px;--edge:15px}header{top:15px}h1{font-size:36px}#sub,#guide{display:none}.datum strong{font-size:19px}.datum small{font-size:10px}.stats{bottom:calc(var(--safe) + 58px)}#caption{bottom:calc(var(--safe) + 59px)}#travel{bottom:calc(var(--safe) + 55px)}}
+</style>
+</head>
+<body>
+<div id="screen">
+<header>
+<div id="brand"><div class="eyebrow">Кыргызстан · Концепция</div><h1>АРКА <span>48</span></h1><div id="sub">Пешеходный мост</div></div>
+<div id="toolbar">
+<div id="light" class="glass" role="group" aria-label="Освещение">
+<button id="day" aria-label="День" title="День" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><span>День</span></button>
+<button id="dusk" aria-label="Сумерки" title="Сумерки" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.9 14A9.1 9.1 0 0 1 10 3.1 9.1 9.1 0 1 0 20.9 14Z"/></svg><span>Сумерки</span></button>
+</div>
+<button class="glass circle" id="info" title="Параметры и материалы" aria-label="Параметры и материалы" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 11v6m0-10v.2"/><circle cx="12" cy="12" r="9"/></svg></button>
+</div>
+</header>
+<aside id="details" aria-label="Параметры моста">
+<button id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+<div class="eyebrow">Арка 48</div><h2>Параметры моста</h2><dl id="spec"></dl><div id="formula"></div>
+<p>Вымышленный объект. Архитектурная концепция. Расчёт несущей способности и безопасности не проводился.</p>
+</aside>
+<button class="stats" id="openData" title="Открыть ведомость настила"></button>
+<div id="travel" class="glass"><div><span>Положение на мосту</span><span id="distance">0 / 48 м</span></div><input type="range" id="slider" min="0" max="1000" step="1" value="0" aria-label="Пройти от входа до выхода"></div>
+<div id="caption"><b id="status" aria-live="polite"></b><div id="guide"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/></svg><span id="hint">Тяните, чтобы вращать · Колесо для зума</span></div></div>
+<div class="bottom">
+<nav id="views" class="glass" aria-label="Камеры">
+<button data-view="hero" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10"/></svg>Обзор</button>
+<button data-view="joint" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3.5"/></svg>Узел</button>
+<button data-view="walk" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.8"/><path d="m6 12 2-3 4-2 3 4 4 1M12 8l-2 6 4 3v5m-4-8-2 4-4 3"/></svg>Проход</button>
+</nav>
+<div id="assemble" class="glass" role="group" aria-label="Этапы сборки"><span>Сборка</span><div class="stageSlots" id="steps"></div></div>
+<div class="group">
+<div id="zoom" class="glass"><button id="out" aria-label="Отдалить" title="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><i></i><button id="in" aria-label="Приблизить" title="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+<button id="reset" class="circle glass" title="Вернуть камеру" aria-label="Вернуть камеру"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2.3 7"/></svg></button>
+</div>
+</div>
+</div>
+<script src="./three.js"></script>
+<script>
+'use strict';
+(()=>{
+const T=THREE, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), C=c=>new T.Color(c), $=s=>document.getElementById(s);
+const P=Object.freeze({L:48,W:4,N:8,H:10,panelL:2,panelW:1,reserve:.125}), HALF=P.L/2,SEG=P.L/P.N,AREA=P.L*P.W,qty=Math.ceil(AREA/(P.panelL*P.panelW)*(1+P.reserve)),waterY=-17.6;
+const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:1}),DIM=(n,u)=>fmt(n)+' '+u;
+$('openData').innerHTML=[[DIM(P.L,'м'),'Длина'],[DIM(P.W,'м'),'Ширина'],[DIM(AREA,'м²'),'Настил'],[DIM(qty,'шт.'),'Панели']].map(([n,k])=>'<span class="datum"><strong>'+n+'</strong><small>'+k+'</small></span>').join('')+'<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>';
+$('spec').innerHTML=[['Длина и ширина',P.L+' × '+P.W+' м'],['Секции',P.N+' × '+SEG+' м'],['Две арки','Подъём '+P.H+' м'],['Подвески','2 × '+(P.N-1)+' шт.'],['Площадь настила',P.L+' × '+P.W+' = '+AREA+' м²'],['Панель',P.panelL+' × '+P.panelW+' м'],['Запас',fmt(P.reserve*100)+' %']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+$('formula').innerHTML='К закупке с округлением вверх<strong>'+qty+' панелей</strong>⌈'+AREA+' ÷ ('+P.panelL+' × '+P.panelW+') × '+fmt(100+P.reserve*100)+' %⌉ = '+qty;
+const names=['','Устои','Балки','Арки и подвески','Настил','Перила и свет'];
+for(let i=1;i<=5;i++){let b=document.createElement('button');b.title=names[i];b.textContent=i;b.setAttribute('aria-label',i+'. '+names[i]);b.onclick=()=>stage(i);$('steps').append(b)}
+const PI=Math.PI,TAU=2*PI,{sin,cos,abs,sqrt,min,max,floor,pow,exp}=Math;
+let seed=1228365;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const rr=(a,b)=>a+(b-a)*rand(),sat=x=>max(0,min(1,x)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>(t=sat(t),t*t*(3-2*t));
+const grid=Float32Array.from({length:256*256},()=>rand());
+function noise(x,y){let i=floor(x),j=floor(y),a=smooth(x-i),b=smooth(y-j),n=(i,j)=>grid[(i&255)+((j&255)<<8)];return mix(mix(n(i,j),n(i+1,j),a),mix(n(i,j+1),n(i+1,j+1),a),b)}
+function fb(x,y){return .56*noise(x,y)+.26*noise(x*2.1+5,y*2.1)+.12*noise(x*4.41,y*4.41+7)+.06*noise(x*9.1,y*9.1)}
+const canvas=document.createElement('canvas');document.body.prepend(canvas);
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:false});
+const gl=renderer.getContext(),dbg=gl.getExtension('WEBGL_debug_renderer_info'),soft=!!(dbg&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=soft?T.BasicShadowMap:T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.08,650),control=new T.OrbitControls(camera,canvas);
+control.enableDamping=true;control.dampingFactor=.11;control.enablePan=false;control.rotateSpeed=.58;control.zoomSpeed=.83;control.minPolarAngle=.08;control.maxPolarAngle=PI*.61;
+const parts=Array.from({length:6},(_,i)=>{let g=new T.Group();g.name=i?names[i]:'Ландшафт';scene.add(g);return g});
+const clock={value:0},dark={value:0},fog=new T.FogExp2(0xf7cfac,.0068);scene.fog=fog;
+const hemi=new T.HemisphereLight(0xd2ebff,0xffc3a2,1.52),sun=new T.DirectionalLight(0xffe6bf,2.55),rim=new T.DirectionalLight(0xb5dafa,.46);
+sun.position.set(-55,47,-24);rim.position.set(26,17,44);scene.add(hemi,sun,rim);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-48,right:48,top:42,bottom:-42,near:1,far:152});sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(soft?1536:2048,soft?1536:2048);sun.shadow.bias=-.00023;sun.shadow.normalBias=.032;sun.shadow.radius=1.7;
+const texSize=384,texData=new Uint8Array(texSize*texSize*4);
+for(let j=0;j<texSize;j++)for(let i=0;i<texSize;i++){
+ let x=i/texSize,y=j/texSize,off=(j*texSize+i)*4;
+ let n=(p,q=p)=>{
+ const xx=x*p,yy=y*q,ix=floor(xx),iy=floor(yy),a=smooth(xx-ix),b=smooth(yy-iy),nx=(ix+1)%p,ny=(iy+1)%q;
+ return mix(mix(grid[ix+iy*256],grid[nx+iy*256],a),mix(grid[ix+ny*256],grid[nx+ny*256],a),b)
+ },a=n(4),b=n(8),c=n(16),d=n(32),e=n(64),f=n(128),g=n(256);
+ texData[off]=255*(.32*a+.22*b+.17*c+.12*d+.09*e+.05*f+.03*g);
+ texData[off+1]=255*(.33*c+.24*d+.19*e+.14*f+.1*g);
+ texData[off+2]=255*(.25*n(8,128)+.3*n(16,256)+.18*n(32,256)+.17*n(16,64)+.1*rand());
+ texData[off+3]=rand()*255;
+}
+const atlas=new T.DataTexture(texData,texSize,texSize,T.RGBAFormat);atlas.wrapS=atlas.wrapT=T.RepeatWrapping;atlas.magFilter=T.LinearFilter;atlas.minFilter=T.LinearMipmapLinearFilter;atlas.generateMipmaps=true;atlas.needsUpdate=true;
+const unif={uField:{value:atlas},uTime:clock,uNight:dark};
+const custom=(m,code,head='')=>{
+ m.onBeforeCompile=sh=>{
+ Object.assign(sh.uniforms,unif);
+ sh.vertexShader='varying vec3 vP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=(modelMatrix*vec4(position,1.)).xyz;');
+ sh.fragmentShader='uniform sampler2D uField;uniform float uTime,uNight;varying vec3 vP;\n'+head+'\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+code+'\n');
+ };m.customProgramCacheKey=()=>code;return m;
+};
+const matte=(args={})=>new T.MeshLambertMaterial({vertexColors:true,...args}), metal=(spec=0x4c4a45,shininess=42)=>new T.MeshPhongMaterial({vertexColors:true,specular:spec,shininess});
+const stone=custom(matte({side:T.DoubleSide}),`
+ vec3 p=vP;
+ vec3 N=normalize(cross(dFdx(p),dFdy(p)));
+ vec2 q=vec2(p.z+p.x*.61,p.y+.085*p.x+.056*p.z);
+ float broad=texture2D(uField,q*.018).r;
+ float wear=texture2D(uField,vec2(q.x*.037,p.y*.011)).g;
+ float h=q.y+1.7*broad+.24*wear+.35*texture2D(uField,p.xz*.084).g;
+ vec4 beds=texture2D(uField,vec2(q.x*.014,h*.043));
+ vec4 flakes=texture2D(uField,q*vec2(.205,.325));
+ float veins=smoothstep(.56,.68,texture2D(uField,vec2(q.x*.008,h*.108)).b);
+ float split=smoothstep(.57,.72,texture2D(uField,vec2(q.x*.078,h*.017)).g);
+ float r=clamp(.13+.68*beds.r+.57*(beds.g-.48)+.39*(broad-.43),0.,1.);
+ vec3 mineral=mix(vec3(.32,.18,.15),vec3(1.62,1.57,1.43),r);
+ mineral=mix(mineral,vec3(1.22,1.19,1.05),.13*veins+.32*smoothstep(.68,.98,N.y));
+ mineral*=.6+.47*beds.b+.27*flakes.g+.13*flakes.a-.17*split+.14*(wear-.4);
+ float ridges=texture2D(uField,vec2(q.x*.008+wear*.002,h*.087)).g;
+ float fissure=texture2D(uField,vec2(q.x*.1,h*.022)).r;
+ float weather=texture2D(uField,q*.33).g;
+ float hline=.7*sin(h*9.+wear+beds.r*4.)+.3*sin(h*19.+3.*beds.g);
+ mineral*=.51+.49*smoothstep(-17.5,-10.,p.y);
+ mineral*=.81+.38*weather+.38*(ridges-.5)+.11*hline+.25*(fissure-.5);
+ mineral*=1.-.32*smoothstep(.55,.72,fissure)*smoothstep(.25,.7,weather);
+ mineral+=vec3(.065,.061,.058)*smoothstep(.57,.73,ridges);
+ mineral*=.74+.53*flakes.a;
+ vec4 grain=texture2D(uField,q*vec2(.63,.82)+vec2(.04*wear,.11*beds.g));
+ float fissures=smoothstep(.56,.755,grain.g+.1*(flakes.g-.45));
+ float shelf=smoothstep(.0,.29,.65-abs(fract(h*.76+.15*flakes.g)-.5));
+ mineral*=.9+grain.a*.24-.23*fissures;
+ mineral*=.89+.17*shelf+.15*(grain.r-.5);
+ mineral=mix(mineral,vec3(.72,.73,.69),.08+.14*smoothstep(.64,.83,grain.r));
+ diffuseColor.rgb*=mineral;
+`);
+const timber=custom(matte(),`
+ vec2 q=vec2(vP.x*.17,vP.z*.78+vP.y*.9);q.y+=.008*texture2D(uField,q*.38).r;
+ vec4 fibre=texture2D(uField,q);
+ float lines=1.-smoothstep(.003,.037+min(.035,fwidth(vP.z)*1.5),abs(fract(vP.z*6.)-.5));
+ diffuseColor.rgb*=(.51+.67*fibre.b+.28*fibre.g+.1*fibre.a)*(1.-.58*lines);
+`);
+const cement=custom(matte(),`
+ vec2 q=vec2(vP.x+vP.z*.73,vP.y+vP.z*.28);
+ vec4 n0=texture2D(uField,q*.14);
+ diffuseColor.rgb*=.72+.26*n0.g+.17*n0.a+.12*texture2D(uField,q*vec2(.4,.018)).g;
+`);
+const plants=matte({side:T.DoubleSide}),steel=metal(0x4a4540,44),satin=metal(0x333231,26),flat=matte(),chrome=metal(0xaaa49d,67),lightMat=new T.MeshBasicMaterial({color:0xfff1cf,vertexColors:true});
+const pathMat=custom(matte({side:T.DoubleSide}),`
+ vec4 paving=texture2D(uField,vP.xz*.26);
+ float lines=step(.983,fract(vP.x*1.35))+step(.99,fract(vP.z*.76+.5*mod(floor(vP.x*1.35),2.)));
+ diffuseColor.rgb*=(.75+.22*paving.g+.26*paving.a)*(1.-.23*lines);
+`);
+const batches=new Map(),colours=new Map();
+function color(c){if(c?.isColor)return c;if(!colours.has(c))colours.set(c,C(c));return colours.get(c)}
+function buf(part,m){
+ const key=part*10000+m.id;if(!batches.has(key))batches.set(key,{part,m,p:[],n:[],c:[],i:[]});return batches.get(key)
+}
+function tri(b,a,d,e,c,cd=c,ce=c){
+ const ux=d[0]-a[0],uy=d[1]-a[1],uz=d[2]-a[2],vx=e[0]-a[0],vy=e[1]-a[1],vz=e[2]-a[2];
+ let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx,k=1/(sqrt(x*x+y*y+z*z)||1);x*=k;y*=k;z*=k;
+ let i=b.p.length/3;b.p.push(...a,...d,...e);b.n.push(x,y,z,x,y,z,x,y,z);b.i.push(i,i+1,i+2);
+ for(let t of [c,cd,ce]){let h=color(t);b.c.push(h.r,h.g,h.b)}
+}
+function quad(b,a,d,e,f,c,cf=c){tri(b,a,d,e,c,c,cf);tri(b,a,e,f,c,cf,cf)}
+function commit(){
+ for(let b of batches.values()){
+ const geo=new T.BufferGeometry();for(const [name,arr] of [['position',b.p],['normal',b.n],['color',b.c]])geo.setAttribute(name,new T.Float32BufferAttribute(arr,3));
+ geo.setIndex(b.i);let o=new T.Mesh(geo,b.m);o.castShadow=b.m!==lightMat&&b.m!==pathMat&&b.m!==mountains&&b.m.name!=='river';o.receiveShadow=b.m.name!=='river';parts[b.part].add(o)
+ }batches.clear()
+}
+const unit=new T.BoxGeometry(1,1,1),cyCache={},sph=new T.SphereGeometry(1,10,7),identity=new T.Quaternion(),up=V(0,1,0);
+function solid(part,m,c,geo,x,y,z,sx,sy,sz,rot=identity){
+ let b=buf(part,m),p=geo.attributes.position,n=geo.attributes.normal,id=geo.index.array,l=b.p.length/3,a=color(c),v=V();
+ for(let j=0;j<p.count;j++){
+ v.set(p.getX(j)*sx,p.getY(j)*sy,p.getZ(j)*sz).applyQuaternion(rot);b.p.push(x+v.x,y+v.y,z+v.z);
+ v.set(n.getX(j)/sx,n.getY(j)/sy,n.getZ(j)/sz).normalize().applyQuaternion(rot);b.n.push(v.x,v.y,v.z);b.c.push(a.r,a.g,a.b)
+ }
+ for(let j=0;j<id.length;j++)b.i.push(l+id[j]);
+}
+const box=(p,m,c,x,y,z,w,h,d,rot)=>solid(p,m,c,unit,x,y,z,w,h,d,rot);
+const ball=(p,m,c,x,y,z,w,h=w,d=w)=>solid(p,m,c,sph,x,y,z,w,h,d);
+const turn=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z));
+function rod(p,m,c,A,B,r,k=10){
+ let geo=cyCache[k]??(cyCache[k]=new T.CylinderGeometry(1,1,1,k)),D=V().subVectors(B,A),len=D.length(),rot=new T.Quaternion().setFromUnitVectors(up,D.normalize());
+ solid(p,m,c,geo,(A.x+B.x)/2,(A.y+B.y)/2,(A.z+B.z)/2,r,len,r,rot)
+}
+function beam(p,m,c,A,B,w,d){
+ let D=V().subVectors(B,A),len=D.length(),rot=new T.Quaternion().setFromUnitVectors(up,D.normalize());
+ box(p,m,c,(A.x+B.x)/2,(A.y+B.y)/2,(A.z+B.z)/2,w,len,d,rot)
+}
+const post=(p,m,c,x,z,y0,y1,r,k=10)=>rod(p,m,c,V(x,y0,z),V(x,y1,z),r,k);
+// Небо и дальние хребты
+const sky=new T.Mesh(new T.SphereGeometry(500,48,28),new T.ShaderMaterial({
+ side:T.BackSide,depthWrite:false,uniforms:unif,
+ vertexShader:`varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying vec3 dir;uniform sampler2D uField;uniform float uTime,uNight;
+ void main(){
+ vec3 d=normalize(dir),s=normalize(vec3(.63,.16,-.84));float h=max(0.,d.y);
+ float glow=max(0.,dot(d,s));
+ vec3 day=mix(vec3(1.,.809,.579),vec3(.18,.46,.68),smoothstep(-.08,.34,h));
+ vec3 dusk=mix(vec3(.7,.305,.188),vec3(.024,.058,.153),smoothstep(-.09,.27,h));
+ vec3 c=mix(day,dusk,uNight);
+ vec2 q=d.xz/max(.04,h+.035)*vec2(.028,.066)+vec2(.00035*uTime,0.);
+ float cloud=texture2D(uField,q).r*.84+.16*texture2D(uField,q*2.1).g;
+ c=mix(c,mix(vec3(1.,.941,.87),vec3(.41,.205,.22),uNight),smoothstep(.49,.68,cloud)*smoothstep(.008,.16,h)*.8);
+ c+=mix(vec3(.75,.51,.29),vec3(.68,.191,.058),uNight)*(pow(glow,19.)*.53+pow(glow,220.)*.3);
+ gl_FragColor=vec4(c,1.);
+ #include <colorspace_fragment>
+ }`
+}));sky.frustumCulled=false;sky.renderOrder=10;scene.add(sky);
+const mountains=custom(matte({side:T.DoubleSide}),`
+ vec3 N=normalize(cross(dFdx(vP),dFdy(vP)));
+ vec4 e=texture2D(uField,vP.xz*.025+vP.y*.004);
+ float sn=smoothstep(19.,36.,vP.y+e.r*21.+N.y*17.-8.);
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.87,.90,.89),sn);
+ diffuseColor.rgb*=.75+.44*e.g+.14*e.a;`);
+const mb=buf(0,mountains);
+for(let k=0;k<3;k++){
+ let prev;
+ for(let i=0;i<=132;i++){
+ let col=[],a=i*TAU/132;
+ for(let j=0;j<=7;j++){
+ let t=j/7,rad=85+k*55+t*(60+k*12),x=rad*cos(a),z=rad*sin(a);
+ let ridge=fb(17*cos(a)+1.4*t+k*2,17*sin(a)+k*31)+.26*noise(x*.14,z*.14);
+ let h=-28+pow(t,.86)*(13+(k+1)*8+ridge*(k*9+24)) +t*(1-abs(ridge-.4)*2.1)*4;
+ col.push([x,h,z])
+ }
+ if(prev)for(let j=0;j<7;j++){
+ const base=C([0x7f6154,0x625a59,0x625d5e][k]).multiplyScalar(.76+.41*j/10);
+ quad(mb,prev[j],col[j],col[j+1],prev[j+1],base)
+ }prev=col;
+ }
+}
+commit();
+// Слои каньона и террасы
+const sides=[-1,1],bend=z=>-z*.22+3.8*sin(z*.077)-3*sin(z*.041);
+const radius=(s,z)=>11.4+1.4*sin(z*.176+s)+1.9*(noise(z*.095,s*25)-.5)+2.15*sin(.046*z+1.2*s);
+const edge=(s,z)=>mix(24.75,21.5+2.2*sin(.15*z+s*.32)+4.5*(noise(z*.112,s*10)-.5)+.9*(noise(z*.5,79*s)-.5),smooth((abs(z)-2.65)/6.2));
+const rimTop=(s,z)=>-.94+smooth((abs(z)-2.8)/15)*(1+6*(fb(z*.065,45*s)-.55)+1.2*sin(z*.12+s*2)) +smooth((abs(z)-26)/27)*(4+9*(fb(z*.073,67*s)-.36));
+function land(s,d,z){
+ const rim=rimTop(s,z),dx=d-edge(s,z),clear=smooth((abs(z)-2.5)/4.8),fall=smooth((abs(z)-34)/32);
+ let coarse=(fb((d+s*20)*.054,z*.057)-.37),fine=noise(d*.54,z*.68);
+ let soften=(s<0&&z>0)?(1-.8*smooth((z-4)/6)*(1-smooth((z-43)/24))):1;
+ return mix(rim,-.28+coarse*.65, smooth(dx/8)) +clear*soften*(.19*(fine-.5)+.6*coarse+smooth((dx-1)/24)*(2.9+coarse*28+fall*10)+smooth((dx-20)/39)*(4+coarse*28+fall*7));
+}
+let rockBuf=buf(0,stone);
+const strata=[[-1.5,-3],[-.4,.4],[.3,1.4],[1.4,2.6],[2.15,3.7],[2.7,4.2],[3.1,4.7],[4.3,5.0],[5.1,4.8],[5.5,5.5],[5.86,6.1],[6.4,6.2],[7.1,6.6],[8.9,6.35],[9.45,6.27],[9.84,6.9],[10.32,7.8],[11.55,7.9],[12.3,7.75],[12.54,8.4],[12.92,9.05],[13.36,8.99],[14.93,8.9],[15.77,9.2],[16.56,10]];
+function profile(s,z,j){
+ let w=radius(s,z),e=edge(s,z),top=rimTop(s,z),[ay,ax]=strata[j],t=ay/16.56;
+ let d=mix(w,e,ax/10),
+ dx=noise(z*.4+s*7,t*4)-.5,dy=noise(z*.14,t*2+s*3)-.5;
+ let h=mix(waterY,top,t)+(.18*sin(z*.97)+dy*1.6+.46*sin(z*.28+s*1.5)+.22*dx)*sin(t*PI);
+ d+=(dx*1.3+(noise(z*.104+7*s,t*1.48)-.5)*2.1+.12*sin(z*4.1))*sin(t*PI);
+ return [bend(z)+s*d,h,z]
+}
+function groundColor(s,d,z){let n=fb(d*.13,z*.14);return C(0xad603d).lerp(C(0xdab179),sat((n-.18)*1.37)).multiplyScalar(.85+noise(d*.52,z*.62)*.38)}
+for(let s of sides){
+ let prev,colors;
+ for(let i=0;i<=196;i++){
+ let z=(i-98)*(.71+pow(abs(i-98)/98,2.)*.605),cur=[],cc=[],e=edge(s,z),center=bend(z);
+ for(let j=0;j<strata.length;j++){
+ let a=profile(s,z,j);cur.push(a);
+ let light=[.44,.65,1.03,.93,.96,.66,.98,.91,.76,.63,1.08,.92,.84,.79,.53,.8,1.12,1,.67,.71,1.11,1.08,.99,1.12,1.2][j];
+ let base=C(j<4?0xdbac79:j<10?0xac5635:j<15?0xba5935:j<20?0xca7146:0xc66b40);
+ base.multiplyScalar(light*(.79+.34*noise(z*.13,s*10+j*.11)+.18*noise(z*.49,j)));
+ cc.push(base);
+ }
+ for(let j=1;j<=24;j++){
+ let d=e+j*.78+j*j*.154,h=land(s,d,z);cur.push([center+s*d,h,z]);
+ cc.push(groundColor(s,d,z));
+ }
+ if(prev)for(let j=0;j<cur.length-1;j++){
+ let a=prev[j],b=cur[j],f=prev[j+1],d=cur[j+1];
+ if(s===1){tri(rockBuf,a,b,d,colors[j],cc[j],cc[j+1]);tri(rockBuf,a,d,f,colors[j],cc[j+1],colors[j+1])}
+ else{tri(rockBuf,a,d,b,colors[j],cc[j+1],cc[j]);tri(rockBuf,a,f,d,colors[j],colors[j+1],cc[j+1])}
+ }
+ prev=cur;colors=cc;
+ }
+}
+commit();rockBuf=buf(0,stone);
+function rock(x,y,z,rx,ry,rz,base=0xb96440,tiers=2){
+ if(abs(z)<2.9+1.25*rz&&abs(x)>18.)return;let n=tiers===1?5:tiers>3?9:6,angles=[],prev,pc;
+ let shift=rr(-.4,.4),tilt=rr(-.25,.22),tint=C(base).multiplyScalar(rr(.78,1.16));
+ for(let k=0;k<n;k++){let a=TAU*(k+rr(-.21,.21))/n+shift;angles.push([cos(a)*rr(.85,1.13),sin(a)*rr(.85,1.12)])}
+ for(let j=0;j<=tiers;j++){
+ let t=j/tiers,layer=[],r=(j===tiers?rr(.42,.76):1-.13*t)*(j%3===2?.89:1),cc=tint.clone().multiplyScalar(j===0?.58:j===tiers?1.21:rr(.75,1.1));
+ for(let [u,v] of angles){
+ let f=r*rr(.91,1.07);layer.push([x+rx*(f*u+t*tilt),y+ry*(t-.24+rr(-.08,.07)+.1*u*shift),z+rz*(v*f+t*shift*.34)])
+ }
+ if(prev)for(let k=0;k<n;k++){let j2=(k+1)%n;quad(rockBuf,prev[k],layer[k],layer[j2],prev[j2],pc,cc)}
+ prev=layer;pc=cc
+ }
+ for(let k=0;k<n;k++)tri(rockBuf,prev[(k+1)%n],prev[k],[x+tilt*rx,y+ry*.82,z],pc)
+}
+for(let s of sides){
+ for(let i=0;i<280;i++){
+ let z=rr(-83,90),j=[2,3,4,5,9,10,15,16,20,23,24][floor(rr(0,11))],pos=profile(s,z,j),r=rr(.21,1.03)*(j>4?1.6:1);
+ if(abs(z)<3.2&&j>20)continue;
+ rock(pos[0]+s*r*.18,pos[1]-.24*r,pos[2],r*rr(.71,1.48),r*rr(.58,1.32),r*rr(.8,2),j<6?0xc59061:0xc56b42,rand()<.66?1:2);
+ }
+ for(let i=0;i<91;i++){
+ let z=rr(-95,92),d=edge(s,z)+rr(5,37);if(abs(z)<7||s<0&&z>11&&z<58&&d<40)continue;
+ let h=land(s,d,z),w=rr(2.1,8.7),height=rr(2.5,12.2)*smooth((abs(z)-4)/16);
+ let near=s<0&&z>6&&z<58;
+ rock(bend(z)+s*d,h-1,z,w*(near?.37:1),height*(near?.08:1),w*rr(.87,1.6),0xb85e3c,5);
+ }
+ for(let i=0;i<280;i++){
+ let z=rr(-55,59),d=radius(s,z)+rr(-1.25,4.2),h=waterY+.17*(d-radius(s,z)),r=rr(.07,.69);
+ rock(bend(z)+s*d,h-.09,z,r*rr(.8,1.7),r*rr(.67,1.3),r*rr(.71,1.43),rand()>.5?0x96816e:0xaf8c69,1);
+ }
+ for(let i=0;i<155;i++){
+ let z=rr(-39,42);if(abs(z)<3.1)continue;
+ let d=edge(s,z)+rr(.1,17),r=rr(.15,1.32);
+ rock(bend(z)+s*d,land(s,d,z)-.21*r,z,r,r*rr(.56,1.25),r*1.29,0xb47550,1);
+ }
+}
+commit();
+// Вода, струи и рябь
+const waterMat=custom(matte({side:T.DoubleSide}),`
+ vec2 pos=vP.xz;
+ vec2 w=pos*vec2(.066,.022)+vec2(.0008,-.017)*uTime;
+ vec4 longw=texture2D(uField,w*.69);
+ vec4 cur=texture2D(uField,w*2.6+longw.rg*.22);
+ vec4 ripple=texture2D(uField,pos*vec2(.13,.24)+.14*cur.rg-vec2(.024,.065)*uTime);
+ float bank=abs(vColor.r*2.-1.);
+ float veil=smoothstep(.68,1.07,bank+.22*(cur.r-.4));
+ float sunlit=smoothstep(.21,.84,cur.r*.5+longw.r*.5);
+ vec3 lake=mix(vec3(.005,.115,.15),vec3(.012,.474,.422),sunlit+.17);
+ lake=mix(lake,vec3(.204,.542,.421),veil*.73);
+ float foam=smoothstep(.60,.76,cur.g*.46+ripple.g*.40+.14*cur.r+.05*veil);
+ float flash=smoothstep(.58,.77,ripple.b+.08*(cur.g-.5));
+ lake+=vec3(.22,.33,.34)*(ripple.r-.32)*.36;
+ vec4 surf=texture2D(uField,vec2(pos.x*.098+uTime*.004,pos.y*.16-uTime*.041)+ripple.rg*.024);
+ float foil=smoothstep(.58,.75,ripple.g+.21*(surf.r-.4));
+ float current=texture2D(uField,vec2(pos.x*.22+longw.r*.19,pos.y*.035-uTime*.02)).g;
+ float wave=smoothstep(.58,.69,surf.b)*(1.-smoothstep(.64,.74,surf.b));
+ lake+=vec3(.61,.87,.94)*(foam*(.46+.65*veil)+.29*flash+.13*foil+.16*wave);
+ lake+=vec3(.12,.19,.2)*(current-.42);
+ lake*=.63+.44*smoothstep(.04,.65,.52+pos.x*.047-.32*(cur.r-.34));
+ lake+=vec3(.16,.22,.2)*smoothstep(.55,.73,surf.g)*veil;
+ lake+=vec3(.085,.12,.14)*smoothstep(.45,.71,ripple.b)*(1.-veil);
+ lake*=1.-.23*(1.-smoothstep(1.6,2.7,abs(pos.y-10.1)))*smoothstep(-4.,-1.5,pos.x);
+ lake*=.85+.12*surf.a;
+ diffuseColor.rgb=lake;
+`);
+waterMat.name='river';let wb=buf(0,waterMat);
+for(let i=-140;i<140;i++){
+ let p=z=>[bend(z)-radius(-1,z)-1.25,waterY,z],q=z=>[bend(z)+radius(1,z)+1.25,waterY,z];
+ quad(wb,p(i),p(i+1),q(i+1),q(i),C(0x000000),C(0xffffff))
+}
+commit();
+// Можжевельник, травы и тополя
+const forestCanvas=document.createElement('canvas');forestCanvas.width=1024;forestCanvas.height=512;
+const fc=forestCanvas.getContext('2d',{willReadFrequently:true});
+function foliage(type){
+ fc.save();fc.translate(128+type*256,507);fc.scale(1,-1);
+ function stem(x1,y1,x2,y2,w,col){fc.strokeStyle=col;fc.lineWidth=w;fc.beginPath();fc.moveTo(x1,y1);fc.lineTo(x2,y2);fc.stroke()}
+ function leaves(cx,cy,rx,ry,count,scale){
+ for(let i=0;i<count;i++){
+ const a=rr(0,TAU),r=sqrt(rand()),x=cx+cos(a)*rx*r,y=cy+sin(a)*ry*r;
+ let val=floor(rr(60,155)+y*.12+24*(1-r));
+ fc.fillStyle='rgb('+val+','+(val+6)+','+(val-7)+')';fc.beginPath();fc.ellipse(x,y,rr(2,7)*scale,rr(3,10)*scale,rr(-1.5,1.5),0,TAU);fc.fill();
+ }
+ }
+ if(type===1||type===3){
+ stem(0,0,0,482,6,'#746759');
+ for(let j=0;j<83;j++){
+ let y=57+j*5,reach=(1-y/522)**.71,side=j%2?1:-1,x=side*reach*rr(38,127),dy=rr(-31,20)*reach;
+ stem(0,y,x,y+dy,rr(1,4),'#555552');
+ for(let k=0;k<8;k++){let f=rr(0,1),cx=x*f,cy=y+dy*f+rr(-8,10);
+ stem(cx,cy,cx+rr(3,19)*reach*side,cy+rr(-27,29)*reach,rr(1,4),'#858679');
+ leaves(cx,cy,rr(5,15)*reach+2,rr(10,21),10,.55);
+ }
+ }
+ leaves(0,466,8,28,80,.61)
+ }else if(type===2){
+ stem(0,0,0,473,9,'#81765f');
+ for(let j=0;j<58;j++){
+ let y=rr(97,448),x=rr(-78,78)*sqrt((475-y)/360);
+ stem(0,y-54,x,y,2,'#938470');leaves(x,y,rr(13,39),rr(31,51),135,1.12)
+ }
+ }else for(let j=0;j<36;j++){
+ let x=rr(-92,92),y=rr(121,453)-abs(x)*1.05;
+ stem(0,0,x,y,4,'#83745c');leaves(x,y,rr(17,35),rr(29,72),94,1.18)
+ }
+ fc.restore()
+}
+for(let i=0;i<4;i++)foliage(i);
+const leafMap=new T.CanvasTexture(forestCanvas);
+const leafMaterial=new T.MeshLambertMaterial({map:leafMap,vertexColors:true,alphaTest:.49,side:T.DoubleSide});
+const crowns={positions:[],colors:[],uv:[],indices:[]};
+function tree(x,y,z,h,type){
+ if(abs(z)<3.4)return;
+ let c=C(type===1?0x618162:type===2?0xb9b453:0x9c9855).multiplyScalar(rr(.76,1.47));
+ let band=type===1&&rand()>.5?3:type,w=h*(type===0?rr(.82,1.35):type===1?.34:.22),heading=rr(0,PI);
+ if(type===0)h*=1.25;
+ let planes=type?3:2;
+ for(let j=0;j<planes;j++){
+ let a=heading+j*PI/planes,dx=w*cos(a),dz=w*sin(a),i=crowns.positions.length/3;
+ crowns.positions.push(x-dx,y-h*.08,z-dz,x+dx,y-h*.08,z+dz,x+dx,y+h,z+dz,x-dx,y+h,z-dz);
+ let u=band*.25+.002;crowns.uv.push(u,0,u+.246,0,u+.246,1,u,1);
+ for(let shade of [.49,.49,1.43,1.43])crowns.colors.push(c.r*shade,c.g*shade,c.b*shade);
+ crowns.indices.push(i,i+1,i+2,i,i+2,i+3)
+ }
+}
+for(let s of sides){
+ for(let i=0;i<780;i++){
+ let z=rr(-89,84),d=edge(s,z)+rr(.05,34);
+ if(abs(z)<3.6||noise(z*.15,d*.17)<.402)continue;
+ let h=rr(.36,1.32),type=0;
+ if(rand()<.23&&d>edge(s,z)+1.7){type=rand()<.72?1:2;h=rr(2,6.4)}
+ let y=land(s,d,z);if(s<0&&z>6&&z<35&&d<38)h*=.73;tree(bend(z)+s*d,y-.14*h,z,h,type)
+ }
+ for(let i=0;i<345;i++){
+ let z=rr(-70,80),j=[3,4,5,6,10,16,20,24][floor(rr(0,8))],p=profile(s,z,j);
+ if(j>17&&abs(z)<3.4)continue;
+ let t=j<=6&&rand()<.14?2:0,h=t?rr(1.6,4):rr(.19,.83);tree(p[0],p[1]-.04,p[2],h,t)
+ }
+}
+const leafGeo=new T.BufferGeometry();
+for(let [k,a,n] of [['position',crowns.positions,3],['uv',crowns.uv,2],['color',crowns.colors,3]])leafGeo.setAttribute(k,new T.Float32BufferAttribute(a,n));
+leafGeo.setIndex(crowns.indices);leafGeo.computeVertexNormals();const forest=new T.Mesh(leafGeo,leafMaterial);forest.receiveShadow=true;forest.castShadow=true;parts[0].add(forest);
+commit();
+// Береговые площадки, ростверки и опорные части
+const graphite=0x343e43,iron=0x48565b,deep=0x252f34,ivory=0xf8f0d9,bone=0xe8dfc7,bronze=0xb27a40,gold=0xe2a460,brass=0xc89456,edgeMetal=0xc6c7bb,alloy=0x9ca7a6,walnut=0xa66431;
+const lamps=[],beacons=[];
+function screw(p,x,y,z,sign,r=.032,high=false){
+ const dz=sign*r;
+ rod(p,chrome,0xa3aca8,V(x,y,z),V(x,y,z+dz*.42),r*1.25,high?16:8);
+ rod(p,steel,high?0xd2d3c8:0xbfc2b8,V(x,y,z+dz*.36),V(x,y,z+dz*1.1),r,6)
+}
+function anchor(p,x,y,z,r){
+ post(p,steel,alloy,x,z,y,y+.022,r*1.4,10);post(p,chrome,edgeMetal,x,z,y+.022,y+r+.018,r,6);
+ post(p,steel,iron,x,z,y+r+.018,y+r+.037,r*.63,9)
+}
+for(let s of sides){
+ const x=s*24;
+ let pb=buf(0,pathMat),last;
+ for(let j=0;j<=42;j++){
+ const u=j*1.35,cz=0,yy=.001+u*.009,w=2.23+smooth(u/14)*.55;
+ let c=[[s*(24+u),yy,cz-w],[s*(24+u),yy,cz+w]];
+ if(last){quad(pb,last[0],last[1],c[1],c[0],0xdcc5a4);for(let k of [0,1]){let z=c[k][2],a=last[k],d=c[k];quad(pb,a,d,[d[0],-1.4,z],[a[0],-1.4,a[2]],0xb19f8c)}}
+ last=c
+ }
+ for(let z of [-2.28,2.28]){
+ box(0,cement,0xbcb3a5,s*35,.068,z,22,.15,.24,turn(0,0,s*.009));
+ for(let j=0;j<4;j++){
+ let u=2.6+j*5.2,xx=s*(24+u),yy=.009*u;
+ box(0,flat,graphite,xx,yy+.31,z,.135,.58,.135);
+ box(5,lightMat,0xffe4b7,xx,yy+.61,z,.136,.095,.136);box(0,flat,iron,xx,yy+.675,z,.15,.035,.15);beacons.push([xx,yy+.6,z,.53])
+ }
+ }
+ box(1,cement,0xa89b89,s*24.7,-3.42,0,3.38,4,5.95);
+ box(1,cement,0xd0c6b6,s*24.52,-1.565,0,3.86,.59,6.3);
+ box(1,cement,0xb9ae9f,s*24.52,-.687,0,1.03,1.37,5.93);
+ for(let v of sides){
+ const z=2.28*v;
+ box(1,cement,0xcbbcab,s*25.45,-1.32,v*2.92,2.86,2.55,.42);
+ box(1,cement,0xd2c8b5,s*23.56,-1.203,z,1,.15,.95);
+ box(1,steel,graphite,s*23.56,-1.1,z,.91,.08,.85);
+ box(1,steel,0x273238,s*23.56,-.99,z,.63,.17,.69);
+ for(let j=0;j<3;j++)box(1,steel,alloy,s*23.56,-1.04+j*.055,z,.66,.017,.74);
+ box(1,steel,iron,s*23.56,-.871,z,.94,.07,.87);
+ for(let dx of [-.36,.36])for(let dz of [-.31,.31])anchor(1,s*23.56+dx,-1.06,z+dz,.046);
+ for(let j=0;j<4;j++)box(1,flat,0x897764,s*24.45,-2-j*.82,v*2.984,2.84,.019,.01)
+ }
+ for(let j=0;j<7;j++)box(1,cement,0x988d7d,s*22.998,-3.7,j*.9-2.7,.028,3.2,.016);
+}
+// Продольные двутавры, диафрагмы и восемь пролётных секций
+const ZA=2.365,arch=x=>P.H*(1-(x/HALF)**2),angle=x=>Math.atan(-2*P.H*x/(HALF*HALF));
+for(let s of sides){
+ const z=s*2.145;
+ box(2,satin,iron,0,-.49,z,P.L,.676,.124);
+ for(let y of [-.8,-.18])box(2,steel,y<-.4?0x363f42:0x526068,0,y,z,P.L,.085,.55);
+ box(2,steel,bronze,0,-.184,s*2.43,P.L,.06,.035);
+ for(let k=0;k<=16;k++){
+ let x=-HALF+k*3;if(k===0||k===16)x*=.976;
+ box(2,steel,graphite,x,-.5,z,.055,.56,.48);
+ if(k%2===0){
+ box(2,satin,0x687573,x,-.49,s*2.228,.54,.535,.059);
+ for(let dx of [-.185,.185])for(let dy of [-.17,0,.17])screw(2,x+dx,-.49+dy,s*2.257,s,.026)
+ }
+ }
+ for(let j=0;j<P.N;j++){
+ let x=-HALF+SEG*j;
+ beam(2,steel,0x49565a,V(x,-.72,0),V(x+SEG,-.72,s*1.94),.13,.13);
+ }
+}
+for(let z of [-1.34,-.66,0,.66,1.34]){
+ box(2,satin,graphite,0,-.295,z,48,.305,.09);box(2,satin,iron,0,-.148,z,48,.042,.22)
+}
+for(let j=0;j<=P.N*2;j++){
+ let x=-HALF+j*SEG/2;if(j===0||j===P.N*2)x*=.981;
+ box(2,satin,iron,x,-.45,0,.15,.54,4.28);
+ box(2,steel,graphite,x,-.72,0,.29,.056,4.28)
+}
+for(let s of sides)for(let v of sides){
+ let x=s*23.62,z=v*ZA;
+ box(2,satin,0x394449,x,-.51,z,.75,.59,.51);
+ box(3,steel,0x697473,x,-.16,z,.79,.19,.65);
+ box(3,satin,ivory,x,.11,z,.59,.49,.51,turn(0,0,angle(x)));
+ for(let dz of [-.232,.232])for(let dx of [-.26,.26])anchor(3,x+dx,-.06,z+dz,.046);
+ screw(3,x,-.39,z+v*.26,v,.137,true);
+ for(let j of [-1,1])for(let k of [-1,1])screw(3,x+j*.266,-.432+k*.16,z+v*.261,v,.038)
+}
+// Наружные грани изогнутых стальных коробов, фаски, торцевые стыки
+function ribPoint(x,h,z){
+ let a=angle(x);return [x-h*sin(a),arch(x)+h*cos(a),z]
+}
+function rib(s){
+ const z=s*ZA,section=[[-.35,-.17],[-.35,.17],[-.298,.235],[.298,.235],[.35,.17],[.35,-.17],[.298,-.235],[-.298,-.235]];
+ const colors=[0xbf8a52,0xebd5ad,ivory,0xfff5d9,0xfaf4e2,0xf9eed6,ivory,0xebd5ad];
+ let sb=buf(3,satin),lb=buf(5,lightMat);
+ for(let j=0;j<112;j++){
+ let x=-HALF+j*P.L/112,d=x+P.L/112;
+ for(let k=0;k<section.length;k++){
+ let a=section[k],b=section[(k+1)%8];
+ quad(sb,ribPoint(x,a[0],z+a[1]),ribPoint(d,a[0],z+a[1]),ribPoint(d,b[0],z+b[1]),ribPoint(x,b[0],z+b[1]),colors[k]);
+ }
+ for(let side of [-1,1]){
+ let zz=z+side*.2355;
+ let stripe=(b,h1,h2,c)=>{let h=side===1?h1:h2,t=side===1?h2:h1;quad(b,ribPoint(x,h,zz),ribPoint(d,h,zz),ribPoint(d,t,zz),ribPoint(x,t,zz),c)};
+ stripe(sb,-.285,-.225,0xb7834f);stripe(lb,-.218,-.187,0xffefe3)
+ }
+ }
+ for(let i=1;i<P.N;i++){
+ let x=-HALF+i*SEG,y=arch(x),rot=turn(0,0,angle(x));
+ box(3,satin,0xd8cfba,x,y,z,.058,.702,.474,rot);
+ for(let v of sides){
+ let zz=z+v*.245;box(3,satin,0xe1d8c5,x,y-.011,zz,.47,.494,.026,rot);
+ for(let dx of [-.162,.162])for(let dh of [-.143,.143]){
+ let a=angle(x);screw(3,x+dx*cos(a)-dh*sin(a),y+dx*sin(a)+dh*cos(a),zz+.014*v,v,.026)
+ }
+ }
+ hanger(x,z,s,y)
+ }
+}
+function hanger(x,z,s,y){
+ // Тяга с вилкой и поперечным пальцем на обоих концах
+ let c=y-.51;
+ post(3,chrome,0x667573,x,z,.55,c-.16,.046,12);
+ box(3,satin,0xa09b89,x,y-.33,z,.19,.45,.136);
+ for(let side of sides){
+ box(3,steel,0x637173,x,c-.08,z+side*.098,.22,.27,.056);
+ rod(3,steel,iron,V(x,c,z+side*.07),V(x,c,z+side*.137),.117,16);
+ screw(3,x,c,z+side*.13,side,.074)
+ }
+ post(3,steel,iron,x,z,c-.37,c-.15,.097,12);post(3,chrome,0xc0c9bf,x,z,c-.42,c-.35,.078,12);
+ const h=.108;
+ box(3,satin,graphite,x,-.19,z,.77,.09,.53);
+ box(3,steel,alloy,x,-.112,z,.61,.067,.452);
+ box(3,steel,0x626c69,x,h-.093,z,.34,.29,.14);
+ rod(3,steel,0x697578,V(x,h,z-.07),V(x,h,z+.07),.172,24);
+ for(let dx of [-.229,.229])for(let dz of [-.152,.152])anchor(3,x+dx,-.077,z+dz,.045);
+ for(let side of sides){
+ let zz=z+.12*side;
+ box(3,steel,0x4d5c60,x,h+.128,zz,.265,.274,.086);
+ rod(3,steel,0x5e6768,V(x,h,z+.078*side),V(x,h,z+.164*side),.134,24);
+ rod(3,chrome,0xbabfb2,V(x,h,z+.164*side),V(x,h,z+.182*side),.092,24);
+ rod(3,steel,0xb17b41,V(x,h,z+.183*side),V(x,h,z+.208*side),.078,6);
+ rod(3,chrome,0xaeb7b3,V(x,h,z+.203*side),V(x,h,z+.226*side),.047,16);
+ rod(3,satin,graphite,V(x,h,z+.223*side),V(x,h,z+.23*side),.021,6);
+ }
+ box(3,steel,iron,x,h+.264,z,.266,.086,.326);
+ post(3,steel,iron,x,z,.399,.545,.117,16);post(3,chrome,edgeMetal,x,z,.536,.595,.091,6);
+ post(3,chrome,0x9da5a0,x,z,.589,.795,.059,12);
+ for(let k=0;k<7;k++)post(3,steel,0x697676,x,z,.609+.018*k,.617+.018*k,.064,12);
+ post(3,steel,0x525e60,x,z,.746,1.162,.094,12);
+ for(let a of [.733,1.135]){post(3,chrome,bronze,x,z,a,a+.04,.112,12);post(3,chrome,alloy,x,z,a+.04,a+.102,.084,6)}
+}
+for(let s of sides)rib(s);
+for(let x of [-12,0,12]){
+ let y=arch(x)+.11;
+ rod(3,satin,0xe8e6d6,V(x,y,-ZA),V(x,y,ZA),.095,12);
+ for(let s of sides)rod(3,steel,bone,V(x,y,s*(ZA-.23)),V(x,y,s*(ZA-.37)),.138,12)
+}
+commit();
+// Модули настила 2 × 1 м
+box(4,flat,0x49372c,0,-.121,0,P.L,.038,P.W);
+const panelColors=[0xc68b54,0xc6915b,0xcc955c,0xce9862,0xd29b65,0xc18b58];
+for(let i=0;i<P.L/P.panelL;i++)for(let j=0;j<P.W/P.panelW;j++){
+ let x=-HALF+(i+.5)*P.panelL,z=-P.W/2+(j+.5)*P.panelW;
+ box(4,timber,panelColors[floor(rand()*panelColors.length)],x,-.055,z,P.panelL-.014,.11,P.panelW-.009);
+ for(let a of sides)for(let b of sides)post(4,satin,0x75645b,x+a*.924,z+b*.415,.0001,.003,.013,6)
+}
+for(let j=0;j<=P.N;j++)box(4,steel,0x68594c,-HALF+SEG*j,.0005,0,.027,.003,P.W);
+// Стоечное ограждение с тросами и деревянным поручнем
+for(let s of sides){
+ const z=1.925*s;
+ box(5,steel,iron,0,.085,z,P.L,.17,.11);
+ box(5,steel,graphite,0,1.183,z,P.L,.078,.096);
+ box(5,timber,walnut,0,1.256,z,P.L,.083,.147);
+ box(5,lightMat,0xfff3de,0,1.147,z-.054*s,P.L,.02,.021);
+ box(5,lightMat,0xffebc6,0,.126,z-.056*s,P.L,.034,.016);
+ box(5,lightMat,0xffe5ba,0,-.238,s*2.422,P.L,.032,.018);
+ for(let j=0;j<=32;j++){
+ let x=-HALF+j*1.5;
+ box(5,steel,graphite,x,.646,z,.055,1.095,.068);
+ box(5,steel,iron,x,.136,z,.181,.094,.177);
+ box(5,chrome,bronze,x,1.127,z,.075,.069,.085);
+ if(j%2===0){
+ box(5,lightMat,0xffe6c0,x,.62,z+.036*s,.025,.855,.008);
+ beacons.push([x,.48,z+.057*s,.88]);
+ }
+ }
+ for(let i=0;i<7;i++)rod(5,chrome,0x8a9191,V(-HALF,.283+i*.124,z),V(HALF,.283+i*.124,z),.009,6);
+ for(let j of [-1,1]){
+ let x=j*(HALF+1.19);box(5,timber,walnut,x,1.249,z,2.38,.083,.151);
+ box(5,steel,graphite,x,1.183,z,2.38,.078,.1);
+ for(let k=0;k<6;k++)box(5,steel,alloy,x,.236+k*.153,z,2.38,.018,.014);
+ box(5,steel,graphite,j*(HALF+2.34),.62,z,.08,1.25,.09);
+ }
+}
+commit();
+// Подсветка поручней, коробов и дорожных фонарей
+const glowTexture=new Uint8Array(64*64*4);
+for(let i=0;i<4096;i++){
+ const rho=Math.hypot(i%64-31.5,floor(i/64)-31.5)/32;
+ glowTexture.set([255,255,255,Math.round(255*pow(max(0,1-rho),3.5))],i*4)
+}
+const glowMap=new T.DataTexture(glowTexture,64,64,T.RGBAFormat);glowMap.needsUpdate=true;glowMap.magFilter=T.LinearFilter;
+const bloom=new T.SpriteMaterial({map:glowMap,color:0xffb15a,transparent:true,depthWrite:false,opacity:.71,blending:T.AdditiveBlending});
+const radiance=new T.Group();parts[5].add(radiance);
+for(let [x,y,z,r] of beacons){let o=new T.Sprite(bloom);o.position.set(x,y,z);o.scale.set(r,r,r);radiance.add(o)}
+const lighting={value:0};
+for(let mat of [satin,timber,steel,cement,flat,chrome]){
+ let before=mat.onBeforeCompile,code=mat.customProgramCacheKey();
+ mat.onBeforeCompile=sh=>{
+ before(sh);sh.uniforms.uGlow=lighting;sh.uniforms.uPat={value:atlas};sh.uniforms.uEvening=dark;sh.uniforms.metallicWeight={value:mat===steel?1.3:mat===chrome?2.7:mat===satin?.5:0};
+ sh.vertexShader='varying vec3 vLampP;\n'+sh.vertexShader.replace('#include <project_vertex>','vLampP=(modelMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>');
+ sh.fragmentShader='varying vec3 vLampP;uniform float uGlow,uEvening,metallicWeight; uniform sampler2D uPat;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
+ vec3 Lp=vLampP;
+ vec3 N0=normalize(inverseTransformDirection(normal,viewMatrix));
+ vec3 V0=normalize(cameraPosition-Lp);
+ vec3 refl=reflect(-V0,N0);
+ float shine=pow(1.-abs(dot(V0,N0)),3.);
+ float env=smoothstep(-.19,.24,refl.y)*.13+.21*exp(-34.*abs(refl.y-.085))+.11*exp(-16.*abs(refl.y+.32));
+ float grains=texture2D(uPat,vec2(Lp.x+Lp.z,Lp.y)*vec2(.73,2.6)).a;
+ outgoingLight+=metallicWeight*((.25+diffuseColor.rgb*.7)*env*(.94+.12*grains)+vec3(.15,.17,.2)*shine)*(.92-.58*uEvening);
+ outgoingLight*=.96+.08*grains;
+ float mx=abs(Lp.x);
+ float dz=abs(abs(Lp.z)-1.92);
+ float foot=exp(-dz*1.72-abs(Lp.y-.32)*1.38);
+ float pin=exp(-.84*abs(mod(Lp.x+1.5,3.)-1.5));
+ float archY=10.*(1.-Lp.x*Lp.x/576.);
+ float edgeLight=exp(-abs(Lp.y-archY+.33)*2.5-abs(abs(Lp.z)-2.365)*1.75);
+ float power=(foot*(.46+.63*pin)+edgeLight*1.23+exp(-2.7*dz-2.1*abs(Lp.y-1.175))*.47)*uGlow;
+ outgoingLight+=vec3(1.12,.51,.149)*power*(1.-smoothstep(24.,26.5,mx))*(.18+diffuseColor.rgb*.77);
+ #include <opaque_fragment>`)
+ };mat.customProgramCacheKey=()=>code+'illuminated'
+}
+let state={stage:5,view:'hero',night:false,walk:0},yaw=0,pitch=-.025;
+function night(b){
+ state.night=!!b;dark.value=+state.night;lighting.value=state.stage===5?dark.value:0;
+ hemi.color.set(b?0x829eea:0xc4e6ff);hemi.groundColor.set(b?0x685475:0xffbb9b);hemi.intensity=b?.78:1.22;
+ sun.color.set(b?0xffb282:0xffe6bf);sun.intensity=b?.44:3.25;
+ rim.color.set(b?0x91baff:0xd4e8ff);rim.intensity=b?.53:.68;
+ fog.color.set(b?0x735e79:0xfbe1c5);fog.density=b?.008:.00485;
+ lightMat.color.set(b?0xffde98:0xd6c6a5);radiance.visible=!!b;
+ $('day').setAttribute('aria-pressed',!b);$('dusk').setAttribute('aria-pressed',!!b);dirty=true
+}
+function setStatus(){
+ let text=state.stage===5?'':'0'+state.stage+'  /  '+names[state.stage];
+ if(state.view==='joint')text='Узел крепления подвески';
+ if(state.view==='walk')text='На мосту · 1,65 м';
+ $('status').textContent=text;
+ $('hint').textContent=state.view==='walk'?'Тяните для осмотра · Колесо для прохода':'Тяните, чтобы вращать · Колесо для зума'
+}
+function stage(n){
+ n=max(1,min(5,Math.round(+n)||1));state.stage=n;
+ for(let i=1;i<=5;i++){parts[i].visible=i<=n;let b=$('steps').children[i-1];b.classList.toggle('filled',i<n);b.setAttribute('aria-pressed',i===n)}
+ lighting.value=n===5?dark.value:0;
+ if((n<3&&state.view==='joint')||(n<4&&state.view==='walk'))view('hero');
+ setStatus();renderer.shadowMap.needsUpdate=true;dirty=true
+}
+function walkPose(){
+ let x=-HALF+P.L*state.walk,h=1.65;
+ camera.position.set(x,h,0);
+ camera.lookAt(x+cos(yaw)*cos(pitch),h+sin(pitch),sin(yaw)*cos(pitch));camera.updateMatrixWorld();
+ $('slider').value=Math.round(state.walk*1000);$('distance').textContent=fmt(P.L*state.walk)+' / '+P.L+' м';dirty=true
+}
+function walk(t){
+ state.walk=sat(Number(t)||0);if(state.view!=='walk'){view('walk')}else walkPose()
+}
+function view(s){
+ if(!['hero','joint','walk'].includes(s))return;
+ if((s==='joint'&&state.stage<3)||(s==='walk'&&state.stage<4))stage(5);
+ state.view=s;let walking=s==='walk',a=innerWidth/innerHeight,portrait=a<1;
+ control.enableDamping=false;control.update();control.enabled=!walking;control.enableDamping=true;
+ document.body.classList.toggle('inWalk',walking);canvas.classList.toggle('walk',walking);
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===s));
+ if(walking){
+ camera.fov=portrait?82:68;yaw=0;pitch=-.025;walkPose()
+ }else{
+ let target=V(),eye=V();
+ if(s==='hero'){
+ let fit=Math.max(.95,1.62/a);
+ if(portrait){
+ camera.fov=62;target=V(-7.25,-1.35,0);
+ let e=V(-42,24.5,25);eye=target.clone().add(e.multiplyScalar(Math.max(1,.462/a)))
+ }else{
+ camera.fov=39;target=V(-4.98,-1.42,0);
+ eye=target.clone().add(V(-28.5,11.47,43.4).multiplyScalar(fit));
+ }
+ control.minDistance=7;control.maxDistance=116;control.maxPolarAngle=1.55;
+ }else{
+ camera.fov=portrait?52:41;target=V(-6,.319,2.315);
+ eye=target.clone().add(V(-1.08,.613,1.997).multiplyScalar(portrait?1.24:1));
+ control.minDistance=.54;control.maxDistance=26;control.maxPolarAngle=2.05;
+ }
+ control.target.copy(target);camera.position.copy(eye);camera.lookAt(target);control.update()
+ }
+ camera.updateProjectionMatrix();setStatus();dirty=true
+}
+function resize(){
+ renderer.setPixelRatio(min(devicePixelRatio||1,soft?1.1:innerWidth<700?2:1.6));renderer.setSize(innerWidth,innerHeight,false);
+ camera.aspect=innerWidth/innerHeight;view(state.view)
+}
+function zoom(f){
+ if(state.view==='walk')return;
+ let D=camera.position.clone().sub(control.target);D.setLength(min(control.maxDistance,max(control.minDistance,D.length()*f)));
+ camera.position.copy(control.target).add(D);control.update();dirty=true
+}
+function details(b){$('details').classList.toggle('open',b);$('info').setAttribute('aria-expanded',b)}
+$('info').onclick=()=>details(!$('details').classList.contains('open'));$('openData').onclick=()=>details(true);$('close').onclick=()=>details(false);
+$('day').onclick=()=>night(false);$('dusk').onclick=()=>night(true);$('out').onclick=()=>zoom(1.23);$('in').onclick=()=>zoom(.814);
+$('reset').onclick=()=>{if(state.view==='walk')state.walk=0;view(state.view)};
+$('slider').oninput=e=>walk(+e.target.value/1000);document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
+let look=null;
+canvas.addEventListener('pointerdown',e=>{details(false);if(state.view==='walk'){look=[e.clientX,e.clientY,yaw,pitch];canvas.setPointerCapture(e.pointerId)}});
+canvas.addEventListener('pointermove',e=>{if(look&&state.view==='walk'){yaw=look[2]-(e.clientX-look[0])*.0055;pitch=max(-1.29,min(1.35,look[3]+(e.clientY-look[1])*.005));walkPose()}});
+for(let type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>look=null);
+canvas.addEventListener('wheel',e=>{if(state.view==='walk'){e.preventDefault();walk(state.walk-e.deltaY*.00024)}},{passive:false});
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape')details(false);if(e.target===$('slider'))return;
+ if(e.key==='+'||e.key==='=')zoom(.85);if(e.key==='-')zoom(1.18);
+ if(state.view==='walk'){if(e.key==='ArrowUp'||e.key==='w')walk(state.walk+.022);if(e.key==='ArrowDown'||e.key==='s')walk(state.walk-.022)}
+});
+let dirty=true;control.addEventListener('change',()=>dirty=true);window.addEventListener('resize',resize);
+stage(5);night(false);resize();
+window.ARQ={stage,view,night,walk};
+let last=0;
+function draw(tm){
+ requestAnimationFrame(draw);if(control.enabled)control.update();if(!dirty&&tm-last<(soft?8300:48))return;
+ last=tm;clock.value=tm*.001;sky.position.copy(camera.position);renderer.render(scene,camera);last=performance.now();dirty=false
+}
+draw(performance.now());
+})();
+</script>
+</body></html>

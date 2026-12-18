@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>АРКА 48 — Концепция пешеходного моста в каньоне Кыргызстана</title>
+  <style>
+    :root {
+      --bg-glass: rgba(18, 16, 15, 0.76);
+      --bg-glass-strong: rgba(14, 12, 12, 0.88);
+      --border-glass: rgba(235, 195, 155, 0.22);
+      --border-highlight: rgba(240, 148, 86, 0.65);
+      --text-main: #f7f1eb;
+      --text-muted: #c2b2a3;
+      --accent-terra: #e2703a;
+      --accent-gold: #f3b562;
+      --accent-turq: #39b8b0;
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #140e0c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    /* HUD Overlay Layout */
+    .hud {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 20px;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-bar {
+      pointer-events: auto;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-left: 3px solid var(--accent-terra);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-soft);
+      max-width: 680px;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+
+    .metric-item {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .metric-label {
+      color: var(--text-muted);
+    }
+
+    .metric-val {
+      font-weight: 700;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-val.highlight {
+      color: var(--accent-gold);
+    }
+
+    .metric-val.turq {
+      color: #6fe3db;
+    }
+
+    .top-right-controls {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .env-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, rgba(226, 112, 58, 0.92), rgba(186, 74, 34, 0.92));
+      color: #fff;
+      border-color: rgba(255, 210, 175, 0.4);
+      box-shadow: 0 2px 10px rgba(226, 112, 58, 0.35);
+    }
+
+    .context-chip {
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass);
+      border-radius: 10px;
+      padding: 7px 11px;
+      max-width: 310px;
+      text-align: right;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .context-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 2px;
+    }
+
+    .context-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .disclaimer-line {
+      font-size: 10px;
+      color: rgba(215, 195, 180, 0.68);
+      margin-top: 3px;
+    }
+
+    /* Bottom Dock */
+    .hud-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .walk-bar {
+      pointer-events: auto;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-highlight);
+      border-radius: 999px;
+      padding: 7px 16px;
+      box-shadow: var(--shadow-soft);
+      width: min(560px, 96vw);
+    }
+
+    .walk-bar.visible {
+      display: flex;
+    }
+
+    .walk-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-gold);
+      white-space: nowrap;
+    }
+
+    .walk-slider {
+      flex: 1;
+      accent-color: var(--accent-terra);
+      height: 5px;
+      cursor: pointer;
+    }
+
+    .walk-readout {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      min-width: 78px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dock-panel {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 7px 10px;
+      box-shadow: var(--shadow-soft);
+      max-width: 100%;
+    }
+
+    .dock-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.14);
+      margin: 0 2px;
+    }
+
+    .group-caption {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-right: 4px;
+      padding-left: 4px;
+      font-weight: 600;
+    }
+
+    .stage-btn, .view-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .stage-btn:hover, .view-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .stage-btn.included {
+      border-color: rgba(243, 181, 98, 0.36);
+      background: rgba(226, 112, 58, 0.16);
+      color: #fbe5d0;
+    }
+
+    .stage-btn.active {
+      background: linear-gradient(135deg, #e2703a, #b84a1e);
+      color: #fff;
+      border-color: rgba(255, 222, 190, 0.65);
+      box-shadow: 0 2px 10px rgba(226, 112, 58, 0.4);
+    }
+
+    .view-btn.active {
+      background: linear-gradient(135deg, #2d9c95, #1f706b);
+      color: #fff;
+      border-color: rgba(145, 242, 235, 0.55);
+      box-shadow: 0 2px 10px rgba(57, 184, 176, 0.35);
+    }
+
+    .stage-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.32);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* 3D Joint Annotation Callouts (shown in Joint view) */
+    .callout-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .callout-layer.visible {
+      opacity: 1;
+    }
+
+    .node-tag {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: rgba(15, 13, 12, 0.85);
+      border: 1px solid rgba(243, 181, 98, 0.55);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 10.5px;
+      color: #fff;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .node-tag strong {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    /* Responsive adjustments for 390x844 mobile portrait */
+    @media (max-width: 760px) {
+      .hud {
+        padding: 10px 10px;
+      }
+
+      .brand-bar {
+        padding: 8px 10px;
+        width: 100%;
+      }
+
+      .brand-title {
+        font-size: 15px;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+      }
+
+      .metrics-strip {
+        gap: 4px 10px;
+        margin-top: 5px;
+        padding-top: 5px;
+        font-size: 10.5px;
+      }
+
+      .top-right-controls {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .context-chip {
+        max-width: 62%;
+        padding: 5px 8px;
+        text-align: left;
+      }
+
+      .context-desc {
+        display: none;
+      }
+
+      .disclaimer-line {
+        font-size: 9px;
+        margin-top: 1px;
+      }
+
+      .pill-btn {
+        padding: 5px 9px;
+        font-size: 11px;
+      }
+
+      .dock-panel {
+        padding: 6px 7px;
+        gap: 6px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .dock-divider {
+        display: none;
+      }
+
+      .group-caption {
+        display: none;
+      }
+
+      .stage-btn, .view-btn {
+        padding: 5px 7px;
+        font-size: 10.5px;
+        border-radius: 7px;
+      }
+
+      .walk-bar {
+        padding: 5px 11px;
+        gap: 8px;
+      }
+
+      .walk-label {
+        font-size: 10.5px;
+      }
+
+      .node-tag {
+        font-size: 9.5px;
+        padding: 3px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <!-- 3D Callouts for Joint Inspection Mode -->
+  <div id="calloutLayer" class="callout-layer">
+    <div id="tagArch" class="node-tag"><strong>Талреп М48</strong> · регулировка натяжения подвески</div>
+    <div id="tagPin" class="node-tag"><strong>Шарнирный палец Ø90</strong> · кованая вилка и проушина</div>
+    <div id="tagBeam" class="node-tag"><strong>Консоль поперечной балки</strong> · фланцевый стык 12×М24</div>
+  </div>
+
+  <!-- Main Architectural Interface -->
+  <div class="hud">
+    <div class="hud-top">
+      <div class="brand-bar">
+        <div class="brand-header">
+          <span class="brand-title">АРКА 48</span>
+          <span class="brand-sub">Пешеходный мост в красном каньоне Кыргызстана</span>
+        </div>
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <span class="metric-label">Габарит настила:</span>
+            <span class="metric-val" id="uiSpanSpec">48 × 4 м (8 секций по 6 м)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Арки:</span>
+            <span class="metric-val">подъём 10 м · 2 × 7 подвесок</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Площадь настила:</span>
+            <span class="metric-val turq" id="uiDeckArea">192 м²</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Закупка панелей 2×1 м (+12,5%):</span>
+            <span class="metric-val highlight" id="uiPanelOrder">108 шт. (база 96 шт.)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-right-controls">
+        <div class="env-row" role="group" aria-label="Освещение">
+          <button type="button" id="btnDay" class="pill-btn active">☀ День</button>
+          <button type="button" id="btnNight" class="pill-btn">☾ Сумерки</button>
+        </div>
+        <div class="context-chip">
+          <div class="context-title" id="uiStatusTitle">Готовый объект · Этап 5/5</div>
+          <div class="context-desc" id="uiStatusDesc">Полная сборка: устои, балки, параболические арки, модульный настил и карнизный свет.</div>
+          <div class="disclaimer-line">Концептуальная визуализация · не является расчётом безопасности</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div id="walkBar" class="walk-bar">
+        <span class="walk-label">Проход (ур. глаз):</span>
+        <input type="range" id="walkSlider" class="walk-slider" min="0" max="1" step="0.002" value="0.18" aria-label="Позиция на мосту" />
+        <span id="walkReadout" class="walk-readout">8.6 / 48 м</span>
+      </div>
+
+      <div class="dock-panel">
+        <div class="dock-group" role="group" aria-label="Ракурс камеры">
+          <span class="group-caption">Ракурс:</span>
+          <button type="button" class="view-btn active" data-view="hero">Общий вид</button>
+          <button type="button" class="view-btn" data-view="joint">Узел подвески</button>
+          <button type="button" class="view-btn" data-view="walk">Проход по мосту</button>
+        </div>
+
+        <div class="dock-divider"></div>
+
+        <div class="dock-group" role="group" aria-label="Этапы сборки">
+          <span class="group-caption">Сборка:</span>
+          <button type="button" class="stage-btn included" data-stage="1"><span class="stage-num">1</span>Устои</button>
+          <button type="button" class="stage-btn included" data-stage="2"><span class="stage-num">2</span>Балки</button>
+          <button type="button" class="stage-btn included" data-stage="3"><span class="stage-num">3</span>Арки и подвески</button>
+          <button type="button" class="stage-btn included" data-stage="4"><span class="stage-num">4</span>Настил</button>
+          <button type="button" class="stage-btn included active" data-stage="5"><span class="stage-num">5</span>Перила и свет</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./three.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================================
+      // 1. ARCHITECTURAL PARAMETERS & PROCUREMENT CALCULATION
+      // ============================================================================
+      const PARAMS = {
+        sectionCount: 8,
+        sectionLength: 6,         // meters
+        get deckLength() { return this.sectionCount * this.sectionLength; }, // 48 m
+        deckWidth: 4,             // 4 m
+        archRise: 10,             // 10 m above deck level
+        archZ: 2.25,              // lateral offset of parabolic arch ribs (m)
+        hangersPerArch: 7,        // internal section boundaries: x = -18, -12, -6, 0, 6, 12, 18
+        panelLength: 2,           // 2 m
+        panelWidth: 1,            // 1 m
+        reserveRatio: 0.125,      // 12.5% reserve
+        riverElevation: -26.0,    // turquoise river far below deck (y = 0)
+        eyeHeight: 1.68           // pedestrian eye level above deck (m)
+      };
+
+      const deckAreaM2 = PARAMS.deckLength * PARAMS.deckWidth; // 48 * 4 = 192 m²
+      const singlePanelAreaM2 = PARAMS.panelLength * PARAMS.panelWidth; // 2 * 1 = 2 m²
+      const basePanelsCount = deckAreaM2 / singlePanelAreaM2; // 96 panels
+      const orderPanelsCount = Math.ceil(basePanelsCount * (1 + PARAMS.reserveRatio)); // ceil(96 * 1.125) = 108 panels
+
+      // Populate calculated metrics into the Russian UI
+      document.getElementById('uiSpanSpec').textContent =
+        `${PARAMS.deckLength} × ${PARAMS.deckWidth} м (${PARAMS.sectionCount} секций по ${PARAMS.sectionLength} м)`;
+      document.getElementById('uiDeckArea').textContent = `${deckAreaM2} м²`;
+      document.getElementById('uiPanelOrder').textContent =
+        `${orderPanelsCount} шт. (база ${basePanelsCount} шт.)`;
+
+      // Parabolic arch height formula: y(x) = 10 * (1 - (x / 24)^2)
+      const halfSpan = PARAMS.deckLength / 2; // 24 m
+      function getArchY(x) {
+        const u = x / halfSpan;
+        return PARAMS.archRise * (1 - u * u);
+      }
+
+      // ============================================================================
+      // 2. RENDERER, SCENE, CAMERA & CONTROLS
+      // ============================================================================
+      const container = document.getElementById('viewport');
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xd99b72);
+      scene.fog = new THREE.FogExp2(0xd4926a, 0.0026);
+
+      const camera = new THREE.PerspectiveCamera(
+        42,
+        window.innerWidth / window.innerHeight,
+        0.12,
+        520
+      );
+
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.maxPolarAngle = Math.PI * 0.495;
+      controls.minPolarAngle = 0.06;
+      controls.minDistance = 0.55;
+      controls.maxDistance = 155;
+
+      // ============================================================================
+      // 3. PROCEDURAL TEXTURES & PMREM ENVIRONMENT MAPS
+      // ============================================================================
+      function hash2(x, y) {
+        const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+        return s - Math.floor(s);
+      }
+
+      function valueNoise(x, y) {
+        const ix = Math.floor(x);
+        const iy = Math.floor(y);
+        const fx = x - ix;
+        const fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx);
+        const uy = fy * fy * (3 - 2 * fy);
+        const a = hash2(ix, iy);
+        const b = hash2(ix + 1, iy);
+        const c = hash2(ix, iy + 1);
+        const d = hash2(ix + 1, iy + 1);
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+      }
+
+      function fbm(x, y, octaves = 4) {
+        let v = 0;
+        let amp = 0.5;
+        let freq = 1;
+        for (let i = 0; i < octaves; i++) {
+          v += amp * valueNoise(x * freq, y * freq);
+          freq *= 2.03;
+          amp *= 0.5;
+        }
+        return v;
+      }
+
+      // 3.1 Stratified Kyrgyz Red Sandstone Texture + Bump Map
+      function createCanyonRockTextures() {
+        const w = 512, h = 512;
+        const diffCanvas = document.createElement('canvas');
+        diffCanvas.width = w; diffCanvas.height = h;
+        const dCtx = diffCanvas.getContext('2d');
+        const dImg = dCtx.createImageData(w, h);
+
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = w; bumpCanvas.height = h;
+        const bCtx = bumpCanvas.getContext('2d');
+        const bImg = bCtx.createImageData(w, h);
+
+        // Sandstone palette bands (terracotta, crimson ochre, iron oxide, warm sandstone)
+        const strataPalette = [
+          [168, 66, 40],
+          [194, 88, 52],
+          [135, 48, 31],
+          [214, 126, 78],
+          [112, 39, 26],
+          [184, 77, 45],
+          [226, 152, 98],
+          [148, 55, 35]
+        ];
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const nx = x / w;
+            const ny = y / h;
+            const warp = fbm(nx * 6, ny * 6, 4) * 0.14;
+            const strataCoord = (ny * 14 + warp * 8) % strataPalette.length;
+            const idx0 = Math.floor(strataCoord) % strataPalette.length;
+            const idx1 = (idx0 + 1) % strataPalette.length;
+            const frac = strataCoord - Math.floor(strataCoord);
+
+            const grain = fbm(nx * 28, ny * 28, 4);
+            const flute = fbm(nx * 18, ny * 4, 3); // vertical erosion flutes
+            const crack = Math.pow(Math.abs(fbm(nx * 14, ny * 22, 3) - 0.5) * 2, 0.65);
+
+            const c0 = strataPalette[idx0];
+            const c1 = strataPalette[idx1];
+            const shade = (0.72 + grain * 0.38) * (0.82 + flute * 0.24) * (0.75 + crack * 0.28);
+
+            const r = Math.min(255, Math.max(0, ((c0[0] + (c1[0] - c0[0]) * frac) * shade) | 0));
+            const g = Math.min(255, Math.max(0, ((c0[1] + (c1[1] - c0[1]) * frac) * shade) | 0));
+            const b = Math.min(255, Math.max(0, ((c0[2] + (c1[2] - c0[2]) * frac) * shade) | 0));
+
+            const p = (y * w + x) * 4;
+            dImg.data[p] = r;
+            dImg.data[p + 1] = g;
+            dImg.data[p + 2] = b;
+            dImg.data[p + 3] = 255;
+
+            const heightVal = Math.min(255, Math.max(0, ((grain * 0.45 + flute * 0.35 + frac * 0.2) * 255) | 0));
+            bImg.data[p] = heightVal;
+            bImg.data[p + 1] = heightVal;
+            bImg.data[p + 2] = heightVal;
+            bImg.data[p + 3] = 255;
+          }
+        }
+        dCtx.putImageData(dImg, 0, 0);
+        bCtx.putImageData(bImg, 0, 0);
+
+        const map = new THREE.CanvasTexture(diffCanvas);
+        map.wrapS = THREE.RepeatWrapping;
+        map.wrapT = THREE.RepeatWrapping;
+        map.repeat.set(4, 3);
+        map.colorSpace = THREE.SRGBColorSpace;
+
+        const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+        bumpMap.wrapS = THREE.RepeatWrapping;
+        bumpMap.wrapT = THREE.RepeatWrapping;
+        bumpMap.repeat.set(4, 3);
+
+        return { map, bumpMap };
+      }
+
+      // 3.2 Modular Timber-Composite Deck Panel Texture (2x1m ribbed architectural larch)
+      function createDeckPanelTextures() {
+        const w = 512, h = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#7b5236';
+        ctx.fillRect(0, 0, w, h);
+
+        const slats = 10;
+        const slatH = h / slats;
+        for (let s = 0; s < slats; s++) {
+          const y0 = s * slatH;
+          const tone = 0.92 + (hash2(s, 3.1) - 0.5) * 0.16;
+          const r = Math.round(138 * tone);
+          const g = Math.round(92 * tone);
+          const b = Math.round(58 * tone);
+          ctx.fillStyle = `rgb(${r},${g},${b})`;
+          ctx.fillRect(2, y0 + 2, w - 4, slatH - 4);
+
+          // Fine wood grain streaks
+          ctx.fillStyle = 'rgba(45, 24, 12, 0.14)';
+          for (let gx = 0; gx < w; gx += 8) {
+            const gy = y0 + 3 + hash2(gx, s) * (slatH - 8);
+            ctx.fillRect(gx, gy, 18, 1.5);
+          }
+
+          // Anti-slip milled grooves
+          ctx.fillStyle = 'rgba(22, 12, 7, 0.72)';
+          ctx.fillRect(0, y0, w, 2);
+        }
+
+        // Perimeter metallic frame of the 2x1 m modular cassette
+        ctx.strokeStyle = '#3e3530';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(3, 3, w - 6, h - 6);
+
+        // Corner countersunk fastener heads
+        const corners = [[16, 16], [w - 16, 16], [16, h - 16], [w - 16, h - 16], [w / 2, 16], [w / 2, h - 16]];
+        ctx.fillStyle = '#9e8c7a';
+        for (const [cx, cy] of corners) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        return tex;
+      }
+
+      // 3.3 Weathering Corten / Oxide Architectural Steel Texture
+      function createCortenTexture() {
+        const w = 256, h = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        const img = ctx.createImageData(w, h);
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const n = fbm(x / 32, y / 32, 4);
+            const streak = fbm(x / 64, y / 8, 2);
+            const v = 0.78 + n * 0.25 + streak * 0.12;
+            const p = (y * w + x) * 4;
+            img.data[p] = Math.min(255, (152 * v) | 0);
+            img.data[p + 1] = Math.min(255, (74 * v) | 0);
+            img.data[p + 2] = Math.min(255, (46 * v) | 0);
+            img.data[p + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      // 3.4 Architectural Board-Formed Concrete Texture
+      function createConcreteTexture() {
+        const w = 256, h = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        const img = ctx.createImageData(w, h);
+        for (let y = 0; y < h; y++) {
+          const board = ((y / 16) | 0) % 2 === 0 ? 1.0 : 0.95;
+          const seam = (y % 16 === 0) ? 0.82 : 1.0;
+          for (let x = 0; x < w; x++) {
+            const n = fbm(x / 20, y / 20, 3);
+            const base = (175 + n * 32) * board * seam;
+            const p = (y * w + x) * 4;
+            img.data[p] = Math.min(255, (base * 1.02) | 0);
+            img.data[p + 1] = Math.min(255, (base * 0.95) | 0);
+            img.data[p + 2] = Math.min(255, (base * 0.88) | 0);
+            img.data[p + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        // Formwork tie holes
+        ctx.fillStyle = 'rgba(60, 50, 45, 0.65)';
+        for (let y = 8; y < h; y += 32) {
+          for (let x = 24; x < w; x += 64) {
+            ctx.beginPath();
+            ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 2);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      // 3.5 Flowing Turquoise River Normal/Foam Texture
+      function createWaterTextures() {
+        const w = 256, h = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        const img = ctx.createImageData(w, h);
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const nx = x / w;
+            const ny = y / h;
+            const wave1 = Math.sin(nx * Math.PI * 12 + fbm(nx * 6, ny * 6, 3) * 5);
+            const wave2 = Math.cos(ny * Math.PI * 8 + fbm(nx * 10, ny * 4, 3) * 4);
+            const n = fbm(nx * 14, ny * 8, 4);
+            const v = Math.min(255, Math.max(0, ((0.5 + 0.22 * wave1 + 0.18 * wave2 + 0.25 * (n - 0.5)) * 255) | 0));
+            const p = (y * w + x) * 4;
+            img.data[p] = v;
+            img.data[p + 1] = v;
+            img.data[p + 2] = v;
+            img.data[p + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        const bump = new THREE.CanvasTexture(canvas);
+        bump.wrapS = THREE.RepeatWrapping;
+        bump.wrapT = THREE.RepeatWrapping;
+        bump.repeat.set(6, 18);
+        return bump;
+      }
+
+      // 3.6 PMREM Environment Maps (Day & Twilight)
+      function buildEnvMap(isNight) {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        pmrem.compileEquirectangularShader();
+        const envScene = new THREE.Scene();
+
+        const skyGeo = new THREE.SphereGeometry(80, 32, 16);
+        const pos = skyGeo.attributes.position;
+        const colors = [];
+        const cTop = new THREE.Color(isNight ? 0x0b152c : 0x5689b8);
+        const cHoriz = new THREE.Color(isNight ? 0x2c2238 : 0xe9a879);
+        const cCanyon = new THREE.Color(isNight ? 0x1b1214 : 0x9e4429);
+        const cRiver = new THREE.Color(isNight ? 0x0b2e33 : 0x1e8f89);
+        const tmp = new THREE.Color();
+
+        for (let i = 0; i < pos.count; i++) {
+          const py = pos.getY(i) / 80;
+          const pz = pos.getZ(i) / 80;
+          if (py >= 0) {
+            tmp.lerpColors(cHoriz, cTop, Math.pow(py, 0.55));
+          } else {
+            tmp.lerpColors(cCanyon, cRiver, Math.min(1, Math.abs(py) * 1.4 + (1 - Math.abs(pz)) * 0.3));
+          }
+          colors.push(tmp.r, tmp.g, tmp.b);
+        }
+        skyGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+        const skyMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide });
+        envScene.add(new THREE.Mesh(skyGeo, skyMat));
+
+        // Sun / warm glow disc in environment for crisp metallic speculars
+        const sunDisc = new THREE.Mesh(
+          new THREE.SphereGeometry(6, 16, 16),
+          new THREE.MeshBasicMaterial({ color: isNight ? 0xffa654 : 0xfff0d6 })
+        );
+        sunDisc.position.set(42, isNight ? 14 : 36, -28);
+        envScene.add(sunDisc);
+
+        const rt = pmrem.fromScene(envScene, 0.035);
+        pmrem.dispose();
+        skyGeo.dispose();
+        skyMat.dispose();
+        return rt.texture;
+      }
+
+      const rockTextures = createCanyonRockTextures();
+      const deckTex = createDeckPanelTextures();
+      const cortenTex = createCortenTexture();
+      const concreteTex = createConcreteTexture();
+      const waterBumpTex = createWaterTextures();
+      const envMapDay = buildEnvMap(false);
+      const envMapNight = buildEnvMap(true);
+      scene.environment = envMapDay;
+
+      // ============================================================================
+      // 4. EXPRESSIVE ARCHITECTURAL MATERIALS
+      // ============================================================================
+      const MAT = {
+        canyonRock: new THREE.MeshStandardMaterial({
+          map: rockTextures.map,
+          bumpMap: rockTextures.bumpMap,
+          bumpScale: 0.42,
+          roughness: 0.86,
+          metalness: 0.04,
+          vertexColors: true
+        }),
+        concrete: new THREE.MeshStandardMaterial({
+          map: concreteTex,
+          bumpMap: concreteTex,
+          bumpScale: 0.06,
+          color: 0xd8cec2,
+          roughness: 0.72,
+          metalness: 0.05
+        }),
+        cortenArch: new THREE.MeshStandardMaterial({
+          map: cortenTex,
+          bumpMap: cortenTex,
+          bumpScale: 0.03,
+          color: 0xb85232,
+          roughness: 0.42,
+          metalness: 0.58
+        }),
+        darkGirderSteel: new THREE.MeshStandardMaterial({
+          color: 0x35393e,
+          roughness: 0.36,
+          metalness: 0.78
+        }),
+        machinedSteel: new THREE.MeshStandardMaterial({
+          color: 0xd8dfe6,
+          roughness: 0.2,
+          metalness: 0.92
+        }),
+        forgedBronze: new THREE.MeshStandardMaterial({
+          color: 0xc89658,
+          roughness: 0.25,
+          metalness: 0.86
+        }),
+        hangerCable: new THREE.MeshStandardMaterial({
+          color: 0xe3e9ef,
+          roughness: 0.18,
+          metalness: 0.94
+        }),
+        deckPanel: new THREE.MeshStandardMaterial({
+          map: deckTex,
+          bumpMap: deckTex,
+          bumpScale: 0.025,
+          roughness: 0.62,
+          metalness: 0.08
+        }),
+        handrailWood: new THREE.MeshStandardMaterial({
+          color: 0x9c653e,
+          roughness: 0.42,
+          metalness: 0.12
+        }),
+        railingGlass: new THREE.MeshPhysicalMaterial({
+          color: 0xdff6f8,
+          transparent: true,
+          opacity: 0.32,
+          roughness: 0.08,
+          metalness: 0.05,
+          reflectivity: 0.9
+        }),
+        ledStrip: new THREE.MeshStandardMaterial({
+          color: 0xffe2b5,
+          emissive: 0xffa84c,
+          emissiveIntensity: 0.15,
+          roughness: 0.2
+        }),
+        nodeBeacon: new THREE.MeshStandardMaterial({
+          color: 0xffdfad,
+          emissive: 0xff9b3d,
+          emissiveIntensity: 0.2,
+          roughness: 0.2
+        }),
+        riverWater: new THREE.MeshStandardMaterial({
+          color: 0x179c96,
+          emissive: 0x063b3b,
+          emissiveIntensity: 0.18,
+          bumpMap: waterBumpTex,
+          bumpScale: 0.18,
+          roughness: 0.14,
+          metalness: 0.35
+        }),
+        plazaStone: new THREE.MeshStandardMaterial({
+          color: 0x9c7b67,
+          roughness: 0.78,
+          metalness: 0.06
+        }),
+        shrubFoliage: new THREE.MeshStandardMaterial({
+          color: 0x4b5d3b,
+          roughness: 0.85,
+          metalness: 0.02
+        })
+      };
+
+      // ============================================================================
+      // 5. LIGHTING SETUP (DAY GOLDEN HOUR & TWILIGHT WITH ARCHITECTURAL ILLUMINATION)
+      // ============================================================================
+      const hemiLight = new THREE.HemisphereLight(0xffead2, 0x8d4125, 0.95);
+      scene.add(hemiLight);
+
+      const sunLight = new THREE.DirectionalLight(0xfff1d9, 2.55);
+      sunLight.position.set(52, 64, 38);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 2048;
+      sunLight.shadow.mapSize.height = 2048;
+      sunLight.shadow.camera.near = 10;
+      sunLight.shadow.camera.far = 180;
+      const sc = 42;
+      sunLight.shadow.camera.left = -sc;
+      sunLight.shadow.camera.right = sc;
+      sunLight.shadow.camera.top = sc;
+      sunLight.shadow.camera.bottom = -sc;
+      sunLight.shadow.bias = -0.0005;
+      scene.add(sunLight);
+
+      // Warm canyon bounce light from below/opposite cliff
+      const canyonBounceLight = new THREE.DirectionalLight(0xd96b38, 0.65);
+      canyonBounceLight.position.set(-45, -18, -30);
+      scene.add(canyonBounceLight);
+
+      // Dedicated fill light for close-up joint inspection
+      const jointKeyLight = new THREE.PointLight(0xffeedd, 0, 12, 1.5);
+      jointKeyLight.position.set(-4.2, 0.85, 4.2);
+      scene.add(jointKeyLight);
+
+      // Sky Dome Mesh for rich horizon gradient
+      const skyDomeGeo = new THREE.SphereGeometry(380, 32, 20);
+      const skyPos = skyDomeGeo.attributes.position;
+      const skyColorsDay = new Float32Array(skyPos.count * 3);
+      const skyColorsNight = new Float32Array(skyPos.count * 3);
+      const skyColorsCurrent = new Float32Array(skyPos.count * 3);
+
+      for (let i = 0; i < skyPos.count; i++) {
+        const y = Math.max(0, skyPos.getY(i) / 380);
+        // Day golden canyon sky
+        const dTop = new THREE.Color(0x3b719f);
+        const dMid = new THREE.Color(0xc78968);
+        const dBot = new THREE.Color(0xe6a87c);
+        const cD = y > 0.25
+          ? dMid.clone().lerp(dTop, (y - 0.25) / 0.75)
+          : dBot.clone().lerp(dMid, y / 0.25);
+        skyColorsDay[i * 3] = cD.r;
+        skyColorsDay[i * 3 + 1] = cD.g;
+        skyColorsDay[i * 3 + 2] = cD.b;
+
+        // Twilight alpine sky
+        const nTop = new THREE.Color(0x070d1d);
+        const nMid = new THREE.Color(0x1b223d);
+        const nBot = new THREE.Color(0x412938);
+        const cN = y > 0.22
+          ? nMid.clone().lerp(nTop, (y - 0.22) / 0.78)
+          : nBot.clone().lerp(nMid, y / 0.22);
+        skyColorsNight[i * 3] = cN.r;
+        skyColorsNight[i * 3 + 1] = cN.g;
+        skyColorsNight[i * 3 + 2] = cN.b;
+
+        skyColorsCurrent[i * 3] = cD.r;
+        skyColorsCurrent[i * 3 + 1] = cD.g;
+        skyColorsCurrent[i * 3 + 2] = cD.b;
+      }
+      skyDomeGeo.setAttribute('color', new THREE.BufferAttribute(skyColorsCurrent, 3));
+      const skyDome = new THREE.Mesh(
+        skyDomeGeo,
+        new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false })
+      );
+      scene.add(skyDome);
+
+      // ============================================================================
+      // 6. RED ROCK CANYON OF KYRGYZSTAN & TURQUOISE RIVER FAR BELOW
+      // ============================================================================
+      const environmentGroup = new THREE.Group();
+      scene.add(environmentGroup);
+
+      // Canyon elevation function: ensures a deep gorge at |x| < 24 (down to y = -26.8),
+      // clean flat approach plazas at |x| in [24, 38] and |z| < 4.8 (at y = 0),
+      // and dramatic sculpted red sandstone cliffs & spires rising along the canyon walls.
+      function getCanyonHeight(x, z) {
+        // River meanders slightly along Z
+        const riverCenterX = Math.sin(z * 0.022) * 4.2 + Math.cos(z * 0.05) * 1.5;
+        // Near the bridge (|z| < 18), keep river centered around x = 0
+        const bridgeInfluence = Math.exp(-(z * z) / (28 * 28));
+        const cx = riverCenterX * (1 - bridgeInfluence);
+        const dx = Math.abs(x - cx);
+
+        // Gorge profile from river bed (-26.8 m) up to canyon rim (y = 0 m)
+        let h;
+        if (dx < 8.5) {
+          // River bed channel
+          h = -26.8 + Math.pow(dx / 8.5, 2) * 1.6;
+        } else if (dx < 23.8) {
+          // Steep stepped canyon cliff walls rising from -25.2 to 0
+          const t = (dx - 8.5) / (23.8 - 8.5);
+          const smooth = t * t * (3 - 2 * t);
+          const terraces = Math.sin(t * Math.PI * 5) * 0.55;
+          const fluteNoise = (fbm(x * 0.14, z * 0.14, 3) - 0.5) * 3.2 * (1 - Math.abs(2 * t - 1));
+          h = -25.2 + smooth * 25.2 + terraces + fluteNoise;
+        } else {
+          // Canyon plateau and rising red sandstone formations beyond x = ±24
+          const plateauDist = dx - 23.8;
+          // Keep approach corridor (|z| < 5.2) flat around y = -0.15 so approaches are unobstructed
+          const corridorMask = 1 - Math.exp(-Math.pow(z / 5.8, 4));
+          const cragNoise = fbm(x * 0.055, z * 0.055, 4);
+          const spires = Math.pow(fbm(x * 0.09 + 2.1, z * 0.09, 3), 1.8) * 28;
+          h = -0.18 + corridorMask * (plateauDist * 0.42 + cragNoise * 12 + spires);
+        }
+        return h;
+      }
+
+      function buildCanyonTerrain() {
+        const segX = 136, segZ = 136;
+        const sizeX = 210, sizeZ = 240;
+        const geo = new THREE.PlaneGeometry(sizeX, sizeZ, segX, segZ);
+        geo.rotateX(-Math.PI / 2);
+
+        const pos = geo.attributes.position;
+        const colors = new Float32Array(pos.count * 3);
+        const cRiverBed = new THREE.Color(0x2d4f4c);
+        const cWetRock = new THREE.Color(0x5e281c);
+        const cRustWall = new THREE.Color(0xa84329);
+        const cOchreLedge = new THREE.Color(0xd67c49);
+        const cCrimsonPeak = new THREE.Color(0x8f311e);
+        const tmp = new THREE.Color();
+
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const z = pos.getZ(i);
+          const y = getCanyonHeight(x, z);
+          pos.setY(i, y);
+
+          // Stratified vertex color modulation
+          const strata = Math.sin(y * 0.65 + fbm(x * 0.08, z * 0.08, 2) * 2.5) * 0.5 + 0.5;
+          if (y < -24.2) {
+            tmp.lerpColors(cRiverBed, cWetRock, (y + 26.8) / 2.6);
+          } else if (y < -16) {
+            tmp.lerpColors(cWetRock, cRustWall, (y + 24.2) / 8.2);
+          } else if (y < 2) {
+            tmp.lerpColors(cRustWall, cOchreLedge, strata * 0.75);
+          } else {
+            tmp.lerpColors(cOchreLedge, cCrimsonPeak, Math.min(1, y / 26) * 0.7 + strata * 0.3);
+          }
+          colors[i * 3] = tmp.r;
+          colors[i * 3 + 1] = tmp.g;
+          colors[i * 3 + 2] = tmp.b;
+        }
+
+        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        geo.computeVertexNormals();
+
+        const terrainMesh = new THREE.Mesh(geo, MAT.canyonRock);
+        terrainMesh.receiveShadow = true;
+        terrainMesh.castShadow = true;
+        environmentGroup.add(terrainMesh);
+
+        // Sculpted Red Rock Hoodoos / Buttress Monoliths flanking the canyon
+        const pillarPlacements = [
+          [-30, -18, 12, 24, 10], [31, -21, 13, 27, 11],
+          [-28, 17, 10, 21, 9],   [29, 19, 12, 25, 11],
+          [-44, -38, 18, 36, 16], [46, -42, 19, 38, 17],
+          [-42, 36, 17, 34, 15],  [45, 39, 18, 35, 16],
+          [-22, -55, 14, 28, 14], [24, -60, 15, 30, 15],
+          [-23, 58, 14, 27, 13],  [25, 62, 16, 31, 14]
+        ];
+
+        const baseCone = new THREE.CylinderGeometry(0.45, 1.0, 1, 9, 5);
+        const bPos = baseCone.attributes.position;
+        const bCol = new Float32Array(bPos.count * 3);
+        for (let i = 0; i < bPos.count; i++) {
+          const vx = bPos.getX(i);
+          const vy = bPos.getY(i);
+          const vz = bPos.getZ(i);
+          const step = 1 + Math.sin(vy * 18) * 0.08 + (hash2(vx * 13, vz * 17) - 0.5) * 0.14;
+          bPos.setX(i, vx * step);
+          bPos.setZ(i, vz * step);
+          bCol[i * 3] = 0.78;
+          bCol[i * 3 + 1] = 0.42;
+          bCol[i * 3 + 2] = 0.28;
+        }
+        baseCone.setAttribute('color', new THREE.BufferAttribute(bCol, 3));
+        baseCone.computeVertexNormals();
+
+        for (const [px, pz, sx, sy, sz] of pillarPlacements) {
+          const rock = new THREE.Mesh(baseCone, MAT.canyonRock);
+          const baseY = getCanyonHeight(px, pz);
+          rock.position.set(px, baseY + sy * 0.35, pz);
+          rock.scale.set(sx, sy, sz);
+          rock.rotation.y = (px * 0.7 + pz * 0.3);
+          rock.castShadow = true;
+          rock.receiveShadow = true;
+          environmentGroup.add(rock);
+        }
+      }
+
+      // Turquoise Mountain River far below (y = -26.0 m) with animated rapids & foam
+      let riverMesh, foamStrips = [];
+      function buildTurquoiseRiver() {
+        const riverGeo = new THREE.PlaneGeometry(24, 240, 36, 120);
+        riverGeo.rotateX(-Math.PI / 2);
+        const rPos = riverGeo.attributes.position;
+        for (let i = 0; i < rPos.count; i++) {
+          const z = rPos.getZ(i);
+          const bridgeInfluence = Math.exp(-(z * z) / (28 * 28));
+          const meander = (Math.sin(z * 0.022) * 4.2 + Math.cos(z * 0.05) * 1.5) * (1 - bridgeInfluence);
+          rPos.setX(i, rPos.getX(i) + meander);
+        }
+        riverGeo.computeVertexNormals();
+
+        riverMesh = new THREE.Mesh(riverGeo, MAT.riverWater);
+        riverMesh.position.y = PARAMS.riverElevation;
+        riverMesh.receiveShadow = true;
+        environmentGroup.add(riverMesh);
+
+        // Whitewater foam ribbons & river boulders in the gorge below
+        const foamMat = new THREE.MeshBasicMaterial({
+          color: 0xdffaf8,
+          transparent: true,
+          opacity: 0.48
+        });
+
+        for (let i = 0; i < 18; i++) {
+          const z0 = -95 + i * 11;
+          const xOff = (hash2(i, 7.3) - 0.5) * 9;
+          const stripGeo = new THREE.PlaneGeometry(1.1 + (i % 3) * 0.4, 6.5, 2, 8);
+          stripGeo.rotateX(-Math.PI / 2);
+          const strip = new THREE.Mesh(stripGeo, foamMat);
+          strip.position.set(xOff, PARAMS.riverElevation + 0.06, z0);
+          environmentGroup.add(strip);
+          foamStrips.push({ mesh: strip, baseZ: z0, speed: 3.2 + (i % 4) * 0.6 });
+
+          // Wet canyon boulder next to rapids
+          const boulder = new THREE.Mesh(
+            new THREE.DodecahedronGeometry(0.9 + (i % 3) * 0.55, 1),
+            MAT.darkGirderSteel
+          );
+          boulder.position.set(xOff + 0.8, PARAMS.riverElevation - 0.25, z0 - 2.2);
+          boulder.scale.set(1.4, 0.75, 1.1);
+          environmentGroup.add(boulder);
+        }
+
+        // High-altitude Tien Shan juniper shrubs along the canyon shelves
+        const shrubGeo = new THREE.DodecahedronGeometry(0.65, 1);
+        const shrubCoords = [
+          [-26, -6.2], [-29, -8.5], [-33, -5.8], [-27, 6.4], [-31, 8.2],
+          [26, -6.5], [30, -8.1], [34, -5.5], [27, 6.2], [32, 7.9],
+          [-21, -14], [22, 15], [-20, 18], [21, -19]
+        ];
+        for (const [sx, sz] of shrubCoords) {
+          const sy = getCanyonHeight(sx, sz);
+          const cluster = new THREE.Group();
+          cluster.position.set(sx, sy + 0.2, sz);
+          for (let k = 0; k < 3; k++) {
+            const puff = new THREE.Mesh(shrubGeo, MAT.shrubFoliage);
+            puff.position.set((k - 1) * 0.55, 0.15 * (k % 2), (k % 2) * 0.4);
+            puff.scale.set(1.1 + k * 0.2, 0.65, 1.0);
+            puff.castShadow = true;
+            cluster.add(puff);
+          }
+          environmentGroup.add(cluster);
+        }
+      }
+
+      buildCanyonTerrain();
+      buildTurquoiseRiver();
+
+      // Subtle animated canyon birds (mountain swifts gliding high over the gorge)
+      const birds = [];
+      function buildCanyonBirds() {
+        const wingGeo = new THREE.BufferGeometry();
+        const verts = new Float32Array([
+          -0.65, 0, 0.1,   0, 0.05, -0.15,   0, 0, 0.2,
+           0.65, 0, 0.1,   0, 0, 0.2,        0, 0.05, -0.15
+        ]);
+        wingGeo.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+        wingGeo.computeVertexNormals();
+        const birdMat = new THREE.MeshBasicMaterial({ color: 0x261a16, side: THREE.DoubleSide });
+
+        for (let i = 0; i < 5; i++) {
+          const m = new THREE.Mesh(wingGeo, birdMat);
+          environmentGroup.add(m);
+          birds.push({
+            mesh: m,
+            radius: 18 + i * 5.5,
+            speed: 0.22 + i * 0.035,
+            phase: i * 1.3,
+            alt: 13 + (i % 3) * 3.5
+          });
+        }
+      }
+      buildCanyonBirds();
+
+      // ============================================================================
+      // 7. BRIDGE «АРКА 48» — 5 REVERSIBLE ASSEMBLY STAGES
+      // ============================================================================
+      const bridgeRoot = new THREE.Group();
+      scene.add(bridgeRoot);
+
+      const stageGroups = {
+        1: new THREE.Group(), // 1. Устои и реальные подходы
+        2: new THREE.Group(), // 2. Балки (продольные, поперечные, стыки)
+        3: new THREE.Group(), // 3. Параболические арки и 2×7 вертикальных подвесок
+        4: new THREE.Group(), // 4. Модульный настил (96 панелей 2×1 м в 8 секциях по 6 м)
+        5: new THREE.Group()  // 5. Перила и архитектурная подсветка
+      };
+
+      for (let s = 1; s <= 5; s++) {
+        bridgeRoot.add(stageGroups[s]);
+      }
+
+      // Shared Bolt Helper for Authentic Structural Fasteners
+      const hexBoltGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.036, 6);
+      function createBoltCluster(positions, parent, mat = MAT.machinedSteel, rotAxis = 'z') {
+        for (const [bx, by, bz] of positions) {
+          const bolt = new THREE.Mesh(hexBoltGeo, mat);
+          bolt.position.set(bx, by, bz);
+          if (rotAxis === 'z') bolt.rotation.x = Math.PI / 2;
+          else if (rotAxis === 'x') bolt.rotation.z = Math.PI / 2;
+          parent.add(bolt);
+        }
+      }
+
+      // ----------------------------------------------------------------------------
+      // STAGE 1: ABUTMENTS (УСТОИ), PIN BEARINGS & REAL CANYON APPROACHES
+      // ----------------------------------------------------------------------------
+      const approachLights = [];
+      function buildStage1AbutmentsAndApproaches() {
+        const g = stageGroups[1];
+
+        for (const sign of [-1, 1]) {
+          const bankX = sign * halfSpan; // -24 m and +24 m
+          const abutGroup = new THREE.Group();
+          g.add(abutGroup);
+
+          // Main reinforced concrete abutment wall embedded into canyon cliff face
+          const mainWall = new THREE.Mesh(
+            new THREE.BoxGeometry(2.8, 6.2, 6.2),
+            MAT.concrete
+          );
+          mainWall.position.set(bankX + sign * 1.15, -3.15, 0);
+          mainWall.castShadow = true;
+          mainWall.receiveShadow = true;
+          abutGroup.add(mainWall);
+
+          // Lower stepped rock anchor footing gripping the red sandstone cliff
+          const footing = new THREE.Mesh(
+            new THREE.BoxGeometry(3.4, 3.6, 7.0),
+            MAT.concrete
+          );
+          footing.position.set(bankX + sign * 1.5, -7.5, 0);
+          footing.castShadow = true;
+          footing.receiveShadow = true;
+          abutGroup.add(footing);
+
+          // Bridge seat shelf (подферменная площадка опирания балок)
+          const seatShelf = new THREE.Mesh(
+            new THREE.BoxGeometry(1.4, 0.55, 5.8),
+            MAT.concrete
+          );
+          seatShelf.position.set(bankX - sign * 0.25, -0.92, 0);
+          seatShelf.receiveShadow = true;
+          abutGroup.add(seatShelf);
+
+          // Flared concrete wing walls (откосные крылья устоя)
+          for (const zSign of [-1, 1]) {
+            const wing = new THREE.Mesh(
+              new THREE.BoxGeometry(4.6, 2.2, 0.42),
+              MAT.concrete
+            );
+            wing.position.set(bankX + sign * 2.4, -0.6, zSign * 2.55);
+            wing.rotation.y = -sign * zSign * 0.16;
+            wing.castShadow = true;
+            wing.receiveShadow = true;
+            abutGroup.add(wing);
+
+            // Corten coping cap on wing wall
+            const wingCap = new THREE.Mesh(
+              new THREE.BoxGeometry(4.7, 0.08, 0.5),
+              MAT.cortenArch
+            );
+            wingCap.position.set(bankX + sign * 2.4, 0.52, zSign * 2.55);
+            wingCap.rotation.y = -sign * zSign * 0.16;
+            abutGroup.add(wingCap);
+          }
+
+          // Elastomeric + Steel Pot Bearings under main longitudinal girders (z = ±1.65)
+          for (const zSign of [-1, 1]) {
+            const gz = zSign * 1.65;
+            const bx = bankX - sign * 0.22;
+            const pad = new THREE.Mesh(
+              new THREE.BoxGeometry(0.56, 0.12, 0.56),
+              MAT.darkGirderSteel
+            );
+            pad.position.set(bx, -0.60, gz);
+            abutGroup.add(pad);
+
+            const rocker = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.18, 0.22, 0.10, 16),
+              MAT.machinedSteel
+            );
+            rocker.position.set(bx, -0.50, gz);
+            abutGroup.add(rocker);
+
+            // 4 Anchor bolts on girder bearing plate
+            const anchorCoords = [
+              [bx - 0.2, -0.52, gz - 0.2], [bx + 0.2, -0.52, gz - 0.2],
+              [bx - 0.2, -0.52, gz + 0.2], [bx + 0.2, -0.52, gz + 0.2]
+            ];
+            createBoltCluster(anchorCoords, abutGroup, MAT.machinedSteel, 'y');
+          }
+
+          // Arch Skewback Hinge Pedestals (Опорные башмаки параболических арок at z = ±2.25)
+          for (const zSign of [-1, 1]) {
+            const az = zSign * PARAMS.archZ;
+            const shoeGroup = new THREE.Group();
+            shoeGroup.position.set(bankX, -0.12, az);
+            abutGroup.add(shoeGroup);
+
+            // Heavy steel baseplate anchored to concrete pedestal
+            const basePlate = new THREE.Mesh(
+              new THREE.BoxGeometry(1.1, 0.09, 0.92),
+              MAT.darkGirderSteel
+            );
+            basePlate.position.y = -0.18;
+            shoeGroup.add(basePlate);
+
+            // 6 heavy M36 anchor bolts with hex nuts
+            const shoeBolts = [
+              [-0.42, -0.11, -0.34], [0, -0.11, -0.34], [0.42, -0.11, -0.34],
+              [-0.42, -0.11,  0.34], [0, -0.11,  0.34], [0.42, -0.11,  0.34]
+            ];
+            createBoltCluster(shoeBolts, shoeGroup, MAT.machinedSteel, 'y');
+
+            // Twin clevis ear plates receiving the arch skewback
+            for (const earZ of [-0.24, 0.24]) {
+              const ear = new THREE.Mesh(
+                new THREE.BoxGeometry(0.76, 0.48, 0.06),
+                MAT.cortenArch
+              );
+              ear.position.set(0, 0.06, earZ);
+              ear.rotation.z = sign * 0.35;
+              shoeGroup.add(ear);
+            }
+
+            // Machined hinge pin (шарнирный палец пяты арки Ø160 мм)
+            const hingePin = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.11, 0.11, 0.68, 20),
+              MAT.machinedSteel
+            );
+            hingePin.rotation.x = Math.PI / 2;
+            hingePin.position.set(0, 0.12, 0);
+            shoeGroup.add(hingePin);
+
+            const bronzeCollar = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.14, 0.14, 0.56, 20),
+              MAT.forgedBronze
+            );
+            bronzeCollar.rotation.x = Math.PI / 2;
+            bronzeCollar.position.set(0, 0.12, 0);
+            shoeGroup.add(bronzeCollar);
+          }
+
+          // Real Architectural Approach Plaza & Stepped Pathway on each bank (x = ±24 to ±38)
+          const plazaSlab = new THREE.Mesh(
+            new THREE.BoxGeometry(13.5, 0.36, 5.2),
+            MAT.plazaStone
+          );
+          plazaSlab.position.set(bankX + sign * 6.85, -0.19, 0);
+          plazaSlab.receiveShadow = true;
+          abutGroup.add(plazaSlab);
+
+          // Paved stone bands & Corten edge curbs along approach path
+          for (let p = 0; p < 6; p++) {
+            const seamStrip = new THREE.Mesh(
+              new THREE.BoxGeometry(0.08, 0.37, 4.9),
+              MAT.cortenArch
+            );
+            seamStrip.position.set(bankX + sign * (1.8 + p * 2.0), -0.18, 0);
+            abutGroup.add(seamStrip);
+          }
+
+          // Approach viewing terrace balustrades & warm bollard lights
+          for (const zSign of [-1, 1]) {
+            const curb = new THREE.Mesh(
+              new THREE.BoxGeometry(13.2, 0.22, 0.24),
+              MAT.cortenArch
+            );
+            curb.position.set(bankX + sign * 6.8, 0.08, zSign * 2.48);
+            abutGroup.add(curb);
+
+            // 3 Architectural path bollards per side on each bank
+            for (let b = 0; b < 3; b++) {
+              const bx = bankX + sign * (2.2 + b * 3.8);
+              const bz = zSign * 2.38;
+              const bollardPost = new THREE.Mesh(
+                new THREE.BoxGeometry(0.14, 0.88, 0.14),
+                MAT.cortenArch
+              );
+              bollardPost.position.set(bx, 0.44, bz);
+              bollardPost.castShadow = true;
+              abutGroup.add(bollardPost);
+
+              const bollardLens = new THREE.Mesh(
+                new THREE.BoxGeometry(0.15, 0.16, 0.15),
+                MAT.nodeBeacon
+              );
+              bollardLens.position.set(bx, 0.78, bz);
+              abutGroup.add(bollardLens);
+            }
+          }
+        }
+      }
+      buildStage1AbutmentsAndApproaches();
+
+      // ----------------------------------------------------------------------------
+      // STAGE 2: LONGITUDINAL GIRDERS, CROSS-BEAMS, CANTILEVER OUTRIGGERS & SPLICES
+      // ----------------------------------------------------------------------------
+      function buildStage2GirdersAndBeams() {
+        const g = stageGroups[2];
+
+        // 2 Main Longitudinal Welded I-Girders at z = ±1.65 m, split visibly into 8 sections of 6 m
+        for (const zSign of [-1, 1]) {
+          const gz = zSign * 1.65;
+          for (let sec = 0; sec < PARAMS.sectionCount; sec++) {
+            const xCenter = -halfSpan + (sec + 0.5) * PARAMS.sectionLength;
+            const segLen = PARAMS.sectionLength - 0.03; // 3 cm erection gap behind splice plate
+
+            // Girder Web
+            const web = new THREE.Mesh(
+              new THREE.BoxGeometry(segLen, 0.44, 0.045),
+              MAT.darkGirderSteel
+            );
+            web.position.set(xCenter, -0.34, gz);
+            web.castShadow = true;
+            web.receiveShadow = true;
+            g.add(web);
+
+            // Top & Bottom Flanges
+            const topFlange = new THREE.Mesh(
+              new THREE.BoxGeometry(segLen, 0.038, 0.28),
+              MAT.darkGirderSteel
+            );
+            topFlange.position.set(xCenter, -0.11, gz);
+            g.add(topFlange);
+
+            const botFlange = new THREE.Mesh(
+              new THREE.BoxGeometry(segLen, 0.042, 0.30),
+              MAT.darkGirderSteel
+            );
+            botFlange.position.set(xCenter, -0.56, gz);
+            g.add(botFlange);
+          }
+        }
+
+        // 3 Secondary Longitudinal Stringers supporting modular 2x1m panels (at z = -0.8, 0, +0.8)
+        for (const sz of [-0.85, 0, 0.85]) {
+          const stringer = new THREE.Mesh(
+            new THREE.BoxGeometry(PARAMS.deckLength - 0.1, 0.16, 0.10),
+            MAT.darkGirderSteel
+          );
+          stringer.position.set(0, -0.17, sz);
+          g.add(stringer);
+        }
+
+        // Transverse Cross-Beams at all 9 section stations (x = -24, -18, -12, -6, 0, 6, 12, 18, 24)
+        // With cantilevered outriggers at the 7 internal boundaries reaching z = ±2.25 m for the hangers!
+        for (let i = 0; i <= PARAMS.sectionCount; i++) {
+          const x = -halfSpan + i * PARAMS.sectionLength;
+          const isInternal = i > 0 && i < PARAMS.sectionCount;
+          const beamSpanZ = isInternal ? (PARAMS.archZ * 2 + 0.36) : 3.7;
+
+          const crossBeam = new THREE.Mesh(
+            new THREE.BoxGeometry(0.26, 0.36, beamSpanZ),
+            MAT.darkGirderSteel
+          );
+          crossBeam.position.set(x, -0.34, 0);
+          crossBeam.castShadow = true;
+          crossBeam.receiveShadow = true;
+          g.add(crossBeam);
+
+          // Top & bottom flanges of transverse cross-beam
+          const cbTop = new THREE.Mesh(
+            new THREE.BoxGeometry(0.32, 0.035, beamSpanZ + 0.04),
+            MAT.darkGirderSteel
+          );
+          cbTop.position.set(x, -0.15, 0);
+          g.add(cbTop);
+
+          const cbBot = new THREE.Mesh(
+            new THREE.BoxGeometry(0.32, 0.035, beamSpanZ + 0.04),
+            MAT.darkGirderSteel
+          );
+          cbBot.position.set(x, -0.53, 0);
+          g.add(cbBot);
+
+          if (isInternal) {
+            // Bolted Splice Plates (стыковые накладки) on both main girders + outrigger flange joints
+            for (const zSign of [-1, 1]) {
+              const gz = zSign * 1.65;
+              const splicePlate = new THREE.Mesh(
+                new THREE.BoxGeometry(0.46, 0.38, 0.075),
+                MAT.cortenArch
+              );
+              splicePlate.position.set(x, -0.34, gz);
+              g.add(splicePlate);
+
+              // 2x4 grid of high-strength M24 bolts on each girder splice
+              const bolts = [];
+              for (const dx of [-0.15, -0.06, 0.06, 0.15]) {
+                for (const dy of [-0.46, -0.38, -0.30, -0.22]) {
+                  bolts.push([x + dx, dy, gz + zSign * 0.035]);
+                }
+              }
+              createBoltCluster(bolts, g, MAT.machinedSteel, 'z');
+
+              // Tapered outrigger cheek stiffeners supporting hanger lug at z = ±2.25
+              const outriggerBlock = new THREE.Mesh(
+                new THREE.BoxGeometry(0.36, 0.40, 0.56),
+                MAT.darkGirderSteel
+              );
+              outriggerBlock.position.set(x, -0.33, zSign * 2.12);
+              outriggerBlock.castShadow = true;
+              g.add(outriggerBlock);
+
+              // Bolted end-plate between girder exterior web and cantilever outrigger
+              const flangePlate = new THREE.Mesh(
+                new THREE.BoxGeometry(0.42, 0.44, 0.04),
+                MAT.cortenArch
+              );
+              flangePlate.position.set(x, -0.33, zSign * 1.84);
+              g.add(flangePlate);
+
+              const flangeBolts = [];
+              for (const dx of [-0.17, 0.17]) {
+                for (const dy of [-0.48, -0.38, -0.28, -0.18]) {
+                  flangeBolts.push([x + dx, dy, zSign * 1.86]);
+                }
+              }
+              createBoltCluster(flangeBolts, g, MAT.machinedSteel, 'z');
+            }
+          }
+        }
+
+        // Sub-crossbeams every 2m (supporting the 2x1 m modular deck panels) + diagonal wind bracing
+        for (let sec = 0; sec < PARAMS.sectionCount; sec++) {
+          const x0 = -halfSpan + sec * PARAMS.sectionLength;
+          for (const subOffset of [2, 4]) {
+            const subBeam = new THREE.Mesh(
+              new THREE.BoxGeometry(0.12, 0.22, 3.4),
+              MAT.darkGirderSteel
+            );
+            subBeam.position.set(x0 + subOffset, -0.24, 0);
+            g.add(subBeam);
+          }
+
+          // X-shaped lateral wind bracing underneath each 6m bay
+          for (const diagSign of [-1, 1]) {
+            const braceLen = Math.hypot(PARAMS.sectionLength, 3.2);
+            const brace = new THREE.Mesh(
+              new THREE.BoxGeometry(braceLen, 0.04, 0.06),
+              MAT.darkGirderSteel
+            );
+            brace.position.set(x0 + 3.0, -0.52, 0);
+            brace.rotation.y = diagSign * Math.atan2(3.2, PARAMS.sectionLength);
+            g.add(brace);
+          }
+        }
+      }
+      buildStage2GirdersAndBeams();
+
+      // ----------------------------------------------------------------------------
+      // STAGE 3: TWO PARABOLIC SIDE ARCHES (RISE 10m) & 7×2 VERTICAL HANGERS + JOINTS
+      // ----------------------------------------------------------------------------
+      // We also store precise world positions of the hero joint at (x = -6, z = +2.25)
+      // for the close-up 'joint' view mode and 3D callout labels.
+      const HERO_JOINT = {
+        x: -6.0,
+        z: PARAMS.archZ,
+        turnbucklePos: new THREE.Vector3(-6.0, 0.62, PARAMS.archZ),
+        pinPos: new THREE.Vector3(-6.0, -0.02, PARAMS.archZ),
+        beamPos: new THREE.Vector3(-6.0, -0.34, PARAMS.archZ - 0.18)
+      };
+
+      function buildStage3ArchesAndHangers() {
+        const g = stageGroups[3];
+        const archSegments = 64;
+
+        for (const zSign of [-1, 1]) {
+          const az = zSign * PARAMS.archZ;
+
+          // Build sculpted box-rib parabolic arch from x = -24 to x = +24
+          for (let s = 0; s < archSegments; s++) {
+            const x0 = -halfSpan + (s / archSegments) * PARAMS.deckLength;
+            const x1 = -halfSpan + ((s + 1) / archSegments) * PARAMS.deckLength;
+            const y0 = getArchY(x0);
+            const y1 = getArchY(x1);
+
+            const xm = (x0 + x1) * 0.5;
+            const ym = (y0 + y1) * 0.5;
+            const dx = x1 - x0;
+            const dy = y1 - y0;
+            const segLen = Math.hypot(dx, dy) + 0.025;
+            const angle = Math.atan2(dy, dx);
+
+            // Slight architectural taper from skewback base (0.58m deep) to crown (0.44m deep)
+            const crownRatio = 1 - Math.abs(xm) / halfSpan;
+            const ribHeight = 0.58 - crownRatio * 0.14;
+            const ribWidth = 0.36;
+
+            const segGroup = new THREE.Group();
+            segGroup.position.set(xm, ym, az);
+            segGroup.rotation.z = angle;
+            g.add(segGroup);
+
+            // Core Corten box section
+            const coreBox = new THREE.Mesh(
+              new THREE.BoxGeometry(segLen, ribHeight, ribWidth),
+              MAT.cortenArch
+            );
+            coreBox.castShadow = true;
+            coreBox.receiveShadow = true;
+            segGroup.add(coreBox);
+
+            // Top and bottom wider flange plates (пояса коробчатой арки)
+            const topFlange = new THREE.Mesh(
+              new THREE.BoxGeometry(segLen, 0.036, ribWidth + 0.08),
+              MAT.darkGirderSteel
+            );
+            topFlange.position.y = ribHeight * 0.5;
+            segGroup.add(topFlange);
+
+            const botFlange = new THREE.Mesh(
+              new THREE.BoxGeometry(segLen, 0.036, ribWidth + 0.08),
+              MAT.darkGirderSteel
+            );
+            botFlange.position.y = -ribHeight * 0.5;
+            segGroup.add(botFlange);
+          }
+
+          // Bolted Arch Rib Diaphragm Collars at every 6m module along the parabola
+          for (let i = 1; i < PARAMS.sectionCount; i++) {
+            const x = -halfSpan + i * PARAMS.sectionLength;
+            const y = getArchY(x);
+            const slope = (-2 * PARAMS.archRise * x) / (halfSpan * halfSpan);
+            const angle = Math.atan2(slope, 1);
+
+            const collar = new THREE.Mesh(
+              new THREE.BoxGeometry(0.18, 0.62, 0.48),
+              MAT.darkGirderSteel
+            );
+            collar.position.set(x, y, az);
+            collar.rotation.z = angle;
+            g.add(collar);
+          }
+
+          // 7 Vertical Hangers (подвески) on each arch at internal section boundaries:
+          // x = -18, -12, -6, 0, +6, +12, +18
+          for (let i = 1; i < PARAMS.sectionCount; i++) {
+            const x = -halfSpan + i * PARAMS.sectionLength;
+            const archY = getArchY(x);
+
+            const hangerGroup = new THREE.Group();
+            hangerGroup.position.set(x, 0, az);
+            g.add(hangerGroup);
+
+            // 1. Upper Arch Gusset & Clevis Socket (at y = archY - 0.26)
+            const upperY = archY - 0.26;
+            for (const earZ of [-0.075, 0.075]) {
+              const upperEar = new THREE.Mesh(
+                new THREE.BoxGeometry(0.24, 0.28, 0.028),
+                MAT.cortenArch
+              );
+              upperEar.position.set(0, upperY, earZ);
+              hangerGroup.add(upperEar);
+            }
+            const upperPin = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.042, 0.042, 0.24, 16),
+              MAT.machinedSteel
+            );
+            upperPin.rotation.x = Math.PI / 2;
+            upperPin.position.set(0, upperY - 0.05, 0);
+            hangerGroup.add(upperPin);
+
+            const upperClevis = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.055, 0.036, 0.24, 16),
+              MAT.forgedBronze
+            );
+            upperClevis.position.set(0, upperY - 0.20, 0);
+            hangerGroup.add(upperClevis);
+
+            // 2. Main Vertical High-Strength Tension Rod (Ø48 mm brushed stainless steel)
+            const rodBottomY = 0.92;
+            const rodTopY = upperY - 0.28;
+            const rodLen = rodTopY - rodBottomY;
+            const mainRod = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.026, 0.026, rodLen, 16),
+              MAT.hangerCable
+            );
+            mainRod.position.set(0, (rodBottomY + rodTopY) * 0.5, 0);
+            mainRod.castShadow = true;
+            hangerGroup.add(mainRod);
+
+            // 3. Detailed Lower Suspension Joint & Turnbuckle Assembly (узел подвески)
+            // Welded double gusset ear plates rising from the cross-beam outrigger (y = -0.14 to +0.06)
+            const basePlate = new THREE.Mesh(
+              new THREE.BoxGeometry(0.36, 0.04, 0.36),
+              MAT.cortenArch
+            );
+            basePlate.position.set(0, -0.12, 0);
+            hangerGroup.add(basePlate);
+
+            // 4 M24 anchor bolts fixing the gusset baseplate to the cross-beam outrigger
+            createBoltCluster([
+              [-0.13, -0.09, -0.13], [0.13, -0.09, -0.13],
+              [-0.13, -0.09,  0.13], [0.13, -0.09,  0.13]
+            ], hangerGroup, MAT.machinedSteel, 'y');
+
+            for (const earZ of [-0.075, 0.075]) {
+              // Gusset ear plate with rounded top
+              const earBody = new THREE.Mesh(
+                new THREE.BoxGeometry(0.24, 0.20, 0.028),
+                MAT.cortenArch
+              );
+              earBody.position.set(0, -0.02, earZ);
+              earBody.castShadow = true;
+              hangerGroup.add(earBody);
+
+              const earTopRound = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.12, 0.12, 0.028, 20),
+                MAT.cortenArch
+              );
+              earTopRound.rotation.x = Math.PI / 2;
+              earTopRound.position.set(0, 0.08, earZ);
+              hangerGroup.add(earTopRound);
+
+              // Triangular lateral stiffener ribs welded to ear plates
+              const rib = new THREE.Mesh(
+                new THREE.BoxGeometry(0.024, 0.16, 0.07),
+                MAT.cortenArch
+              );
+              rib.position.set(0, -0.03, earZ + Math.sign(earZ) * 0.04);
+              hangerGroup.add(rib);
+            }
+
+            // Forged Steel Fork Clevis Tongue (кованая вилка и серьга) between ear plates
+            const tongue = new THREE.Mesh(
+              new THREE.BoxGeometry(0.16, 0.24, 0.088),
+              MAT.machinedSteel
+            );
+            tongue.position.set(0, 0.14, 0);
+            tongue.castShadow = true;
+            hangerGroup.add(tongue);
+
+            const clevisSocket = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.056, 0.078, 0.18, 20),
+              MAT.machinedSteel
+            );
+            clevisSocket.position.set(0, 0.30, 0);
+            hangerGroup.add(clevisSocket);
+
+            // Machined Alloy Hinge Pin Ø90 mm + Bronze Keeper Plate + Locking Bolts
+            const loadPin = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.052, 0.052, 0.25, 24),
+              MAT.machinedSteel
+            );
+            loadPin.rotation.x = Math.PI / 2;
+            loadPin.position.set(0, 0.08, 0);
+            hangerGroup.add(loadPin);
+
+            for (const capSign of [-1, 1]) {
+              const keeperCap = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.068, 0.068, 0.018, 20),
+                MAT.forgedBronze
+              );
+              keeperCap.rotation.x = Math.PI / 2;
+              keeperCap.position.set(0, 0.08, capSign * 0.13);
+              hangerGroup.add(keeperCap);
+
+              // Keeper locking bolts
+              createBoltCluster([
+                [-0.035, 0.08, capSign * 0.145],
+                [ 0.035, 0.08, capSign * 0.145]
+              ], hangerGroup, MAT.machinedSteel, 'z');
+            }
+
+            // Threaded Stem + Locknuts + Turnbuckle Tensioner Sleeve (Талреп М48)
+            const lowerThread = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.030, 0.030, 0.22, 16),
+              MAT.machinedSteel
+            );
+            lowerThread.position.set(0, 0.44, 0);
+            hangerGroup.add(lowerThread);
+
+            // Thread rings for close-up geometric realism
+            for (let tr = 0; tr < 6; tr++) {
+              const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(0.031, 0.004, 8, 16),
+                MAT.forgedBronze
+              );
+              ring.rotation.x = Math.PI / 2;
+              ring.position.set(0, 0.39 + tr * 0.022, 0);
+              hangerGroup.add(ring);
+            }
+
+            // Lower hex locknut
+            const lowerLocknut = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.048, 0.048, 0.04, 6),
+              MAT.forgedBronze
+            );
+            lowerLocknut.position.set(0, 0.51, 0);
+            hangerGroup.add(lowerLocknut);
+
+            // Turnbuckle Cylindrical Sleeve with inspection window (y = 0.54 to 0.86)
+            const tbSleeve = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.056, 0.056, 0.32, 20),
+              MAT.forgedBronze
+            );
+            tbSleeve.position.set(0, 0.70, 0);
+            tbSleeve.castShadow = true;
+            hangerGroup.add(tbSleeve);
+
+            // Machined grip collars at ends of turnbuckle
+            for (const ty of [0.56, 0.84]) {
+              const collar = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.064, 0.064, 0.045, 12),
+                MAT.machinedSteel
+              );
+              collar.position.set(0, ty, 0);
+              hangerGroup.add(collar);
+            }
+
+            // Upper hex locknut above turnbuckle
+            const upperLocknut = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.048, 0.048, 0.04, 6),
+              MAT.forgedBronze
+            );
+            upperLocknut.position.set(0, 0.89, 0);
+            hangerGroup.add(upperLocknut);
+
+            // Neoprene vibration damper boot at base of main tension rod
+            const damperCollar = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.040, 0.046, 0.06, 16),
+              MAT.darkGirderSteel
+            );
+            damperCollar.position.set(0, 0.94, 0);
+            hangerGroup.add(damperCollar);
+          }
+        }
+
+        // Overhead aerodynamic tie struts connecting the two parabolic arches near the crown
+        // (at x = -12, -6, 0, +6, +12 where y >= 7.5m, well above pedestrian headroom)
+        for (const sx of [-12, -6, 0, 6, 12]) {
+          const sy = getArchY(sx);
+          const strut = new THREE.Mesh(
+            new THREE.BoxGeometry(0.28, 0.24, PARAMS.archZ * 2 - 0.2),
+            MAT.cortenArch
+          );
+          strut.position.set(sx, sy, 0);
+          strut.castShadow = true;
+          g.add(strut);
+
+          // Flanged gussets where overhead strut meets each arch rib
+          for (const zSign of [-1, 1]) {
+            const bracket = new THREE.Mesh(
+              new THREE.BoxGeometry(0.52, 0.32, 0.42),
+              MAT.darkGirderSteel
+            );
+            bracket.position.set(sx, sy, zSign * (PARAMS.archZ - 0.28));
+            g.add(bracket);
+          }
+        }
+      }
+      buildStage3ArchesAndHangers();
+
+      // ----------------------------------------------------------------------------
+      // STAGE 4: MODULAR DECK 48 × 4 m (96 INDIVIDUAL 2×1 m PANELS IN 8 SECTIONS)
+      // ----------------------------------------------------------------------------
+      function buildStage4ModularDeck() {
+        const g = stageGroups[4];
+
+        // 24 rows along 48m length (each 2m long) × 4 columns across 4m width (each 1m wide) = 96 panels
+        const colsAlongX = PARAMS.deckLength / PARAMS.panelLength; // 24
+        const rowsAcrossZ = PARAMS.deckWidth / PARAMS.panelWidth;  // 4
+        const panelGeo = new THREE.BoxGeometry(
+          PARAMS.panelLength - 0.022,
+          0.085,
+          PARAMS.panelWidth - 0.018
+        );
+
+        for (let ix = 0; ix < colsAlongX; ix++) {
+          const px = -halfSpan + (ix + 0.5) * PARAMS.panelLength;
+          for (let iz = 0; iz < rowsAcrossZ; iz++) {
+            const pz = -PARAMS.deckWidth * 0.5 + (iz + 0.5) * PARAMS.panelWidth;
+            const panel = new THREE.Mesh(panelGeo, MAT.deckPanel);
+            panel.position.set(px, -0.042, pz);
+            panel.receiveShadow = true;
+            panel.castShadow = true;
+            g.add(panel);
+          }
+        }
+
+        // 9 Section Expansion / Dividing Comb Strips at every 6m boundary (8 sections of 6m)
+        for (let i = 0; i <= PARAMS.sectionCount; i++) {
+          const sx = -halfSpan + i * PARAMS.sectionLength;
+          const isEndJoint = (i === 0 || i === PARAMS.sectionCount);
+          const jointStrip = new THREE.Mesh(
+            new THREE.BoxGeometry(isEndJoint ? 0.22 : 0.09, 0.092, PARAMS.deckWidth + 0.06),
+            isEndJoint ? MAT.forgedBronze : MAT.machinedSteel
+          );
+          jointStrip.position.set(sx, -0.038, 0);
+          jointStrip.receiveShadow = true;
+          g.add(jointStrip);
+        }
+
+        // Architectural Longitudinal Edge Curbs (бортовой профиль настила at z = ±2.00 m)
+        for (const zSign of [-1, 1]) {
+          const edgeCurb = new THREE.Mesh(
+            new THREE.BoxGeometry(PARAMS.deckLength + 0.2, 0.14, 0.12),
+            MAT.cortenArch
+          );
+          edgeCurb.position.set(0, 0.01, zSign * 2.02);
+          edgeCurb.castShadow = true;
+          edgeCurb.receiveShadow = true;
+          g.add(edgeCurb);
+        }
+      }
+      buildStage4ModularDeck();
+
+      // ----------------------------------------------------------------------------
+      // STAGE 5: RAILINGS & ARCHITECTURAL TWILIGHT LIGHTING
+      // ----------------------------------------------------------------------------
+      const nightPointLights = [];
+      function buildStage5RailingsAndLights() {
+        const g = stageGroups[5];
+        const postSpacing = 2.0; // Every 2m matching the 2x1m deck panel module
+        const postCount = PARAMS.deckLength / postSpacing; // 24 bays -> 25 posts per side
+        const railHeight = 1.15;
+
+        for (const zSign of [-1, 1]) {
+          const rz = zSign * 1.94;
+
+          // Railing Stanchions every 2m
+          for (let i = 0; i <= postCount; i++) {
+            const px = -halfSpan + i * postSpacing;
+            const postGroup = new THREE.Group();
+            postGroup.position.set(px, 0, rz);
+            g.add(postGroup);
+
+            // Base flange plate with 4 anchor bolts on deck edge curb
+            const flange = new THREE.Mesh(
+              new THREE.BoxGeometry(0.14, 0.025, 0.14),
+              MAT.darkGirderSteel
+            );
+            flange.position.y = 0.08;
+            postGroup.add(flange);
+
+            // Tapered architectural steel stanchion
+            const post = new THREE.Mesh(
+              new THREE.BoxGeometry(0.055, railHeight - 0.08, 0.075),
+              MAT.darkGirderSteel
+            );
+            post.position.set(0, railHeight * 0.5 + 0.02, 0);
+            post.castShadow = true;
+            postGroup.add(post);
+
+            // Stainless cable eyes on post
+            const saddle = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.025, 0.025, 0.08, 12),
+              MAT.machinedSteel
+            );
+            saddle.position.set(0, railHeight - 0.03, 0);
+            postGroup.add(saddle);
+          }
+
+          // Continuous Ergonomic Timber + Bronze Handrail at y = 1.15 m
+          const handrail = new THREE.Mesh(
+            new THREE.BoxGeometry(PARAMS.deckLength + 0.4, 0.065, 0.11),
+            MAT.handrailWood
+          );
+          handrail.position.set(0, railHeight, rz);
+          handrail.castShadow = true;
+          g.add(handrail);
+
+          // Integrated Linear LED Cove Strip tucked under the handrail
+          const ledStrip = new THREE.Mesh(
+            new THREE.BoxGeometry(PARAMS.deckLength, 0.022, 0.04),
+            MAT.ledStrip
+          );
+          ledStrip.position.set(0, railHeight - 0.038, rz - zSign * 0.02);
+          g.add(ledStrip);
+
+          // 5 Horizontal Tensioned Stainless Steel Cables along the balustrade
+          for (let c = 1; c <= 5; c++) {
+            const cy = 0.18 + c * 0.16;
+            const cable = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.006, 0.006, PARAMS.deckLength, 8),
+              MAT.hangerCable
+            );
+            cable.rotation.z = Math.PI / 2;
+            cable.position.set(0, cy, rz);
+            g.add(cable);
+          }
+
+          // Laminated Glass Wind-Guard Panels between 6m section bays
+          for (let sec = 0; sec < PARAMS.sectionCount; sec++) {
+            const gx = -halfSpan + (sec + 0.5) * PARAMS.sectionLength;
+            const glass = new THREE.Mesh(
+              new THREE.BoxGeometry(PARAMS.sectionLength - 0.14, 0.86, 0.016),
+              MAT.railingGlass
+            );
+            glass.position.set(gx, 0.58, rz - zSign * 0.02);
+            g.add(glass);
+          }
+
+          // Architectural Accent Uplights at each of the 7 Hanger Nodes
+          for (let i = 1; i < PARAMS.sectionCount; i++) {
+            const hx = -halfSpan + i * PARAMS.sectionLength;
+            const fixture = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.055, 0.065, 0.08, 12),
+              MAT.nodeBeacon
+            );
+            fixture.position.set(hx + 0.18, 0.04, zSign * PARAMS.archZ);
+            g.add(fixture);
+          }
+        }
+
+        // Dynamic PointLights that illuminate the deck, parabolic arches, and canyon walls in Twilight mode
+        const lightConfigs = [
+          { x: -18, y: 2.2, z: 0, color: 0xffa952, maxInt: 14, dist: 20 },
+          { x: -6,  y: 2.5, z: 0, color: 0xffb366, maxInt: 16, dist: 22 },
+          { x:  6,  y: 2.5, z: 0, color: 0xffb366, maxInt: 16, dist: 22 },
+          { x:  18, y: 2.2, z: 0, color: 0xffa952, maxInt: 14, dist: 20 },
+          { x:  0,  y: 9.2, z: 0, color: 0xff9340, maxInt: 22, dist: 28 },
+          { x: -25, y: 1.8, z: 0, color: 0xff9d47, maxInt: 12, dist: 18 },
+          { x:  25, y: 1.8, z: 0, color: 0xff9d47, maxInt: 12, dist: 18 }
+        ];
+
+        for (const cfg of lightConfigs) {
+          const pl = new THREE.PointLight(cfg.color, 0, cfg.dist, 1.5);
+          pl.position.set(cfg.x, cfg.y, cfg.z);
+          g.add(pl);
+          nightPointLights.push({ light: pl, maxInt: cfg.maxInt });
+        }
+      }
+      buildStage5RailingsAndLights();
+
+      // ============================================================================
+      // 8. STATE MANAGEMENT, CAMERA TRANSITIONS, COLLISION & WALK MODE
+      // ============================================================================
+      const STATE = {
+        stage: 5,           // 1..5
+        view: 'hero',       // 'hero' | 'joint' | 'walk'
+        night: false,       // boolean
+        walkT: 0.18,        // 0..1 along bridge path
+        walkYaw: 0,         // look offset in walk mode (radians)
+        walkPitch: 0.03     // slight upward gaze to frame the 10m arch crown
+      };
+
+      const STAGE_DESCRIPTIONS = {
+        1: {
+          title: 'Этап 1/5 · Береговые устои и опоры',
+          desc: 'Железобетонные устои в скальных полках каньона, шарнирные башмаки арок Ø160 мм и подходы.'
+        },
+        2: {
+          title: 'Этап 2/5 · Продольные и поперечные балки',
+          desc: 'Главные двутавровые балки (8 секций по 6 м), болтовые стыки 16×М24 и консоли подвесок.'
+        },
+        3: {
+          title: 'Этап 3/5 · Параболические арки и подвески',
+          desc: 'Две боковые арки подъёмом 10 м над настилом и 2×7 вертикальных тяг с талрепами М48.'
+        },
+        4: {
+          title: 'Этап 4/5 · Модульный настил 48 × 4 м',
+          desc: `Укладка ${basePanelsCount} панелей 2×1 м (${deckAreaM2} м²; закупка с запасом 12,5% — ${orderPanelsCount} шт.).`
+        },
+        5: {
+          title: 'Этап 5/5 · Готовый мост «АРКА 48»',
+          desc: 'Полная сборка: стальные стойки перил с тросами, триплекс и линейный карнизный свет.'
+        }
+      };
+
+      // Stage settle animation offsets
+      const stageAnim = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 };
+
+      // Camera transition tween (completes within 360ms so changes are crisp and <1s)
+      const camTween = {
+        active: false,
+        startTime: 0,
+        duration: 360,
+        fromPos: new THREE.Vector3(),
+        toPos: new THREE.Vector3(),
+        fromTarget: new THREE.Vector3(),
+        toTarget: new THREE.Vector3()
+      };
+
+      // Night transition tween (completes within 340ms)
+      const nightTween = {
+        current: 0,
+        target: 0
+      };
+
+      function getHeroCameraPose() {
+        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        // Adapt camera distance on portrait viewports (e.g. 390x844) so full 48m span is framed
+        const portraitScale = aspect < 1.0 ? Math.min(1.55, 1.04 / Math.pow(aspect, 0.42)) : 1.0;
+        const pos = new THREE.Vector3(
+          -31.5 * portraitScale,
+          12.8 * portraitScale,
+          36.5 * portraitScale
+        );
+        const target = new THREE.Vector3(0, -1.2, 0);
+        return { pos, target };
+      }
+
+      function getJointCameraPose() {
+        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        const distScale = aspect < 1.0 ? 1.28 : 1.0;
+        // Close-up macro angle on the hanger suspension joint at x = -6.0 m, z = +2.25 m
+        const target = new THREE.Vector3(HERO_JOINT.x, 0.24, HERO_JOINT.z);
+        const pos = new THREE.Vector3(
+          HERO_JOINT.x + 1.15 * distScale,
+          0.56,
+          HERO_JOINT.z + 1.38 * distScale
+        );
+        return { pos, target };
+      }
+
+      // Compute pedestrian eye-level camera along the bridge & approaches from t = 0 to t = 1
+      // t = 0 -> West approach entrance (x = -29 m)
+      // t = 0.5 -> Center of bridge span (x = 0 m)
+      // t = 1 -> East approach exit (x = +29 m)
+      function getWalkCameraPose(t, yawOffset = 0, pitchOffset = 0.03) {
+        const clampedT = Math.min(1, Math.max(0, t));
+        const startX = -29.0;
+        const endX = 29.0;
+        const x = startX + clampedT * (endX - startX);
+        // Keep walker strictly inside the safe pedestrian deck width (z = 0, away from railings at ±1.94)
+        const z = 0;
+        const y = PARAMS.eyeHeight;
+
+        const pos = new THREE.Vector3(x, y, z);
+        const lookDist = 12.0;
+        const clampedYaw = Math.max(-1.15, Math.min(1.15, yawOffset));
+        const clampedPitch = Math.max(-0.42, Math.min(0.52, pitchOffset));
+
+        const dirX = Math.cos(clampedPitch) * Math.cos(clampedYaw);
+        const dirY = Math.sin(clampedPitch);
+        const dirZ = Math.cos(clampedPitch) * Math.sin(clampedYaw);
+
+        const target = new THREE.Vector3(
+          x + dirX * lookDist,
+          y + dirY * lookDist,
+          z + dirZ * lookDist
+        );
+        return { pos, target, x };
+      }
+
+      function startCameraTween(toPos, toTarget, durationMs = 360) {
+        camTween.fromPos.copy(camera.position);
+        camTween.fromTarget.copy(controls.target);
+        camTween.toPos.copy(toPos);
+        camTween.toTarget.copy(toTarget);
+        camTween.startTime = performance.now();
+        camTween.duration = durationMs;
+        camTween.active = true;
+      }
+
+      function updateUIState() {
+        // Stage buttons
+        const stageBtns = document.querySelectorAll('.stage-btn');
+        stageBtns.forEach((btn) => {
+          const s = Number(btn.getAttribute('data-stage'));
+          btn.classList.toggle('active', s === STATE.stage);
+          btn.classList.toggle('included', s <= STATE.stage);
+        });
+
+        // View buttons
+        const viewBtns = document.querySelectorAll('.view-btn');
+        viewBtns.forEach((btn) => {
+          const v = btn.getAttribute('data-view');
+          btn.classList.toggle('active', v === STATE.view);
+        });
+
+        // Day / Night buttons
+        document.getElementById('btnDay').classList.toggle('active', !STATE.night);
+        document.getElementById('btnNight').classList.toggle('active', STATE.night);
+
+        // Walk slider bar visibility & readout
+        const walkBar = document.getElementById('walkBar');
+        walkBar.classList.toggle('visible', STATE.view === 'walk');
+        const walkSlider = document.getElementById('walkSlider');
+        walkSlider.value = String(STATE.walkT);
+        const metersAlongDeck = (STATE.walkT * PARAMS.deckLength).toFixed(1);
+        document.getElementById('walkReadout').textContent = `${metersAlongDeck} / ${PARAMS.deckLength} м`;
+
+        // Joint callout tags visibility
+        const calloutLayer = document.getElementById('calloutLayer');
+        calloutLayer.classList.toggle('visible', STATE.view === 'joint' && STATE.stage >= 3);
+
+        // Status title & description
+        const statusTitle = document.getElementById('uiStatusTitle');
+        const statusDesc = document.getElementById('uiStatusDesc');
+        if (STATE.view === 'joint') {
+          statusTitle.textContent = 'Крупный план · Узел подвески (x = −6 м)';
+          statusDesc.textContent = 'Двойная проушина на консоли поперечной балки, палец Ø90 мм, кованая вилка и талреп М48.';
+        } else if (STATE.view === 'walk') {
+          statusTitle.textContent = `Проход по мосту · Отметка ${metersAlongDeck} м`;
+          statusDesc.textContent = 'Вид на уровне глаз пешехода (1,68 м). Свободный выбор точки пути ползунком или мышью.';
+        } else {
+          const info = STAGE_DESCRIPTIONS[STATE.stage] || STAGE_DESCRIPTIONS[5];
+          statusTitle.textContent = info.title;
+          statusDesc.textContent = info.desc;
+        }
+      }
+
+      // Apply stage 1..5 reversible assembly
+      function applyStage(n) {
+        const targetStage = Math.min(5, Math.max(1, Math.round(Number(n) || 5)));
+        STATE.stage = targetStage;
+
+        for (let s = 1; s <= 5; s++) {
+          const visible = s <= targetStage;
+          stageGroups[s].visible = visible;
+          if (visible && stageAnim[s] < 0.99) {
+            stageAnim[s] = 0.0;
+          }
+        }
+        updateUIState();
+      }
+
+      // Apply camera view ('hero' | 'joint' | 'walk')
+      function applyView(mode, immediate = false) {
+        const validMode = (mode === 'joint' || mode === 'walk') ? mode : 'hero';
+        STATE.view = validMode;
+
+        if (validMode === 'hero') {
+          controls.enabled = true;
+          controls.minDistance = 6.0;
+          controls.maxDistance = 145.0;
+          jointKeyLight.intensity = 0;
+          const { pos, target } = getHeroCameraPose();
+          if (immediate) {
+            camTween.active = false;
+            camera.position.copy(pos);
+            controls.target.copy(target);
+            controls.update();
+          } else {
+            startCameraTween(pos, target, 360);
+          }
+        } else if (validMode === 'joint') {
+          // Ensure stage >= 3 is visible if inspecting hanger joint, or show current joint structure
+          if (STATE.stage < 3) {
+            applyStage(3);
+          }
+          controls.enabled = true;
+          controls.minDistance = 0.45;
+          controls.maxDistance = 8.5;
+          jointKeyLight.intensity = 2.4;
+          const { pos, target } = getJointCameraPose();
+          if (immediate) {
+            camTween.active = false;
+            camera.position.copy(pos);
+            controls.target.copy(target);
+            controls.update();
+          } else {
+            startCameraTween(pos, target, 360);
+          }
+        } else if (validMode === 'walk') {
+          controls.enabled = false;
+          jointKeyLight.intensity = 0;
+          STATE.walkYaw = 0;
+          STATE.walkPitch = 0.03;
+          const { pos, target } = getWalkCameraPose(STATE.walkT, STATE.walkYaw, STATE.walkPitch);
+          if (immediate) {
+            camTween.active = false;
+            camera.position.copy(pos);
+            controls.target.copy(target);
+            camera.lookAt(target);
+          } else {
+            startCameraTween(pos, target, 320);
+          }
+        }
+
+        updateUIState();
+      }
+
+      // Apply Day / Twilight lighting mode
+      function applyNight(flag) {
+        const isNight = Boolean(flag);
+        STATE.night = isNight;
+        nightTween.target = isNight ? 1 : 0;
+        scene.environment = isNight ? envMapNight : envMapDay;
+        updateUIState();
+      }
+
+      // Apply Pedestrian Walk Position t in [0..1]
+      function applyWalk(t, immediate = false) {
+        const numT = Number(t);
+        const clamped = Number.isFinite(numT) ? Math.min(1, Math.max(0, numT)) : 0;
+        STATE.walkT = clamped;
+
+        if (STATE.view !== 'walk') {
+          STATE.view = 'walk';
+          controls.enabled = false;
+          jointKeyLight.intensity = 0;
+        }
+
+        const { pos, target } = getWalkCameraPose(STATE.walkT, STATE.walkYaw, STATE.walkPitch);
+        if (immediate) {
+          camTween.active = false;
+          camera.position.copy(pos);
+          controls.target.copy(target);
+          camera.lookAt(target);
+        } else {
+          startCameraTween(pos, target, 240);
+        }
+        updateUIState();
+      }
+
+      // Enforce obstacle & terrain collision so camera never flies through rock walls or railings
+      function enforceCameraCollision() {
+        if (STATE.view === 'walk') {
+          // Strictly clamp walk camera inside the safe corridor between railings
+          camera.position.z = Math.max(-1.45, Math.min(1.45, camera.position.z));
+          camera.position.y = PARAMS.eyeHeight;
+          return;
+        }
+
+        // Prevent camera from going below canyon terrain or river surface
+        const groundY = getCanyonHeight(camera.position.x, camera.position.z);
+        const minSafeY = Math.max(groundY + 1.25, PARAMS.riverElevation + 1.5);
+        if (camera.position.y < minSafeY) {
+          camera.position.y = minSafeY;
+        }
+
+        // Prevent camera from clipping inside solid bridge deck volume when close to deck
+        if (Math.abs(camera.position.x) < halfSpan + 1.0 &&
+            Math.abs(camera.position.z) < 2.15 &&
+            camera.position.y > -0.85 &&
+            camera.position.y < 0.45) {
+          camera.position.y = 0.48;
+        }
+      }
+
+      // Project 3D Joint Callout coordinates onto 2D screen overlay
+      const tmpProj = new THREE.Vector3();
+      function updateJointCallouts() {
+        if (STATE.view !== 'joint' || STATE.stage < 3) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        const tags = [
+          { id: 'tagArch', pos: HERO_JOINT.turnbucklePos, dx: 0, dy: -10 },
+          { id: 'tagPin',  pos: HERO_JOINT.pinPos,        dx: 0, dy: -8 },
+          { id: 'tagBeam', pos: HERO_JOINT.beamPos,       dx: 0, dy: 28 }
+        ];
+
+        for (const item of tags) {
+          const el = document.getElementById(item.id);
+          if (!el) continue;
+          tmpProj.copy(item.pos).project(camera);
+          if (tmpProj.z > 1) {
+            el.style.display = 'none';
+            continue;
+          }
+          el.style.display = 'block';
+          const sx = (tmpProj.x * 0.5 + 0.5) * w + item.dx;
+          const sy = (-tmpProj.y * 0.5 + 0.5) * h + item.dy;
+          el.style.left = `${Math.min(w - 90, Math.max(90, sx))}px`;
+          el.style.top = `${Math.min(h - 90, Math.max(65, sy))}px`;
+        }
+      }
+
+      // Interpolate Day <-> Twilight atmosphere & architectural lighting
+      const daySkyCol = new THREE.Color(0xd99b72);
+      const nightSkyCol = new THREE.Color(0x0c1324);
+      const dayFogCol = new THREE.Color(0xd4926a);
+      const nightFogCol = new THREE.Color(0x10182b);
+      const daySunCol = new THREE.Color(0xfff1d9);
+      const nightMoonCol = new THREE.Color(0x5276b8);
+      const dayHemiSky = new THREE.Color(0xffead2);
+      const nightHemiSky = new THREE.Color(0x203254);
+      const dayHemiGround = new THREE.Color(0x8d4125);
+      const nightHemiGround = new THREE.Color(0x140d10);
+
+      function updateLightingInterpolation(dt) {
+        const diff = nightTween.target - nightTween.current;
+        if (Math.abs(diff) > 0.0005) {
+          const step = Math.min(1, dt * 4.2); // finishes within ~300ms
+          nightTween.current += diff * step;
+          if (Math.abs(nightTween.target - nightTween.current) < 0.004) {
+            nightTween.current = nightTween.target;
+          }
+        }
+        const k = nightTween.current;
+
+        scene.background.lerpColors(daySkyCol, nightSkyCol, k);
+        scene.fog.color.lerpColors(dayFogCol, nightFogCol, k);
+        sunLight.color.lerpColors(daySunCol, nightMoonCol, k);
+        sunLight.intensity = 2.55 * (1 - k) + 0.42 * k;
+
+        hemiLight.color.lerpColors(dayHemiSky, nightHemiSky, k);
+        hemiLight.groundColor.lerpColors(dayHemiGround, nightHemiGround, k);
+        hemiLight.intensity = 0.95 * (1 - k) + 0.48 * k;
+
+        canyonBounceLight.intensity = 0.65 * (1 - k) + 0.22 * k;
+        renderer.toneMappingExposure = 1.12 * (1 - k) + 1.26 * k;
+
+        // Emissive architectural LED handrails & node uplights
+        const stage5Active = STATE.stage >= 5 ? 1 : 0;
+        MAT.ledStrip.emissiveIntensity = (0.15 + k * 2.85) * stage5Active;
+        MAT.nodeBeacon.emissiveIntensity = (0.2 + k * 2.4) * stage5Active;
+
+        for (const item of nightPointLights) {
+          item.light.intensity = item.maxInt * k * stage5Active;
+        }
+
+        // Interpolate sky dome vertex colors
+        const attr = skyDomeGeo.attributes.color;
+        for (let i = 0; i < skyColorsCurrent.length; i++) {
+          skyColorsCurrent[i] = skyColorsDay[i] * (1 - k) + skyColorsNight[i] * k;
+        }
+        attr.needsUpdate = true;
+      }
+
+      // ============================================================================
+      // 9. INTERACTIVE UI EVENT LISTENERS & WALK POINTER GESTURES
+      // ============================================================================
+      document.querySelectorAll('.stage-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const n = Number(btn.getAttribute('data-stage'));
+          window.ARQ.stage(n);
+        });
+      });
+
+      document.querySelectorAll('.view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-view');
+          window.ARQ.view(v);
+        });
+      });
+
+      document.getElementById('btnDay').addEventListener('click', () => {
+        window.ARQ.night(false);
+      });
+      document.getElementById('btnNight').addEventListener('click', () => {
+        window.ARQ.night(true);
+      });
+
+      const walkSlider = document.getElementById('walkSlider');
+      walkSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        applyWalk(val, true);
+      });
+
+      // Interactive finger/mouse dragging on canvas in Walk mode:
+      // Horizontal drag looks around or scrubs along the bridge; vertical drag adjusts gaze/walk
+      let walkDrag = { active: false, lastX: 0, lastY: 0 };
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        if (STATE.view !== 'walk') return;
+        walkDrag.active = true;
+        walkDrag.lastX = e.clientX;
+        walkDrag.lastY = e.clientY;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!walkDrag.active || STATE.view !== 'walk') return;
+        const dx = e.clientX - walkDrag.lastX;
+        const dy = e.clientY - walkDrag.lastY;
+        walkDrag.lastX = e.clientX;
+        walkDrag.lastY = e.clientY;
+
+        // Horizontal drag turns head slightly, vertical drag advances/retreats along the bridge deck!
+        STATE.walkYaw = Math.max(-0.95, Math.min(0.95, STATE.walkYaw - dx * 0.0035));
+        const nextT = Math.min(1, Math.max(0, STATE.walkT - dy * 0.0018));
+        applyWalk(nextT, true);
+      });
+
+      window.addEventListener('pointerup', () => {
+        walkDrag.active = false;
+      });
+
+      // Mouse wheel in Walk mode moves smoothly forward/backward along the bridge path
+      renderer.domElement.addEventListener('wheel', (e) => {
+        if (STATE.view !== 'walk') return;
+        e.preventDefault();
+        const nextT = Math.min(1, Math.max(0, STATE.walkT + Math.sign(e.deltaY) * 0.035));
+        applyWalk(nextT, true);
+      }, { passive: false });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        if (STATE.view === 'hero' && !camTween.active) {
+          const { pos, target } = getHeroCameraPose();
+          camera.position.copy(pos);
+          controls.target.copy(target);
+          controls.update();
+        }
+      });
+
+      // ============================================================================
+      // 10. ANIMATION LOOP & PUBLIC PROGRAMMATIC API window.ARQ
+      // ============================================================================
+      let lastTime = performance.now();
+
+      function renderScene(now = performance.now()) {
+        const dt = Math.min(0.1, Math.max(0.001, (now - lastTime) * 0.001));
+        lastTime = now;
+
+        // 1. Camera transition tween
+        if (camTween.active) {
+          const elapsed = now - camTween.startTime;
+          const rawT = Math.min(1, elapsed / Math.max(1, camTween.duration));
+          const ease = 1 - Math.pow(1 - rawT, 3); // cubic ease-out
+          camera.position.lerpVectors(camTween.fromPos, camTween.toPos, ease);
+          controls.target.lerpVectors(camTween.fromTarget, camTween.toTarget, ease);
+          if (STATE.view === 'walk') {
+            camera.lookAt(controls.target);
+          } else {
+            controls.update();
+          }
+          if (rawT >= 1) {
+            camTween.active = false;
+          }
+        } else if (STATE.view !== 'walk') {
+          controls.update();
+        } else {
+          camera.lookAt(controls.target);
+        }
+
+        // 2. Enforce obstacle collision
+        enforceCameraCollision();
+
+        // 3. Reversible assembly settle animation
+        for (let s = 1; s <= 5; s++) {
+          if (stageGroups[s].visible && stageAnim[s] < 1) {
+            stageAnim[s] = Math.min(1, stageAnim[s] + dt * 4.5);
+            const ease = 1 - Math.pow(1 - stageAnim[s], 3);
+            stageGroups[s].position.y = (1 - ease) * 1.4;
+          } else {
+            stageGroups[s].position.y = 0;
+          }
+        }
+
+        // 4. Lighting interpolation
+        updateLightingInterpolation(dt);
+
+        // 5. Subtle environment animation (river flow, whitewater drift, canyon swifts)
+        waterBumpTex.offset.y = (now * 0.00018) % 1;
+        waterBumpTex.offset.x = Math.sin(now * 0.0004) * 0.04;
+
+        for (const f of foamStrips) {
+          const zShift = ((now * 0.001 * f.speed) % 10);
+          f.mesh.position.z = f.baseZ + zShift;
+          f.mesh.material.opacity = 0.28 + Math.sin(zShift * 0.314) * 0.22;
+        }
+
+        for (const b of birds) {
+          const ang = now * 0.001 * b.speed + b.phase;
+          b.mesh.position.set(
+            Math.cos(ang) * b.radius,
+            b.alt + Math.sin(ang * 2.2) * 1.1,
+            Math.sin(ang) * (b.radius * 0.7)
+          );
+          b.mesh.rotation.y = -ang + Math.PI;
+          b.mesh.rotation.z = Math.sin(now * 0.008 + b.phase) * 0.16;
+        }
+
+        // 6. Update 3D joint callout screen coordinates
+        updateJointCallouts();
+
+        renderer.render(scene, camera);
+      }
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        renderScene(now);
+      }
+
+      // Programmatic control object required by specification:
+      // window.ARQ = { stage(n), view(s), night(b), walk(t) }
+      window.ARQ = {
+        stage(n) {
+          applyStage(n);
+          renderScene(performance.now());
+          return STATE.stage;
+        },
+        view(s) {
+          applyView(s, false);
+          renderScene(performance.now());
+          return STATE.view;
+        },
+        night(b) {
+          applyNight(b);
+          renderScene(performance.now());
+          return STATE.night;
+        },
+        walk(t) {
+          applyWalk(t, false);
+          renderScene(performance.now());
+          return STATE.walkT;
+        }
+      };
+
+      // Initialize required default state: stage(5), view('hero'), night(false)
+      applyStage(5);
+      applyNight(false);
+      applyView('hero', true);
+      renderScene(performance.now());
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>АРКА 48 — концепция пешеходного моста</title>
+<style>
+  :root { --ink:#f6f1e8; --muted:rgba(246,241,232,.72); --line:rgba(246,241,232,.18); --glass:rgba(16,14,12,.62); --gold:#e0b16a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#1a120e; color:var(--ink);
+    font-family: Georgia, "Iowan Old Style", Palatino, serif; }
+  #c { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  .shade { pointer-events:none; position:fixed; inset:0; z-index:2;
+    background: linear-gradient(180deg, rgba(12,8,6,.28), transparent 22%, transparent 68%, rgba(10,8,6,.38)); }
+  .hud { position:fixed; z-index:4; pointer-events:none; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+  .brand { top:12px; left:14px; max-width:min(52vw, 420px); }
+  .kicker { font: 600 10px/1 "Segoe UI", "Avenir Next", sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); }
+  h1 { margin:3px 0 0; font-weight:500; font-size:26px; letter-spacing:.03em; }
+  .sub { margin:4px 0 0; font: 13px/1.35 "Segoe UI", sans-serif; color:var(--muted); }
+  .note { margin-top:6px; max-width:340px; font: 11px/1.35 "Segoe UI", sans-serif; color:rgba(246,241,232,.55); }
+  .metrics { top:12px; right:14px; text-align:right; font-family:"Segoe UI", sans-serif; }
+  .metrics b { display:block; font-size:17px; font-weight:650; }
+  .metrics span { display:block; font-size:10.5px; color:var(--muted); }
+  .metrics .row { margin-bottom:6px; }
+  .dock { position:fixed; z-index:5; left:10px; right:10px; bottom:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:flex-end; }
+  .panel { pointer-events:auto; display:flex; flex-wrap:wrap; gap:4px; align-items:center;
+    background:var(--glass); border:1px solid var(--line); border-radius:12px; padding:6px;
+    backdrop-filter:blur(8px); }
+  button { appearance:none; border:1px solid transparent; background:rgba(255,255,255,.08); color:var(--ink);
+    border-radius:999px; padding:7px 10px; font: 12px/1 "Segoe UI", sans-serif; cursor:pointer; }
+  button.on { background:rgba(224,177,106,.28); border-color:rgba(224,177,106,.8); color:#fff4e2; }
+  .walk { display:none; flex:1; min-width:min(240px,100%); gap:8px; padding:8px 10px; }
+  .walk.show { display:flex; }
+  .walk label { font: 11px/1 "Segoe UI", sans-serif; color:var(--muted); white-space:nowrap; }
+  .walk input { flex:1; accent-color:var(--gold); min-width:70px; }
+  @media (max-width:760px) {
+    h1 { font-size:20px; }
+    .brand { max-width:58vw; top:8px; left:10px; }
+    .metrics { top:8px; right:10px; }
+    .metrics b { font-size:14px; }
+    .note, .sub br { display:none; }
+    .dock { bottom:max(8px, env(safe-area-inset-bottom)); }
+    button { padding:8px 9px; font-size:11px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="shade"></div>
+<div class="hud brand">
+  <div class="kicker">Концепция · Кыргызстан</div>
+  <h1>АРКА 48</h1>
+  <div class="sub">Пешеходный мост над бирюзовой рекой,<br>красный скальный каньон</div>
+  <div class="note">Вымышленный объект. Визуальная концепция, не рабочий проект и не расчёт безопасности.</div>
+</div>
+<div class="hud metrics" id="metrics"></div>
+<div class="dock">
+  <div class="panel" id="stages">
+    <button data-stage="1">1 Устои</button>
+    <button data-stage="2">2 Балки</button>
+    <button data-stage="3">3 Арки</button>
+    <button data-stage="4">4 Настил</button>
+    <button data-stage="5">5 Перила</button>
+  </div>
+  <div class="panel" id="views">
+    <button data-view="hero">Общий</button>
+    <button data-view="joint">Узел</button>
+    <button data-view="walk">Проход</button>
+    <button id="night" type="button">Сумерки</button>
+  </div>
+  <div class="panel walk" id="walkbar">
+    <label for="walk">Путь</label>
+    <input id="walk" type="range" min="0" max="1000" value="80" />
+  </div>
+</div>
+<script src="./three.js"></script>
+<script>
+(function () {
+  var P = { L:48, W:4, sec:8, rise:10, deckY:16.2, waste:0.125 };
+  var area = P.L * P.W;
+  var panels = Math.ceil(area * (1 + P.waste) / 2);
+  document.getElementById("metrics").innerHTML =
+    '<div class="row"><b>' + area.toFixed(0) + ' м²</b><span>площадь настила 48×4</span></div>' +
+    '<div class="row"><b>' + panels + ' шт.</b><span>панели 2×1 м, запас 12,5%</span></div>' +
+    '<div class="row"><b>8 × 6 м</b><span>секции · подъём арок 10 м</span></div>';
+
+  var canvas = document.getElementById("c");
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  renderer.shadowMap.enabled = false;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xc98662);
+  scene.fog = new THREE.Fog(0xe0b090, 55, 190);
+  var camera = new THREE.PerspectiveCamera(34, window.innerWidth / Math.max(1, window.innerHeight), 0.06, 400);
+  var controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.085;
+  controls.maxPolarAngle = Math.PI * 0.49;
+  controls.minDistance = 0.6;
+  controls.maxDistance = 120;
+
+  function canvasTex(w, h, paint, rx, ry) {
+    var c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    paint(c.getContext("2d"), w, h);
+    var t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 8;
+    if (rx) t.repeat.set(rx, ry || rx);
+    return t;
+  }
+  var rockMap = canvasTex(512, 512, function (g, w, h) {
+    g.fillStyle = "#a34a34"; g.fillRect(0, 0, w, h);
+    for (var i = 0; i < 90; i++) {
+      g.fillStyle = i % 2 ? "rgba(90,28,20,.35)" : "rgba(210,120,78,.28)";
+      g.beginPath();
+      g.moveTo(Math.random()*w, Math.random()*h);
+      g.lineTo(Math.random()*w, Math.random()*h);
+      g.lineTo(Math.random()*w, Math.random()*h);
+      g.fill();
+    }
+    g.strokeStyle = "rgba(60,18,12,.4)";
+    g.lineWidth = 2;
+    for (var k = 0; k < 14; k++) {
+      g.beginPath();
+      g.moveTo(k * 40, 0);
+      g.bezierCurveTo(20 + k*30, h*0.3, k*36, h*0.6, 10 + k*38, h);
+      g.stroke();
+    }
+  }, 2, 2);
+  var woodMap = canvasTex(256, 512, function (g, w, h) {
+    g.fillStyle = "#8a6a4c"; g.fillRect(0, 0, w, h);
+    for (var i = 0; i < 10; i++) {
+      var y = i * (h / 10);
+      g.fillStyle = i % 2 ? "#9a7858" : "#73573e";
+      g.fillRect(2, y + 2, w - 4, h / 10 - 4);
+      g.strokeStyle = "rgba(50,28,12,.25)";
+      g.beginPath(); g.moveTo(8, y + 12); g.lineTo(w - 8, y + 18); g.stroke();
+    }
+  }, 1, 6);
+  var concMap = canvasTex(256, 256, function (g, w, h) {
+    g.fillStyle = "#c9c3b6"; g.fillRect(0, 0, w, h);
+    for (var i = 0; i < 350; i++) {
+      g.fillStyle = Math.random() > 0.5 ? "rgba(90,84,74,.25)" : "rgba(245,240,230,.3)";
+      g.fillRect(Math.random()*w, Math.random()*h, 2, 2);
+    }
+  }, 1, 1);
+  var waterMap = canvasTex(512, 256, function (g, w, h) {
+    var grd = g.createLinearGradient(0, 0, 0, h);
+    grd.addColorStop(0, "#7ee7df"); grd.addColorStop(0.5, "#1aa8b4"); grd.addColorStop(1, "#0d7d90");
+    g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "rgba(255,255,255,.35)";
+    for (var i = 0; i < 12; i++) {
+      g.beginPath();
+      for (var x = 0; x <= w; x += 8) {
+        var y = 12 + i * 20 + Math.sin(x * 0.06 + i) * 3;
+        if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+  }, 4, 1);
+
+  function M(opt) { var m = new THREE.MeshStandardMaterial(opt); m.roughness = opt.roughness; return m; }
+  var matRock = M({ map: rockMap, color: 0xd06a4e, roughness: 0.9, metalness: 0.02 });
+  var matRockD = M({ map: rockMap, color: 0x8a3a2c, roughness: 0.94, metalness: 0.02 });
+  var matConc = M({ map: concMap, color: 0xd5cfc2, roughness: 0.78, metalness: 0.04 });
+  var matConcD = M({ map: concMap, color: 0x9b9488, roughness: 0.84, metalness: 0.04 });
+  var matSteel = M({ color: 0xd5dbe1, roughness: 0.28, metalness: 0.88 });
+  var matSteelD = M({ color: 0x4a535c, roughness: 0.4, metalness: 0.8 });
+  var matBronze = M({ color: 0xc4894e, roughness: 0.36, metalness: 0.74 });
+  var matBolt = M({ color: 0xf0e2c4, roughness: 0.32, metalness: 0.84 });
+  var matWood = M({ map: woodMap, color: 0xd7b48a, roughness: 0.58, metalness: 0.04 });
+  var matRail = M({ color: 0xf2f4f5, roughness: 0.26, metalness: 0.8 });
+  var matCable = M({ color: 0x2a3036, roughness: 0.5, metalness: 0.45 });
+  var matSand = M({ color: 0xd2b48c, roughness: 0.96, metalness: 0 });
+  var matScrub = M({ color: 0x7f9a52, roughness: 0.9, metalness: 0 });
+  var matLamp = new THREE.MeshStandardMaterial({ color: 0xffe6b8, emissive: 0xffb15a, emissiveIntensity: 0.2, roughness: 0.4 });
+  var matWater = new THREE.MeshPhysicalMaterial({ color: 0x18b4c0, map: waterMap, roughness: 0.12, metalness: 0.15, transparent: true, opacity: 0.94 });
+
+  var geo = {};
+  function box(w, h, d) { var k="b"+w+"_"+h+"_"+d; if (!geo[k]) geo[k]=new THREE.BoxGeometry(w,h,d); return geo[k]; }
+  function cyl(r, h, s) { var k="c"+r+"_"+h+"_"+(s||12); if (!geo[k]) geo[k]=new THREE.CylinderGeometry(r,r,h,s||12); return geo[k]; }
+  function add(g, geometry, mat, x, y, z, rx, ry, rz) {
+    var m = new THREE.Mesh(geometry, mat);
+    m.position.set(x, y, z);
+    if (rx) m.rotation.x = rx;
+    if (ry) m.rotation.y = ry;
+    if (rz) m.rotation.z = rz;
+    m.castShadow = true; m.receiveShadow = true;
+    g.add(m); return m;
+  }
+
+  var groups = {
+    abutments: new THREE.Group(),
+    beams: new THREE.Group(),
+    arches: new THREE.Group(),
+    deck: new THREE.Group(),
+    rails: new THREE.Group()
+  };
+  Object.keys(groups).forEach(function (k) { scene.add(groups[k]); });
+
+  /* open canyon: walls set back so the span reads against sky */
+  var land = new THREE.Group();
+  scene.add(land);
+  function rock(w,h,d,x,y,z,dark) {
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), dark ? matRockD : matRock);
+    m.position.set(x,y,z); m.castShadow = m.receiveShadow = true; land.add(m); return m;
+  }
+  rock(78, 48, 30, -6, 16, -42, false);
+  rock(36, 22, 18, 34, 7, -48, true);
+  rock(50, 28, 20, 16, 8, 62, true);
+  rock(40, 20, 16, -30, 5, 58, false);
+  /* banks under abutments */
+  rock(26, 14, 22, -34, 8.2, 0, false);
+  rock(26, 13.4, 22, 34, 7.8, 1, true);
+  /* gorge lips dropping to water */
+  rock(8, 14, 70, -14, 6.4, 0, true);
+  rock(8, 14, 70, 14, 6.2, 0, false);
+  var floor = new THREE.Mesh(new THREE.BoxGeometry(220, 1.5, 220), matRockD);
+  floor.position.y = -1.2; floor.receiveShadow = true; land.add(floor);
+  var water = new THREE.Mesh(new THREE.PlaneGeometry(26, 140, 20, 30), matWater);
+  water.rotation.x = -Math.PI / 2;
+  water.position.set(0, 0.2, 0);
+  water.receiveShadow = true;
+  land.add(water);
+  [-1, 1].forEach(function (side) {
+    var plat = new THREE.Mesh(new THREE.BoxGeometry(16, 0.8, 12), matSand);
+    plat.position.set(side * 34, P.deckY - 0.35, 0);
+    plat.receiveShadow = plat.castShadow = true; land.add(plat);
+    var path = new THREE.Mesh(new THREE.BoxGeometry(12, 0.12, 3.1), matSand);
+    path.position.set(side * 44, P.deckY - 0.02, 0); path.receiveShadow = true; land.add(path);
+    for (var i = 0; i < 5; i++) {
+      var sh = new THREE.Mesh(new THREE.SphereGeometry(0.38 + (i%3)*0.12, 10, 8), matScrub);
+      sh.position.set(side * (32 + (i%3)*2.2), P.deckY + 0.25, (i-2)*1.5);
+      sh.castShadow = true; land.add(sh);
+    }
+  });
+
+  var SPAN = 52;
+  var y0 = P.deckY + 1.35;
+  function ay(x) { var t = x / (SPAN / 2); return y0 + P.rise * (1 - t * t); }
+  var hangerX = [];
+  for (var hi = 1; hi < 8; hi++) hangerX.push(-24 + hi * 6);
+
+  function abutment(side) {
+    var g = new THREE.Group();
+    g.position.x = side * 25.4;
+    add(g, box(3.2, 6.6, 6.8), matConc, 0, P.deckY - 2.4, 0);
+    add(g, box(4.8, 2.0, 8.4), matConcD, side * 0.3, P.deckY - 6.2, 0);
+    add(g, box(2.2, 3.2, 0.9), matConc, -side * 0.2, P.deckY - 1.1, 3.3);
+    add(g, box(2.2, 3.2, 0.9), matConc, -side * 0.2, P.deckY - 1.1, -3.3);
+    add(g, box(2.4, 0.32, 4.8), matConcD, -side * 0.2, P.deckY + 0.78, 0);
+    [-1.4, 1.4].forEach(function (z) {
+      [-0.35, 0.35].forEach(function (dx) {
+        add(g, cyl(0.04, 0.24, 8), matBolt, -side * 0.2 + dx, P.deckY + 1.02, z);
+        add(g, cyl(0.075, 0.04, 8), matBronze, -side * 0.2 + dx, P.deckY + 0.92, z);
+      });
+    });
+    [-1, 1].forEach(function (sz) {
+      var z = sz * 1.88;
+      add(g, box(0.9, 0.16, 0.7), matSteel, 0, y0 - 0.22, z);
+      add(g, box(0.55, 0.36, 0.42), matSteelD, 0, y0 - 0.02, z);
+      add(g, cyl(0.055, 0.55, 10), matBolt, 0, y0 + 0.02, z, Math.PI/2, 0, Math.PI/2);
+      [[-0.22,-0.18],[0.22,-0.18],[-0.22,0.18],[0.22,0.18]].forEach(function (o) {
+        add(g, cyl(0.028, 0.08, 6), matBolt, o[0], y0 - 0.28, z + o[1]);
+      });
+    });
+    add(g, box(1.8, 0.22, 4.2), matConc, side * 1.4, P.deckY + 0.05, 0);
+    groups.abutments.add(g);
+  }
+  abutment(-1); abutment(1);
+
+  function beams() {
+    var y = P.deckY + 0.58;
+    [-1, 1].forEach(function (sz) {
+      var z = sz * 1.55;
+      [-12, 12].forEach(function (cx) {
+        add(groups.beams, box(23.6, 0.38, 0.22), matSteel, cx, y, z);
+        add(groups.beams, box(23.6, 0.06, 0.4), matSteelD, cx, y + 0.2, z);
+        add(groups.beams, box(23.6, 0.06, 0.4), matSteelD, cx, y - 0.18, z);
+      });
+      add(groups.beams, box(0.55, 0.5, 0.06), matBronze, 0, y, z + sz * 0.16);
+      add(groups.beams, box(0.55, 0.5, 0.06), matBronze, 0, y, z - sz * 0.16);
+      [-0.14, 0.14].forEach(function (bx) {
+        add(groups.beams, cyl(0.028, 0.48, 8), matBolt, bx, y + 0.08, z, Math.PI/2);
+        add(groups.beams, cyl(0.028, 0.48, 8), matBolt, bx, y - 0.08, z, Math.PI/2);
+      });
+    });
+    for (var i = 0; i <= 8; i++) {
+      var x = -24 + i * 6;
+      add(groups.beams, box(0.12, 0.28, 3.2), matSteelD, x, P.deckY + 0.5, 0);
+    }
+  }
+  beams();
+
+  var joint = new THREE.Vector3(-12, P.deckY + 0.95, 1.88);
+  function arch(zSign) {
+    var z = zSign * 1.88;
+    var pts = [];
+    for (var i = 0; i <= 24; i++) {
+      var x = -SPAN/2 + SPAN * i / 24;
+      pts.push(new THREE.Vector3(x, ay(x), z));
+    }
+    var curve = new THREE.CatmullRomCurve3(pts);
+    var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.14, 8, false), matSteel);
+    tube.castShadow = tube.receiveShadow = true;
+    groups.arches.add(tube);
+    [-16, 0, 16].forEach(function (x) {
+      add(groups.arches, box(0.07, 0.36, 0.36), matBronze, x, ay(x), z);
+      [[-0.08,-0.08],[0.08,-0.08],[-0.08,0.08],[0.08,0.08]].forEach(function (o) {
+        add(groups.arches, cyl(0.022, 0.1, 6), matBolt, x, ay(x) + o[0], z + o[1], 0, 0, Math.PI/2);
+      });
+    });
+    hangerX.forEach(function (x, idx) {
+      var top = ay(x), bot = P.deckY + 0.92, len = top - bot;
+      add(groups.arches, cyl(0.028, len, 8), matCable, x, (top+bot)/2, z);
+      add(groups.arches, box(0.14, 0.16, 0.16), matSteelD, x, top - 0.05, z);
+      add(groups.arches, cyl(0.024, 0.2, 8), matBolt, x, top - 0.05, z, Math.PI/2);
+      add(groups.arches, box(0.26, 0.05, 0.28), matSteel, x, top + 0.05, z);
+      add(groups.arches, box(0.32, 0.12, 0.18), matBronze, x, bot, z);
+      add(groups.arches, cyl(0.034, 0.26, 10), matBolt, x, bot, z, Math.PI/2);
+      add(groups.arches, box(0.36, 0.22, 0.045), matSteel, x, P.deckY + 0.7, z - zSign * 0.08);
+      [[-0.1,0.05],[0.1,0.05],[-0.1,-0.05],[0.1,-0.05]].forEach(function (o) {
+        add(groups.arches, cyl(0.016, 0.06, 6), matBolt, x + o[0], P.deckY + 0.7 + o[1], z - zSign * 0.04, Math.PI/2);
+      });
+      if (idx === 1 && zSign === 1) joint.set(x, bot, z);
+    });
+  }
+  arch(-1); arch(1);
+
+  function deck() {
+    for (var ix = 0; ix < 24; ix++) {
+      for (var iz = 0; iz < 4; iz++) {
+        add(groups.deck, box(1.9, 0.06, 0.92), matWood, -23 + ix * 2, P.deckY + 0.9, -1.5 + iz);
+      }
+    }
+    for (var s = 0; s < 3; s++) add(groups.deck, box(47.2, 0.01, 0.03), matSteelD, 0, P.deckY + 0.94, -1 + s);
+    [-1, 1].forEach(function (side) {
+      [-1.15, 1.15].forEach(function (z) {
+        add(groups.deck, box(0.4, 0.06, 0.28), matBronze, side * 23.5, P.deckY + 0.46, z);
+      });
+    });
+    add(groups.deck, box(0.08, 0.02, 3.5), matSteel, 0, P.deckY + 0.95, 0);
+  }
+  deck();
+
+  var lamps = [];
+  function rails() {
+    [-1, 1].forEach(function (sz) {
+      var z = sz * 1.88;
+      for (var x = -24; x <= 24; x += 2) {
+        add(groups.rails, box(0.05, 1.02, 0.05), matRail, x, P.deckY + 1.45, z);
+        add(groups.rails, box(0.14, 0.02, 0.14), matSteelD, x, P.deckY + 0.95, z);
+        add(groups.rails, cyl(0.012, 0.035, 6), matBolt, x - 0.035, P.deckY + 0.97, z);
+        add(groups.rails, cyl(0.012, 0.035, 6), matBolt, x + 0.035, P.deckY + 0.97, z);
+      }
+      add(groups.rails, cyl(0.028, 48.3, 10), matRail, 0, P.deckY + 1.94, z, 0, 0, Math.PI/2);
+      add(groups.rails, cyl(0.014, 48.2, 8), matSteel, 0, P.deckY + 1.45, z, 0, 0, Math.PI/2);
+      add(groups.rails, cyl(0.007, 48.1, 6), matCable, 0, P.deckY + 1.2, z, 0, 0, Math.PI/2);
+    });
+    [-24.05, 24.05].forEach(function (x) { add(groups.rails, box(0.06, 1.05, 3.85), matRail, x, P.deckY + 1.48, 0); });
+    for (var i = 0; i <= 8; i++) {
+      var x = -24 + i * 6;
+      [-1, 1].forEach(function (sz) {
+        var head = add(groups.rails, box(0.12, 0.045, 0.18), matLamp, x, P.deckY + 2.0, sz * 1.72);
+        lamps.push(head);
+        var pl = new THREE.PointLight(0xffb15a, 0, 6.5, 2);
+        pl.position.set(x, P.deckY + 1.9, sz * 1.6);
+        groups.rails.add(pl);
+        lamps.push(pl);
+      });
+    }
+    [-1, 1].forEach(function (side) {
+      for (var i = 0; i < 4; i++) {
+        var x = side * (26.2 + i * 1.5);
+        [-1, 1].forEach(function (sz) { add(groups.rails, box(0.04, 0.8, 0.04), matRail, x, P.deckY + 0.45, sz * 1.4); });
+      }
+      [-1, 1].forEach(function (sz) { add(groups.rails, box(4.8, 0.03, 0.03), matRail, side * 28.4, P.deckY + 0.82, sz * 1.4); });
+    });
+  }
+  rails();
+
+  var hemi = new THREE.HemisphereLight(0xfff3e4, 0x8a4030, 0.85);
+  scene.add(hemi);
+  var sun = new THREE.DirectionalLight(0xfff1dc, 2.5);
+  sun.position.set(-28, 42, 18);
+  sun.castShadow = false;
+  sun.shadow.mapSize.set(1024, 1024);
+  var sc = sun.shadow.camera;
+  sc.near = 6; sc.far = 140; sc.left = -40; sc.right = 40; sc.top = 32; sc.bottom = -28;
+  sun.shadow.bias = -0.0004;
+  scene.add(sun);
+  var fill = new THREE.DirectionalLight(0x9fd4ff, 0.4);
+  fill.position.set(22, 12, -10);
+  scene.add(fill);
+
+  var skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    uniforms: {
+      top: { value: new THREE.Color(0x7eb4dc) },
+      mid: { value: new THREE.Color(0xf2c9a2) },
+      bot: { value: new THREE.Color(0xe08a62) },
+      sunD: { value: new THREE.Vector3(-0.4, 0.72, 0.28).normalize() },
+      night: { value: 0 }
+    },
+    vertexShader: "varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+    fragmentShader: "varying vec3 vP; uniform vec3 top,mid,bot,sunD; uniform float night; void main(){ vec3 d=normalize(vP); float h=clamp(d.y*0.55+0.35,0.0,1.0); vec3 col=mix(bot,mid,smoothstep(0.0,0.5,h)); col=mix(col,top,smoothstep(0.35,0.95,h)); float s=pow(max(dot(d,normalize(sunD)),0.0),36.0); col += vec3(1.0,0.82,0.5)*s*(1.0-night); float star=step(0.997, fract(sin(dot(floor(d*180.0), vec3(12.9,78.2,45.1)))*43758.5)); col += vec3(star)*night*0.8; gl_FragColor=vec4(col,1.0); }"
+  });
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(190, 24, 16), skyMat));
+
+  var birds = new Float32Array(12 * 3);
+  for (var bi = 0; bi < 12; bi++) { birds[bi*3]=(Math.random()-0.5)*40; birds[bi*3+1]=24+Math.random()*6; birds[bi*3+2]=(Math.random()-0.5)*16; }
+  var birdGeo = new THREE.BufferGeometry();
+  birdGeo.setAttribute("position", new THREE.BufferAttribute(birds, 3));
+  scene.add(new THREE.Points(birdGeo, new THREE.PointsMaterial({ color: 0x2a1c16, size: 0.28, sizeAttenuation: true })));
+
+  var state = { stage: 5, view: "hero", night: false, walk: 0.08, shown: 5 };
+  var order = ["abutments","beams","arches","deck","rails"];
+  var views = {
+    hero: { p: new THREE.Vector3(-26, 14, 32), t: new THREE.Vector3(1.5, 18.8, 0), f: 34 },
+    joint: { p: new THREE.Vector3(joint.x - 0.85, joint.y + 0.28, joint.z - 1.05), t: joint.clone(), f: 26 }
+  };
+  var camA = { p: new THREE.Vector3(), t: new THREE.Vector3(), tp: new THREE.Vector3(), tt: new THREE.Vector3(), fa: 34, fb: 34, u: 1 };
+
+  function ease(t) { return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2; }
+  function walkPose(t, pos, look) {
+    var x = -27 + Math.min(1, Math.max(0, t)) * 54;
+    var y = P.deckY + 2.55;
+    pos.set(x, y, 0);
+    look.set(Math.min(28, x + 8), y + 0.35 + Math.sin(Math.min(1,Math.max(0,t))*Math.PI)*0.8, 0);
+  }
+  function buttons() {
+    document.querySelectorAll("#stages button").forEach(function (b) { b.classList.toggle("on", +b.dataset.stage === state.stage); });
+    document.querySelectorAll("#views button[data-view]").forEach(function (b) { b.classList.toggle("on", b.dataset.view === state.view); });
+    var n = document.getElementById("night");
+    n.classList.toggle("on", state.night);
+    n.textContent = state.night ? "День" : "Сумерки";
+    document.getElementById("walkbar").classList.toggle("show", state.view === "walk");
+  }
+  function glide(p, t, fov) {
+    camA.p.copy(camera.position); camA.t.copy(controls.target);
+    camA.tp.copy(p); camA.tt.copy(t); camA.fa = camera.fov; camA.fb = fov; camA.u = 0;
+  }
+  function setView(name, instant) {
+    if (name !== "hero" && name !== "joint" && name !== "walk") name = "hero";
+    state.view = name;
+    var walking = name === "walk";
+    controls.enabled = !walking;
+    controls.enableRotate = !walking;
+    controls.minDistance = name === "joint" ? 0.45 : 1.6;
+    controls.maxDistance = name === "joint" ? 12 : 110;
+    controls.maxPolarAngle = name === "joint" ? 1.4 : Math.PI * 0.49;
+    var p, t, f;
+    if (walking) { p = new THREE.Vector3(); t = new THREE.Vector3(); walkPose(state.walk, p, t); f = 62; }
+    else { p = views[name].p; t = views[name].t; f = views[name].f; }
+    if (instant) { camera.position.copy(p); controls.target.copy(t); camera.fov = f; camera.updateProjectionMatrix(); camA.u = 1; }
+    else glide(p, t, f);
+    buttons();
+  }
+  var nightK = 0;
+  function paintNight(k) {
+    nightK = k;
+    hemi.intensity = 0.85 + (0.14 - 0.85) * k;
+    sun.intensity = 2.5 + (0.15 - 2.5) * k;
+    fill.intensity = 0.4 * (1 - k) + 0.05 * k;
+    renderer.toneMappingExposure = 1.12 - 0.22 * k;
+    scene.fog.color.copy(new THREE.Color(0xe0b090)).lerp(new THREE.Color(0x141c28), k);
+    scene.fog.near = 55 - 20 * k; scene.fog.far = 190 - 40 * k;
+    scene.background.copy(new THREE.Color(0xc98662)).lerp(new THREE.Color(0x101820), k);
+    hemi.color.copy(new THREE.Color(0xfff3e4)).lerp(new THREE.Color(0x8aa4d8), k);
+    hemi.groundColor.copy(new THREE.Color(0x8a4030)).lerp(new THREE.Color(0x1a100c), k);
+    skyMat.uniforms.night.value = k;
+    var top = new THREE.Color(0x7eb4dc).lerp(new THREE.Color(0x0c1422), k);
+    var mid = new THREE.Color(0xf2c9a2).lerp(new THREE.Color(0x243044), k);
+    var bot = new THREE.Color(0xe08a62).lerp(new THREE.Color(0x3a2c34), k);
+    skyMat.uniforms.top.value.copy(top);
+    skyMat.uniforms.mid.value.copy(mid);
+    skyMat.uniforms.bot.value.copy(bot);
+    lamps.forEach(function (l) {
+      if (l.isPointLight) l.intensity = 1.7 * k;
+      else if (l.material) l.material.emissiveIntensity = 0.2 + 2.0 * k;
+    });
+  }
+  function setWalk(t) {
+    state.walk = Math.min(1, Math.max(0, +t || 0));
+    var range = document.getElementById("walk");
+    if (document.activeElement !== range) range.value = String(Math.round(state.walk * 1000));
+    if (state.view === "walk" && camA.u >= 1) walkPose(state.walk, camera.position, controls.target);
+  }
+
+  var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  var plane = new THREE.Plane(new THREE.Vector3(0,1,0), -(P.deckY + 0.95));
+  var drag = false;
+  function seek(ev) {
+    var rect = canvas.getBoundingClientRect();
+    ndc.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+    ndc.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+    ray.setFromCamera(ndc, camera);
+    var hit = new THREE.Vector3();
+    if (!ray.ray.intersectPlane(plane, hit)) return;
+    if (Math.abs(hit.z) > 1.7) return;
+    var t = (hit.x + 27) / 54;
+    if (t < -0.03 || t > 1.03) return;
+    setWalk(t);
+  }
+  canvas.addEventListener("pointerdown", function (e) { if (state.view === "walk") { drag = true; seek(e); } });
+  window.addEventListener("pointermove", function (e) { if (drag && state.view === "walk") seek(e); });
+  window.addEventListener("pointerup", function () { drag = false; });
+  document.getElementById("walk").addEventListener("input", function (e) {
+    state.walk = (+e.target.value) / 1000;
+    if (state.view !== "walk") setView("walk", false);
+    else if (camA.u >= 1) walkPose(state.walk, camera.position, controls.target);
+  });
+  document.getElementById("stages").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (b) window.ARQ.stage(+b.dataset.stage);
+  });
+  document.getElementById("views").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-view]"); if (b) window.ARQ.view(b.dataset.view);
+  });
+  document.getElementById("night").addEventListener("click", function () { window.ARQ.night(!state.night); });
+
+  window.ARQ = {
+    stage: function (n) { state.stage = Math.max(1, Math.min(5, n|0)); buttons(); },
+    view: function (s) { setView(s, false); },
+    night: function (b) { state.night = !!b; buttons(); },
+    walk: function (t) { setWalk(t); if (state.view !== "walk") setView("walk", false); }
+  };
+
+  buttons();
+  setView("hero", true);
+  paintNight(0);
+
+  var clock = new THREE.Clock(), acc = 0, nightTo = 0;
+  function frame() {
+    requestAnimationFrame(frame);
+    var dt = Math.min(0.05, clock.getDelta());
+    acc += dt;
+    nightTo = state.night ? 1 : 0;
+    if (state.shown < state.stage) state.shown = Math.min(state.stage, state.shown + dt * 6);
+    else if (state.shown > state.stage) state.shown = Math.max(state.stage, state.shown - dt * 6);
+    order.forEach(function (name, i) {
+      var g = groups[name];
+      var k = Math.min(1, Math.max(0, state.shown - i));
+      g.visible = k > 0.03;
+      g.position.y = (1 - ease(Math.min(1, k))) * 3.2;
+    });
+    if (camA.u < 1) {
+      camA.u = Math.min(1, camA.u + dt / 0.65);
+      var k = ease(camA.u);
+      camera.position.lerpVectors(camA.p, camA.tp, k);
+      controls.target.lerpVectors(camA.t, camA.tt, k);
+      camera.fov = camA.fa + (camA.fb - camA.fa) * k;
+      camera.updateProjectionMatrix();
+    } else if (state.view === "walk") {
+      walkPose(state.walk, camera.position, controls.target);
+      camera.position.y += Math.sin(acc * 2.2 + state.walk * 8) * 0.012;
+    }
+    if (Math.abs(nightK - nightTo) > 0.004) paintNight(nightK + (nightTo - nightK) * Math.min(1, dt * 3.6));
+    water.position.y = 0.2 + Math.sin(acc * 0.9) * 0.04;
+    waterMap.offset.x = acc * 0.02;
+    for (var i = 0; i < 12; i++) { birds[i*3] += dt * 1.4; if (birds[i*3] > 26) birds[i*3] = -26; }
+    birdGeo.attributes.position.needsUpdate = true;
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  window.addEventListener("resize", function () {
+    camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+  });
+  frame();
+})();
+</script>
+</body>
+</html>

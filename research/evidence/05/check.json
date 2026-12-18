@@ -1,0 +1,692 @@
+{
+ "id": "05",
+ "engine": "WebGL2/Intel",
+ "sha": "8aa76c230bccca7f4301927de2fa4850908e06304286af5f5c1074fb44b7a0f5",
+ "shots": {
+  "hero": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 23,
+   "first": 5499,
+   "pos": [
+    -33.5,
+    14,
+    35.9
+   ],
+   "dir": [
+    0.65,
+    -0.26,
+    -0.71
+   ],
+   "calls": 986,
+   "tris": 153128,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nВращение: ЛКМ / палец · Зум: колесо / щипок\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "s1": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 454,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 1,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 10,
+    "BoxGeometry": 114,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 81,
+    "CylinderGeometry": 68
+   },
+   "frames": 45,
+   "first": 5499,
+   "pos": [
+    -33.5,
+    14,
+    35.9
+   ],
+   "dir": [
+    0.65,
+    -0.26,
+    -0.71
+   ],
+   "calls": 116,
+   "tris": 61534,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nВращение: ЛКМ / палец · Зум: колесо / щипок\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "s2": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 1220,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 1,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 10,
+    "BoxGeometry": 272,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 81,
+    "CylinderGeometry": 676
+   },
+   "frames": 118,
+   "first": 5499,
+   "pos": [
+    -33.5,
+    14,
+    35.9
+   ],
+   "dir": [
+    0.65,
+    -0.26,
+    -0.71
+   ],
+   "calls": 276,
+   "tris": 82886,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nВращение: ЛКМ / палец · Зум: колесо / щипок\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "s3": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 2189,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 1,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 430,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 81,
+    "CylinderGeometry": 1451,
+    "ExtrudeGeometry": 28
+   },
+   "frames": 173,
+   "first": 5499,
+   "pos": [
+    -33.5,
+    14,
+    35.9
+   ],
+   "dir": [
+    0.65,
+    -0.26,
+    -0.71
+   ],
+   "calls": 751,
+   "tris": 126454,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nВращение: ЛКМ / палец · Зум: колесо / щипок\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "s4": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 2645,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 1,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 630,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 81,
+    "CylinderGeometry": 1707,
+    "ExtrudeGeometry": 28
+   },
+   "frames": 242,
+   "first": 5499,
+   "pos": [
+    -33.5,
+    14,
+    35.9
+   ],
+   "dir": [
+    0.65,
+    -0.26,
+    -0.71
+   ],
+   "calls": 763,
+   "tris": 137046,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nВращение: ЛКМ / палец · Зум: колесо / щипок\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "s5": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 306,
+   "first": 5499,
+   "pos": [
+    -33.5,
+    14,
+    35.9
+   ],
+   "dir": [
+    0.65,
+    -0.26,
+    -0.71
+   ],
+   "calls": 986,
+   "tris": 153128,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nВращение: ЛКМ / палец · Зум: колесо / щипок\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "night": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 376,
+   "first": 5499,
+   "pos": [
+    -33.5,
+    14,
+    35.9
+   ],
+   "dir": [
+    0.65,
+    -0.26,
+    -0.71
+   ],
+   "calls": 986,
+   "tris": 153128,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nСумерки\nСводка\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nВращение: ЛКМ / палец · Зум: колесо / щипок\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "joint": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 444,
+   "first": 5499,
+   "pos": [
+    8.37,
+    1.16,
+    4.89
+   ],
+   "dir": [
+    -0.65,
+    -0.2,
+    -0.73
+   ],
+   "calls": 238,
+   "tris": 126216,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nКрупный план узла: вращайте вокруг подвески · Зум: колесо\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "walk0": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 500,
+   "first": 5499,
+   "pos": [
+    -32,
+    1.87,
+    -1.2
+   ],
+   "dir": [
+    0.97,
+    -0.03,
+    0.24
+   ],
+   "calls": 1009,
+   "tris": 153674,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 12,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nВход\nВыход\n0%\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nПроход: тяните ползунок или колесо · Осмотр: ЛКМ / палец\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "walk5": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 572,
+   "first": 5499,
+   "pos": [
+    0,
+    1.65,
+    0
+   ],
+   "dir": [
+    1,
+    -0.03,
+    0
+   ],
+   "calls": 475,
+   "tris": 133246,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 12,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nВход\nВыход\n50%\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nПроход: тяните ползунок или колесо · Осмотр: ЛКМ / палец\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "walk1": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 643,
+   "first": 5499,
+   "pos": [
+    32,
+    1.88,
+    1.32
+   ],
+   "dir": [
+    0.96,
+    -0.03,
+    0.27
+   ],
+   "calls": 34,
+   "tris": 55926,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 12,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nВход\nВыход\n100%\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nПроход: тяните ползунок или колесо · Осмотр: ЛКМ / палец\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "reset": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 697,
+   "first": 5499,
+   "pos": [
+    -33.5,
+    14,
+    35.9
+   ],
+   "dir": [
+    0.65,
+    -0.26,
+    -0.71
+   ],
+   "calls": 986,
+   "tris": 153128,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nВращение: ЛКМ / палец · Зум: колесо / щипок\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "drag": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 741,
+   "first": 5499,
+   "pos": [
+    -46.97,
+    21.66,
+    3.44
+   ],
+   "dir": [
+    0.91,
+    -0.41,
+    -0.1
+   ],
+   "calls": 970,
+   "tris": 152856,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nВращение: ЛКМ / палец · Зум: колесо / щипок\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "zoom": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 772,
+   "first": 5499,
+   "pos": [
+    -41.13,
+    19.31,
+    1.59
+   ],
+   "dir": [
+    0.91,
+    -0.41,
+    -0.07
+   ],
+   "calls": 918,
+   "tris": 152074,
+   "scroll": [
+    1440,
+    900
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nОбщий вид\nУзел подвески\nПроход\n1\nУстои\n2\nБалки\n3\nАрки\n4\nНастил\n5\nПерила и свет\nВращение: ЛКМ / палец · Зум: колесо / щипок\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "mobile": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 95,
+   "first": 1385,
+   "pos": [
+    -58.89,
+    29.66,
+    63.5
+   ],
+   "dir": [
+    0.64,
+    -0.32,
+    -0.7
+   ],
+   "calls": 845,
+   "tris": 149748,
+   "scroll": [
+    390,
+    844
+   ],
+   "buttons": 10,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nОбщий вид\nУзел подвески\nПроход\nЭтап 5/5: Перила и свет\n1\n2\n3\n4\n5\nАрхитектурная концепция · Не является расчётом безопасности"
+  },
+  "mobilewalk": {
+   "arq": [
+    "stage",
+    "view",
+    "night",
+    "walk"
+   ],
+   "canvas": 1,
+   "geo": 3282,
+   "st": {
+    "SphereGeometry": 1,
+    "PlaneGeometry": 8,
+    "DodecahedronGeometry": 99,
+    "BufferGeometry": 18,
+    "BoxGeometry": 820,
+    "IcosahedronGeometry": 80,
+    "ConeGeometry": 85,
+    "CylinderGeometry": 2133,
+    "ExtrudeGeometry": 28,
+    "CircleGeometry": 10
+   },
+   "frames": 169,
+   "first": 1385,
+   "pos": [
+    -9.6,
+    1.65,
+    0
+   ],
+   "dir": [
+    1,
+    -0.03,
+    0
+   ],
+   "calls": 582,
+   "tris": 137502,
+   "scroll": [
+    390,
+    844
+   ],
+   "buttons": 12,
+   "bad": [],
+   "text": "КЫРГЫЗСТАН · КРАСНЫЙ КАНЬОН · КОНЦЕПЦИЯ\nАРКА 48\n48 × 4 м · 8 секций · арка +10 м\nНастил\n192 м²\nПанели 2×1 м\n108 шт.\n(+12,5%)\nДень\nСводка\nВход\nВыход\n35%\nОбщий вид\nУзел подвески\nПроход\nЭтап 5/5: Перила и свет\n1\n2\n3\n4\n5\nАрхитектурная концепция · Не является расчётом безопасности"
+  }
+ },
+ "errors": [],
+ "network": [],
+ "sec": 28.653
+}

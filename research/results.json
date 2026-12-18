@@ -1,0 +1,1228 @@
+{
+  "date": "2026-12-18",
+  "taskSHA256": "af86f8d58763f658ea48bb421a821b0b1920c40326f6456e2190b1bd89809631",
+  "criteria": {
+    "Кадр и среда": 25,
+    "Конструкция": 25,
+    "Сборка и объёмы": 20,
+    "Прогулка и камеры": 20,
+    "Телефон и запуск": 10
+  },
+  "evaluated": [
+    {
+      "folder": "02",
+      "variant": "16",
+      "model": "GPT-6.3 Astra · Devin",
+      "engine": "Devin",
+      "effort": "Max",
+      "mode": "gpt-6-3-astra-max",
+      "score": 96,
+      "scores": {
+        "Кадр и среда": 24,
+        "Конструкция": 24,
+        "Сборка и объёмы": 20,
+        "Прогулка и камеры": 19,
+        "Телефон и запуск": 9
+      },
+      "comment": "Свет отделяет обе арки от скал. В крупном плане видны резьба, вилка и анкерная плита. На телефоне край подхода выходит за границу кадра.",
+      "suggestedTask": "Визуализация крепежа, материалов и вечернего освещения",
+      "sha256": "8a9a081b2647f4d65600f8577a8faa044e4a5ad3f5b926cf3ae1335e1dbd5da6",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Sandbox",
+      "recoverySelected": false,
+      "initialMode": "gpt-6-3-astra-max",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 46,
+        "firstViewTriangles": 271085,
+        "visibleObjectsAtStages": [
+          21,
+          25,
+          35,
+          40,
+          46
+        ],
+        "walkEndpointDistance": 48.0,
+        "reverseSequence": [
+          46,
+          40,
+          35,
+          25,
+          21,
+          25,
+          35,
+          40,
+          46
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "22",
+      "variant": "02",
+      "model": "GPT-6.3 Astra · Codex",
+      "engine": "Codex",
+      "effort": "Max",
+      "mode": "gpt-6.3-astra · max",
+      "score": 95,
+      "scores": {
+        "Кадр и среда": 22,
+        "Конструкция": 23,
+        "Сборка и объёмы": 20,
+        "Прогулка и камеры": 20,
+        "Телефон и запуск": 10
+      },
+      "comment": "Виден весь путь с высоты глаз. Вблизи различимы резьба, палец и опорная пластина. Скалы и хвоя заметно стилизованы.",
+      "suggestedTask": "Прогулка на уровне глаз и мобильная версия",
+      "sha256": "b71983d1a074d1dc6f46d4f5a91e5e617b060194455e44d320d1f513a378fc14",
+      "receivedVia": "Codex",
+      "access": "Codex",
+      "recoverySelected": false,
+      "initialMode": "gpt-6.3-astra-max",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": null,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 28,
+        "firstViewTriangles": 164468,
+        "visibleObjectsAtStages": [
+          13,
+          16,
+          19,
+          23,
+          28
+        ],
+        "walkEndpointDistance": 48.0,
+        "reverseSequence": [
+          28,
+          23,
+          19,
+          16,
+          13,
+          16,
+          19,
+          23,
+          28
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "12",
+      "variant": "01",
+      "model": "GPT-6.2 Sol",
+      "engine": "Devin",
+      "effort": "Max",
+      "mode": "gpt-6-2-sol-max",
+      "score": 91,
+      "scores": {
+        "Кадр и среда": 22,
+        "Конструкция": 22,
+        "Сборка и объёмы": 20,
+        "Прогулка и камеры": 18,
+        "Телефон и запуск": 9
+      },
+      "comment": "Выноски помогают разобрать узел, а шкала пути показывает метры. В проходе крупный заголовок закрывает часть левого берега.",
+      "suggestedTask": "Интерфейс заказчика, выноски и эскизный чертёж",
+      "sha256": "5caa47139082fe4bd2637fa68507d1abcb7d4592d7011c0d54cd1f9266f3c8be",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Sandbox",
+      "recoverySelected": false,
+      "initialMode": "gpt-6-2-sol-max",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 46,
+        "firstViewTriangles": 132413,
+        "visibleObjectsAtStages": [
+          20,
+          26,
+          33,
+          38,
+          46
+        ],
+        "walkEndpointDistance": 48.0,
+        "reverseSequence": [
+          46,
+          38,
+          33,
+          26,
+          20,
+          26,
+          33,
+          38,
+          46
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "01",
+      "variant": "10",
+      "model": "Claude Opus 5.5",
+      "engine": "Devin",
+      "effort": "Max",
+      "mode": "claude-opus-5-5-max",
+      "score": 85,
+      "scores": {
+        "Кадр и среда": 18,
+        "Конструкция": 21,
+        "Сборка и объёмы": 20,
+        "Прогулка и камеры": 18,
+        "Телефон и запуск": 8
+      },
+      "comment": "Аккуратная разбивка настила и длинный подход к мосту. В сумерках арки и долина почти исчезают, остаётся видна река.",
+      "suggestedTask": "Проработка длинных подходов и стыков настила",
+      "sha256": "63293184cd0e88223bcd9c56b5a9c7085222bbd784df651ca44ed7ec1b0dd006",
+      "receivedVia": "Devin, complete proposed edit saved unchanged",
+      "access": "Sandbox",
+      "recoverySelected": false,
+      "initialMode": "claude-opus-5-5-max",
+      "secondAttemptStarted": true,
+      "filePresentAt20MinMainRun": false,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 58,
+        "firstViewTriangles": 421578,
+        "visibleObjectsAtStages": [
+          552,
+          974,
+          1245,
+          1343,
+          1588
+        ],
+        "walkEndpointDistance": 92.0,
+        "reverseSequence": [
+          1588,
+          1343,
+          1245,
+          974,
+          552,
+          974,
+          1245,
+          1343,
+          1588
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "15",
+      "variant": "06",
+      "model": "Gemini 4 Hydrogen",
+      "engine": "Devin",
+      "effort": "XHigh",
+      "mode": "gemini-4-hydrogen-xhigh",
+      "score": 82,
+      "scores": {
+        "Кадр и среда": 18,
+        "Конструкция": 21,
+        "Сборка и объёмы": 19,
+        "Прогулка и камеры": 16,
+        "Телефон и запуск": 8
+      },
+      "comment": "Пластины, пальцы и балки хорошо видны вблизи. В общем виде арки почти совпадают, а на узком экране края пролёта обрезаны.",
+      "suggestedTask": "Деталировка опорных пластин, балок и ограждений",
+      "sha256": "9ae4fa8104c32a5cfa18f85a9499ba53e430089ad527603a90533e41e799122e",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": false,
+      "initialMode": "gemini-4-hydrogen-xhigh",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 941,
+        "firstViewTriangles": 102370,
+        "visibleObjectsAtStages": [
+          454,
+          957,
+          1351,
+          1929,
+          2357
+        ],
+        "walkEndpointDistance": 64.0,
+        "reverseSequence": [
+          2357,
+          1929,
+          1351,
+          957,
+          454,
+          957,
+          1351,
+          1929,
+          2357
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "20",
+      "variant": "11",
+      "model": "GPT-6.1 Terra",
+      "engine": "Devin",
+      "effort": "Max",
+      "mode": "gpt-6-1-terra-max",
+      "score": 82,
+      "scores": {
+        "Кадр и среда": 18,
+        "Конструкция": 19,
+        "Сборка и объёмы": 19,
+        "Прогулка и камеры": 17,
+        "Телефон и запуск": 9
+      },
+      "comment": "Цельная композиция и понятная шкала сборки. На крупном плане видны верхние крепления. Вода и склоны выглядят плоско.",
+      "suggestedTask": "Общий вид и схема верхнего крепления",
+      "sha256": "4e0299f698180c182b5e4b449769c87adea27bbabfbd9763a1a6b2ea47da1bfc",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": false,
+      "initialMode": "gpt-6-1-terra-max",
+      "secondAttemptStarted": true,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 600,
+        "firstViewTriangles": 82312,
+        "visibleObjectsAtStages": [
+          520,
+          706,
+          1002,
+          1127,
+          1327
+        ],
+        "walkEndpointDistance": 52.0,
+        "reverseSequence": [
+          1327,
+          1127,
+          1002,
+          706,
+          520,
+          706,
+          1002,
+          1127,
+          1327
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "10",
+      "variant": "08",
+      "model": "Muse Wonder",
+      "engine": "Devin",
+      "effort": "Max",
+      "mode": "muse-wonder-1-0-max",
+      "score": 79,
+      "scores": {
+        "Кадр и среда": 17,
+        "Конструкция": 19,
+        "Сборка и объёмы": 19,
+        "Прогулка и камеры": 17,
+        "Телефон и запуск": 7
+      },
+      "comment": "Красные арки хорошо отделены от настила, видны стыки и подвески. Издали заметен край реки, при вечернем свете тени слишком плотные.",
+      "suggestedTask": "Варианты цветового решения и маркировка элементов",
+      "sha256": "b88c45eba3c8861be5e33612919288c3573331aaec1f2bdbb61d86671fc64702",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Sandbox",
+      "recoverySelected": false,
+      "initialMode": "muse-wonder-1-0-max",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 561,
+        "firstViewTriangles": 44800,
+        "visibleObjectsAtStages": [
+          203,
+          380,
+          706,
+          843,
+          1153
+        ],
+        "walkEndpointDistance": 48.0,
+        "reverseSequence": [
+          1153,
+          843,
+          706,
+          380,
+          203,
+          380,
+          706,
+          843,
+          1153
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "04",
+      "variant": "12",
+      "model": "Claude Fable 5.2",
+      "engine": "Devin",
+      "effort": "High",
+      "mode": "claude-fable-5-2-high",
+      "score": 77,
+      "scores": {
+        "Кадр и среда": 13,
+        "Конструкция": 20,
+        "Сборка и объёмы": 20,
+        "Прогулка и камеры": 16,
+        "Телефон и запуск": 8
+      },
+      "comment": "Видны опоры арок и крепления подвесок. Фигуры людей передают масштаб. На светлом фоне теряется контур моста.",
+      "suggestedTask": "Эскиз опирания и масштабные фигуры для прохода",
+      "sha256": "abcd1b6b9e39b72f4046124bc808d0c0f5f9885d08422e7a3968aef982594190",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": true,
+      "initialMode": "claude-fable-5-2-max",
+      "secondAttemptStarted": true,
+      "filePresentAt20MinMainRun": false,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 54,
+        "firstViewTriangles": 222430,
+        "visibleObjectsAtStages": [
+          64,
+          67,
+          71,
+          74,
+          80
+        ],
+        "walkEndpointDistance": 66.0,
+        "reverseSequence": [
+          80,
+          74,
+          71,
+          67,
+          64,
+          67,
+          71,
+          74,
+          80
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "18",
+      "variant": "17",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "engine": "Devin",
+      "effort": "Max",
+      "mode": "deepseek-v4-1-flash-1214-max",
+      "score": 77,
+      "scores": {
+        "Кадр и среда": 13,
+        "Конструкция": 19,
+        "Сборка и объёмы": 20,
+        "Прогулка и камеры": 17,
+        "Телефон и запуск": 8
+      },
+      "comment": "Понятно показаны площадь, запас и число панелей. Видны стыки арок. Слева над склоном часть камней и кустов висит в воздухе.",
+      "suggestedTask": "Разбивка заказа по площади и запасу",
+      "sha256": "01cf43be3bd47e75005630f1ec1e4332e02036947daca31082c35b44712421d0",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": false,
+      "initialMode": "deepseek-v4-1-flash-1214-max",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 42,
+        "firstViewTriangles": 182878,
+        "visibleObjectsAtStages": [
+          185,
+          189,
+          195,
+          203,
+          207
+        ],
+        "walkEndpointDistance": 63.0,
+        "reverseSequence": [
+          207,
+          203,
+          195,
+          189,
+          185,
+          189,
+          195,
+          203,
+          207
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "11",
+      "variant": "13",
+      "model": "Claude Sonnet 5.5",
+      "engine": "Devin",
+      "effort": "High",
+      "mode": "claude-sonnet-5-5-high",
+      "score": 76,
+      "scores": {
+        "Кадр и среда": 15,
+        "Конструкция": 21,
+        "Сборка и объёмы": 20,
+        "Прогулка и камеры": 16,
+        "Телефон и запуск": 4
+      },
+      "comment": "Детально показаны подвески и закупка с запасом. На ширине 390 пикселей пять элементов управления частично или целиком за экраном.",
+      "suggestedTask": "Пояснения к креплениям и расчёту закупки",
+      "sha256": "6fd0ffa7d63661f49e8e961904649e0368f1b6f6d66e4ee963c9edf317553460",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": true,
+      "initialMode": "claude-sonnet-5-5-max",
+      "secondAttemptStarted": true,
+      "filePresentAt20MinMainRun": false,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 748,
+        "firstViewTriangles": 513434,
+        "visibleObjectsAtStages": [
+          203,
+          822,
+          1566,
+          2435,
+          2896
+        ],
+        "walkEndpointDistance": 76.0,
+        "reverseSequence": [
+          2896,
+          2435,
+          1566,
+          822,
+          203,
+          822,
+          1566,
+          2435,
+          2896
+        ],
+        "mobileControlsOutside": [
+          "1УстоиУстои",
+          "2БалкиБалки",
+          "3Арки и подвескиАрки",
+          "☀ День",
+          "☾ Сумерки"
+        ],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "06",
+      "variant": "03",
+      "model": "Kimi K3.1 Pro",
+      "engine": "Devin",
+      "effort": "Max",
+      "mode": "kimi-k3-1-pro-max",
+      "score": 76,
+      "scores": {
+        "Кадр и среда": 15,
+        "Конструкция": 18,
+        "Сборка и объёмы": 18,
+        "Прогулка и камеры": 17,
+        "Телефон и запуск": 8
+      },
+      "comment": "Легко переключать этапы и пройти оба подхода. На горизонте видно, где заканчиваются река и каньон. В сумерках теряются детали.",
+      "suggestedTask": "Пользовательский интерфейс и расчёт запаса панелей",
+      "sha256": "a66e42640bf47d30e837464ae3a1560cbbba020d6ec3b930a977238ad2ff9463",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": false,
+      "initialMode": "kimi-k3-1-pro-max",
+      "secondAttemptStarted": true,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 64,
+        "firstViewTriangles": 47600,
+        "visibleObjectsAtStages": [
+          184,
+          235,
+          631,
+          1210,
+          1436
+        ],
+        "walkEndpointDistance": 76.0,
+        "reverseSequence": [
+          1436,
+          1210,
+          631,
+          235,
+          184,
+          235,
+          631,
+          1210,
+          1436
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "05",
+      "variant": "19",
+      "model": "Gemini 4 Neon",
+      "engine": "Devin",
+      "effort": "XHigh",
+      "mode": "gemini-4-neon-xhigh",
+      "score": 72,
+      "scores": {
+        "Кадр и среда": 12,
+        "Конструкция": 20,
+        "Сборка и объёмы": 19,
+        "Прогулка и камеры": 13,
+        "Телефон и запуск": 8
+      },
+      "comment": "Подробно показаны стыковые пластины и ряды болтов. Контрастные полосы на скалах отвлекают, а маршрут заканчивается склоном.",
+      "suggestedTask": "Стыки балок, крепёж и проверка геометрии арки",
+      "sha256": "8aa76c230bccca7f4301927de2fa4850908e06304286af5f5c1074fb44b7a0f5",
+      "receivedVia": "Devin, complete proposed edit saved unchanged",
+      "access": "Sandbox",
+      "recoverySelected": false,
+      "initialMode": "gemini-4-neon-xhigh",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 986,
+        "firstViewTriangles": 153128,
+        "visibleObjectsAtStages": [
+          454,
+          1220,
+          2189,
+          2645,
+          3282
+        ],
+        "walkEndpointDistance": 64.0,
+        "reverseSequence": [
+          3282,
+          2645,
+          2189,
+          1220,
+          454,
+          1220,
+          2189,
+          2645,
+          3282
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "08",
+      "variant": "14",
+      "model": "GLM-5.3",
+      "engine": "Devin",
+      "effort": "Max",
+      "mode": "glm-5-3-max",
+      "score": 69,
+      "scores": {
+        "Кадр и среда": 14,
+        "Конструкция": 17,
+        "Сборка и объёмы": 16,
+        "Прогулка и камеры": 15,
+        "Телефон и запуск": 7
+      },
+      "comment": "Хорошо видны оба подхода. Код верно считает заказ, но число в интерфейсе прописано вручную. На телефоне много текста.",
+      "suggestedTask": "Схема перехода с подходами и пояснение объёмов",
+      "sha256": "46664299f9df3105443fbced6967be442c3ca9adac83c11c7fc82c39f548697b",
+      "receivedVia": "Devin, complete proposed edit saved unchanged",
+      "access": "Sandbox",
+      "recoverySelected": false,
+      "initialMode": "glm-5-3-max",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 407,
+        "firstViewTriangles": 105908,
+        "visibleObjectsAtStages": [
+          41,
+          305,
+          492,
+          590,
+          812
+        ],
+        "walkEndpointDistance": 104.0,
+        "reverseSequence": [
+          812,
+          590,
+          492,
+          305,
+          41,
+          305,
+          492,
+          590,
+          812
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "07",
+      "variant": "07",
+      "model": "SWE-2.1",
+      "engine": "Devin",
+      "effort": "Max",
+      "mode": "swe-2-1-max",
+      "score": 67,
+      "scores": {
+        "Кадр и среда": 12,
+        "Конструкция": 17,
+        "Сборка и объёмы": 18,
+        "Прогулка и камеры": 14,
+        "Телефон и запуск": 6
+      },
+      "comment": "Видны узлы и ряды крепежа. При паузе в 3 с сборка обратима. На узком экране часть неба перекрывает чёрная геометрия.",
+      "suggestedTask": "Черновая сборка и подписи к этапам",
+      "sha256": "e8177df8b07ed49a18242eae452558f3a6c05a25ccbbba05e15d4f6674a53ac8",
+      "receivedVia": "Devin, complete proposed edit saved unchanged",
+      "access": "Sandbox",
+      "recoverySelected": false,
+      "initialMode": "swe-2-1-max",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 772,
+        "firstViewTriangles": 76104,
+        "visibleObjectsAtStages": [
+          275,
+          409,
+          765,
+          1306,
+          1546
+        ],
+        "walkEndpointDistance": 60.0,
+        "reverseSequence": [
+          1546,
+          1546,
+          1306,
+          765,
+          275,
+          409,
+          765,
+          1306,
+          1546
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "13",
+      "variant": "21",
+      "model": "DeepSeek V4 Pro",
+      "engine": "Devin",
+      "effort": "High",
+      "mode": "deepseek-v4-pro-high",
+      "score": 65,
+      "scores": {
+        "Кадр и среда": 9,
+        "Конструкция": 16,
+        "Сборка и объёмы": 18,
+        "Прогулка и камеры": 15,
+        "Телефон и запуск": 7
+      },
+      "comment": "Резко очерчены верхние хомуты и швы настила. Стена каньона скрывает реку. При разборке смена этапов запаздывает.",
+      "suggestedTask": "Черновик хомутов подвески и раскладка настила",
+      "sha256": "3672487919c2defe45618d9bbd75a7715e89b091388933c03be6fffb10e546e8",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": true,
+      "initialMode": "deepseek-v4-pro-max",
+      "secondAttemptStarted": true,
+      "filePresentAt20MinMainRun": false,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 199,
+        "firstViewTriangles": 64080,
+        "visibleObjectsAtStages": [
+          225,
+          78,
+          178,
+          179,
+          225
+        ],
+        "walkEndpointDistance": 52.0,
+        "reverseSequence": [
+          225,
+          225,
+          179,
+          178,
+          78,
+          78,
+          178,
+          179,
+          225
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "16",
+      "variant": "20",
+      "model": "Ergo 1.0",
+      "engine": "Devin",
+      "effort": "Max",
+      "mode": "ergo-1-0-max",
+      "score": 64,
+      "scores": {
+        "Кадр и среда": 13,
+        "Конструкция": 15,
+        "Сборка и объёмы": 15,
+        "Прогулка и камеры": 12,
+        "Телефон и запуск": 9
+      },
+      "comment": "Показаны стыки арок. В проходе диагонали выступают из настила. Количество панелей задано вручную.",
+      "suggestedTask": "Оптимизация повторяющихся деталей",
+      "sha256": "455b9e30c95994affad5d639ac280f73eca85acbfae62d4d765f1ea1548d5af7",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": false,
+      "initialMode": "ergo-1-0-max",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 39,
+        "firstViewTriangles": 32614,
+        "visibleObjectsAtStages": [
+          17,
+          23,
+          29,
+          32,
+          39
+        ],
+        "walkEndpointDistance": 72.0,
+        "reverseSequence": [
+          39,
+          32,
+          29,
+          23,
+          17,
+          23,
+          29,
+          32,
+          39
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "03",
+      "variant": "15",
+      "model": "Gemini 4 Carbon",
+      "engine": "Devin",
+      "effort": "High",
+      "mode": "gemini-4-carbon-high",
+      "score": 62,
+      "scores": {
+        "Кадр и среда": 10,
+        "Конструкция": 17,
+        "Сборка и объёмы": 16,
+        "Прогулка и камеры": 12,
+        "Телефон и запуск": 7
+      },
+      "comment": "Нижний конец подвески хорошо виден, но над маршрутом нависает стена каньона. Вечером свет выглядит как набор непрозрачных конусов.",
+      "suggestedTask": "Крупные планы креплений и ведомость объёмов",
+      "sha256": "5674eacefbd5c36fcecf164ef2c0be9c882008164098388dae350e801a768f55",
+      "receivedVia": "Devin, complete proposed edit saved unchanged",
+      "access": "Sandbox",
+      "recoverySelected": false,
+      "initialMode": "gemini-4-carbon-high",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 800,
+        "firstViewTriangles": 132204,
+        "visibleObjectsAtStages": [
+          1389,
+          792,
+          1158,
+          1263,
+          1389
+        ],
+        "walkEndpointDistance": 61.0,
+        "reverseSequence": [
+          1389,
+          1263,
+          1158,
+          792,
+          302,
+          792,
+          1158,
+          1263,
+          1389
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "21",
+      "variant": "18",
+      "model": "Gemini 3.8 Flash",
+      "engine": "Devin",
+      "effort": "High",
+      "mode": "gemini-3-8-flash-high",
+      "score": 59,
+      "scores": {
+        "Кадр и среда": 8,
+        "Конструкция": 14,
+        "Сборка и объёмы": 18,
+        "Прогулка и камеры": 13,
+        "Телефон и запуск": 6
+      },
+      "comment": "Удобная шкала прохода, видны стыки панелей. Соединение подвески теряется в тени, стенки каньона имеют прямоугольные торцы.",
+      "suggestedTask": "Шкала прохода и сводка параметров",
+      "sha256": "237558ab836f589e162fba7f047ea806344d04f79cb537d45777620c309a526d",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": false,
+      "initialMode": "gemini-3-8-flash-high",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 995,
+        "firstViewTriangles": 34640,
+        "visibleObjectsAtStages": [
+          80,
+          174,
+          395,
+          884,
+          1036
+        ],
+        "walkEndpointDistance": 48.0,
+        "reverseSequence": [
+          1036,
+          884,
+          395,
+          174,
+          80,
+          174,
+          395,
+          884,
+          1036
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "09",
+      "variant": "05",
+      "model": "Grok 4.7",
+      "engine": "Devin",
+      "effort": "XHigh",
+      "mode": "grok-4-7-xhigh",
+      "score": 55,
+      "scores": {
+        "Кадр и среда": 8,
+        "Конструкция": 13,
+        "Сборка и объёмы": 15,
+        "Прогулка и камеры": 13,
+        "Телефон и запуск": 6
+      },
+      "comment": "На настиле видны швы, из прохода хорошо читается ритм арок. Сбоку обрезан левый берег, а в сумерках пролёт почти исчезает.",
+      "suggestedTask": "Разметка настила и проход по оси моста",
+      "sha256": "9d506c929f800646c47a76c903a2970b8fc4aa8872460fbc999ad03c1175782a",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Sandbox",
+      "recoverySelected": false,
+      "initialMode": "grok-4-7-xhigh",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 550,
+        "firstViewTriangles": 14076,
+        "visibleObjectsAtStages": [
+          115,
+          115,
+          301,
+          405,
+          651
+        ],
+        "walkEndpointDistance": 53.4,
+        "reverseSequence": [
+          651,
+          405,
+          301,
+          115,
+          82,
+          115,
+          301,
+          405,
+          651
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "14",
+      "variant": "04",
+      "model": "Gemini 4 Argon",
+      "engine": "Devin",
+      "effort": "High",
+      "mode": "gemini-4-argon-high",
+      "score": 46,
+      "scores": {
+        "Кадр и среда": 2,
+        "Конструкция": 16,
+        "Сборка и объёмы": 14,
+        "Прогулка и камеры": 11,
+        "Телефон и запуск": 3
+      },
+      "comment": "Узел с подписями заслуживает внимания. Стартовая камера упирается в скалу, из-за неё сборку почти не видно.",
+      "suggestedTask": "Пояснения к деталям подвески",
+      "sha256": "ee08f559c2712bdbba05e7fea99c8b72f569b727d553155dc18f1ef6376d2674",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": false,
+      "initialMode": "gemini-4-argon-high",
+      "secondAttemptStarted": true,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 1912,
+        "firstViewTriangles": 117478,
+        "visibleObjectsAtStages": [
+          222,
+          710,
+          1655,
+          1762,
+          1956
+        ],
+        "walkEndpointDistance": 58.0,
+        "reverseSequence": [
+          1956,
+          1762,
+          1655,
+          710,
+          222,
+          710,
+          1655,
+          1762,
+          1956
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "19",
+      "variant": "09",
+      "model": "Nemotron 3 Ultra",
+      "engine": "Devin",
+      "effort": "High",
+      "mode": "nemotron-3-ultra-high",
+      "score": 25,
+      "scores": {
+        "Кадр и среда": 3,
+        "Конструкция": 7,
+        "Сборка и объёмы": 10,
+        "Прогулка и камеры": 3,
+        "Телефон и запуск": 2
+      },
+      "comment": "Расчёт виден. В общем плане мост теряется в темноте, а камера прохода и крупный план упираются в геометрию.",
+      "suggestedTask": "Только текстовая ведомость с ручной проверкой",
+      "sha256": "7ad0a6fc445175b97f09dca610e4e9d7eb4a6d8bb7b3e532813a4864436edbf4",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": false,
+      "initialMode": "nemotron-3-ultra-high",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 2098,
+        "firstViewTriangles": 79404,
+        "visibleObjectsAtStages": [
+          170,
+          330,
+          442,
+          571,
+          1103
+        ],
+        "walkEndpointDistance": 32.3,
+        "reverseSequence": [
+          1103,
+          571,
+          442,
+          330,
+          170,
+          330,
+          442,
+          571,
+          1103
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    },
+    {
+      "folder": "17",
+      "variant": "22",
+      "model": "Nemotron 3.5 Super",
+      "engine": "Devin",
+      "effort": "High",
+      "mode": "nemotron-3-5-super-high",
+      "score": 25,
+      "scores": {
+        "Кадр и среда": 1,
+        "Конструкция": 6,
+        "Сборка и объёмы": 12,
+        "Прогулка и камеры": 5,
+        "Телефон и запуск": 1
+      },
+      "comment": "Расчёт панелей верный. Изображение занимает маленький угол окна, а в общем виде виден почти один фон.",
+      "suggestedTask": "Только контроль арифметики под повторной проверкой",
+      "sha256": "c0e45267c5578decae9282cc14c394f5b376772bfc32cb4512b96ccae05dfcd3",
+      "receivedVia": "Devin, file in workspace",
+      "access": "Smart",
+      "recoverySelected": false,
+      "initialMode": "nemotron-3-5-super-high",
+      "secondAttemptStarted": false,
+      "filePresentAt20MinMainRun": true,
+      "observations": {
+        "arqMethods": 4,
+        "firstViewDrawCalls": 116,
+        "firstViewTriangles": 5080,
+        "visibleObjectsAtStages": [
+          12,
+          14,
+          58,
+          59,
+          120
+        ],
+        "walkEndpointDistance": 48.0,
+        "reverseSequence": [
+          120,
+          59,
+          58,
+          14,
+          12,
+          14,
+          58,
+          59,
+          120
+        ],
+        "mobileControlsOutside": [],
+        "browserErrors": 0,
+        "externalRequests": 0,
+        "text192a108": true
+      }
+    }
+  ],
+  "notDelivered": [],
+  "sources": [
+    [
+      "Cognition · сравнение Gemini 4 Neon и Opus 5.5 в Devin",
+      "https://devin.ai/blog/neon-vs-opus"
+    ],
+    [
+      "Meshy · 12 задач по 3D и слепая оценка",
+      "https://www.meshy.ai/blog/gemini-4-3d-benchmark"
+    ],
+    [
+      "GitHub · одинаковые задания для Three.js",
+      "https://github.com/victorsodre/threejs-bench"
+    ],
+    [
+      "Reddit · сравнение при одинаковых условиях",
+      "https://www.reddit.com/r/ClaudeCode/comments/1xjgac4/redid_my_4model_3d_test_with_matched_effort_after/"
+    ],
+    [
+      "X · подборка ранних демонстраций Fable в браузере",
+      "https://x.com/i/trending/2064572911504023924"
+    ],
+    [
+      "OpenAI · опыт работы с освещением и камерой в Astra",
+      "https://developers.openai.com/blog/building-afterlight-with-astra"
+    ],
+    [
+      "Anthropic · Fable и задачи трёхмерного дизайна",
+      "https://www.anthropic.com/claude/fable"
+    ],
+    [
+      "Google · примеры интерактивных 3D-сцен Gemini 4 Neon",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-neon-builders/"
+    ],
+    [
+      "Moonshot · возможности Kimi K3.1 Pro в работе с кодом и 3D",
+      "https://www.kimi.com/en/help/kimi-code/models"
+    ],
+    [
+      "DeepSeek · изменения в V4.1 Flash 1214 и V4 Pro",
+      "https://api-docs.deepseek.com/updates/"
+    ]
+  ]
+}

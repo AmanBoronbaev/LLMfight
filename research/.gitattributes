@@ -1,0 +1,9 @@
+# Keep artifact hashes independent of the host's checkout line endings.
+entries/** -text
+evidence/** -text
+experts/** -text
+index.html -text
+prompt.txt -text
+criteria.json -text
+results.json -text
+order.json -text

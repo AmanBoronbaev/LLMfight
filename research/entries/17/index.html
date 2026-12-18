@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АРКА 48 — концепция пешеходного моста</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #080b11; color: #e8eef5; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+canvas { position: fixed; inset: 0; z-index: 0; display: block; }
+.ui { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; height: 100%; pointer-events: none; padding: 10px; }
+.ui > * { pointer-events: auto; }
+.bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.top { justify-content: space-between; width: 100%; }
+.tit { font-weight: 800; letter-spacing: .05em; font-size: 15px; }
+.btn { background: #161e2a; border: 1px solid #334155; color: #e8eef5; padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+.btn.active { border-color: #60a5fa; background: #1e3a5f; }
+.btn:hover { border-color: #93c5fd; }
+.stage { font-size: 12px; color: #94a3b8; }
+.stage .val { font-weight: 800; color: #60a5fa; margin-left: 4px; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #cbd5e1; }
+.info { margin-top: auto; font-size: 12px; color: #94a3b8; line-height: 1.45; background: rgba(14,20,28,0.7); border: 1px solid #1e2933; padding: 8px 10px; border-radius: 10px; backdrop-filter: blur(6px); }
+.info b { color: #e8eef5; }
+.hint { font-size: 11px; color: #64748b; margin-top: 6px; }
+@media (max-width: 600px) {
+  .ui { padding: 7px; }
+  .bar { gap: 6px; }
+  .btn { padding: 5px 9px; font-size: 11.5px; }
+  .tit { font-size: 13px; }
+  .info { font-size: 11px; padding: 6px 8px; }
+  .hint { font-size: 10.5px; }
+}
+</style>
+</head>
+<body>
+<div class="ui">
+  <div class="bar top">
+    <div class="tit">АРКА 48</div>
+    <div class="bar" style="flex:1; justify-content:center; max-width: 420px;">
+      <button class="btn active" data-view="hero">Герой</button>
+      <button class="btn" data-view="joint">Узел подвески</button>
+      <button class="btn" data-view="walk">Прогулка</button>
+    </div>
+    <div class="bar" style="justify-content:flex-end; gap:6px; align-items:center;">
+      <label class="toggle"><input type="checkbox" id="night"> Сумерки</label>
+      <div class="stage">Этап: <span class="val" id="stageVal">5</span></div>
+    </div>
+  </div>
+  <div class="info">
+    <div><b>Настил:</b> 48 × 4 м = <span id="area">192</span> м²</div>
+    <div><b>Закупка панелей 2×1 м (запас 12,5 %):</b> <span id="panels" style="color:#60a5fa;font-weight:800">108</span> шт.</div>
+    <div class="hint">Крутите и масштабируйте мост. В режиме прогулки кликайте по настилу — камера перейдёт к точке.</div>
+  </div>
+</div>
+<script src="./three.js"></script>
+<script>
+/* ---------- АРКА 48 — интерактивный 3D-кейс (концепция, не проект безопасности) ---------- */
+var THREE = window.THREE;
+
+// ---------- параметры ----------
+const L = 48, W = 4, SEC = 8, SECLEN = 6;   // настил 48×4 м, 8 секций по 6 м
+const DECK_Y = 0.25;                       // верхняя плоскость настила
+const ARCH_RISE = 10;                      // подъём арки над настилом
+const SUSP_X = [-18,-12,-6,0,6,12,18];     // 7 внутренних границ секций
+
+// ---------- расчёт закупки ----------
+const area = L * W;                        // 192 м²
+const panels = Math.ceil(area * 1.125 / (2*1)); // 192×1.125/2 = 108 шт.
+document.getElementById('area').textContent = area;
+document.getElementById('panels').textContent = panels;
+
+// ---------- текстуры (холст, без сети) ----------
+function tex(w,h,draw){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));var t=new THREE.CanvasTexture(c);t.needsUpdate=true;return t;}
+var texWater = tex(512,512,function(ctx){
+  var g=ctx.createLinearGradient(0,0,0,512); g.addColorStop(0,'#0ea5a5'); g.addColorStop(1,'#0f3d52');
+  ctx.fillStyle=g; ctx.fillRect(0,0,512,512);
+  for(var i=0;i<3000;i++){ctx.fillStyle='rgba(255,255,255,'+(Math.random()*0.05)+')';ctx.fillRect(Math.random()*512,Math.random()*512,2,2);}
+});
+var texRock = tex(512,512,function(ctx){
+  ctx.fillStyle='#7f3030'; ctx.fillRect(0,0,512,512);
+  for(var i=0;i<5000;i++){ctx.fillStyle='rgba(170,70,70,'+(0.04+Math.random()*0.09)+')';ctx.beginPath();ctx.arc(Math.random()*512,Math.random()*512,Math.random()*3+1,0,6.28);ctx.fill();}
+  for(var i=0;i<1500;i++){ctx.strokeStyle='rgba(50,18,18,0.45)';ctx.lineWidth=Math.random()*2+1;ctx.beginPath();ctx.moveTo(Math.random()*512,Math.random()*512);ctx.lineTo(Math.random()*512,Math.random()*512);ctx.stroke;}
+});
+var texDeck = tex(512,256,function(ctx){
+  ctx.fillStyle='#5d4037'; ctx.fillRect(0,0,512,256);
+  for(var y=0;y<256;y+=36){ctx.strokeStyle='#4e342e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,y+18);ctx.lineTo(512,y+18);ctx.stroke();}
+  for(var i=0;i<1200;i++){ctx.fillStyle='rgba(110,80,60,'+(0.03+Math.random()*0.06)+')';ctx.fillRect(Math.random()*512,Math.random()*256,Math.random()*45+10,Math.random()*2+1);}
+});
+
+// ---------- материалы ----------
+var matDeck  = new THREE.MeshStandardMaterial({map:texDeck, roughness:0.85, metalness:0.08});
+var matRock  = new THREE.MeshStandardMaterial({map:texRock, roughness:0.92, metalness:0.1});
+var matBeam  = new THREE.MeshStandardMaterial({color:0x22303c, roughness:0.4, metalness:0.92});
+var matArch  = new THREE.MeshStandardMaterial({color:0x1d2936, roughness:0.35, metalness:0.92});
+var matRail  = new THREE.MeshStandardMaterial({color:0x141e28, roughness:0.45, metalness:0.9});
+var matAbut  = new THREE.MeshStandardMaterial({color:0x8d6e63, roughness:0.95, metalness:0.08});
+var matBolt  = new THREE.MeshStandardMaterial({color:0x94a3b8, roughness:0.2, metalness:0.9});
+var matCable = new THREE.MeshStandardMaterial({color:0x3d4f60, roughness:0.95, metalness:0.05});
+var matLight = new THREE.MeshStandardMaterial({color:0xffd966, emissive:0xffb700, emissiveIntensity:0.5, roughness:0.1});
+
+// ---------- сцена ----------
+var scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x080b11, 0.018);
+var camera = new THREE.PerspectiveCamera(45, 1, 0.5, 600);
+var renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+// ---------- свет ----------
+var amb = new THREE.AmbientLight(0xffffff, 0.35); scene.add(amb);
+var sun = new THREE.DirectionalLight(0xffe8c2, 1.1);
+sun.position.set(40, 60, 25);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.near=0.5; sun.shadow.camera.far=150;
+sun.shadow.camera.left=-70; sun.shadow.camera.right=70;
+sun.shadow.camera.top=70; sun.shadow.camera.bottom=-70;
+scene.add(sun);
+var fill = new THREE.DirectionalLight(0x8fb4e8, 0.35);
+fill.position.set(-40, 20, -25); scene.add(fill);
+
+var bridge = new THREE.Group(); scene.add(bridge);
+var stageGroups = [null,null,null,null,null,null];
+for(var i=1;i<=5;i++){stageGroups[i]=new THREE.Group(); bridge.add(stageGroups[i]);}
+var jointPos = new THREE.Vector3(12, 0.6, 1.5);
+
+// ---------- геометрия ----------
+function box(w,h,d,mat,x,y,z,rx,ry,rz,sx,sy,sz){
+  var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z); m.rotation.set(rx||0,ry||0,rz||0);
+  m.scale.set(sx||1,sy||1,sz||1);
+  m.castShadow=true; m.receiveShadow=true;
+  return m;
+}
+function cyl(r,h,mat,x,y,z,rx,ry,rz){
+  var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,12),mat);
+  m.position.set(x,y,z); m.rotation.set(rx||0,ry||0,rz||0);
+  m.castShadow=true; m.receiveShadow=true;
+  return m;
+}
+function tube(path,rad,seg,mat){
+  var m=new THREE.Mesh(new THREE.TubeGeometry(path,seg||64,rad,8,false),mat);
+  m.castShadow=true; m.receiveShadow=true;
+  return m;
+}
+
+// ---------- окружение ----------
+(function env(){
+  var water = new THREE.Mesh(new THREE.PlaneGeometry(400,400), new THREE.MeshStandardMaterial({map:texWater, roughness:0.3, metalness:0.1}));
+  water.rotation.x=-Math.PI/2; water.position.y=-82; water.receiveShadow=true;
+  scene.add(water);
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(700,700), matRock);
+  ground.rotation.x=-Math.PI/2; ground.position.y=30; ground.receiveShadow=true;
+  scene.add(ground);
+  function wall(sx,sy,sz,x,y,z,ry){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),matRock);
+    m.position.set(x,y,z); m.rotation.y=ry||0; m.receiveShadow=true; scene.add(m);
+  }
+  wall(700,110,12,0,65,150,0);
+  wall(700,110,12,0,65,-150,0);
+  wall(12,110,700,-350,65,0,Math.PI/2);
+  wall(12,110,700,350,65,0,Math.PI/2);
+})();
+
+// ---------- части моста ----------
+function buildAbutments(g){
+  for(var s=-1;s<=1;s+=2){
+    var x=s*27;
+    g.add(box(7,15,8,matAbut,x,22,0,0,0,0,1,1,1));
+    g.add(box(9,2,10,matAbut,x,31.5,0,0,0,0,1,1,1));
+    g.add(box(4,0.6,6,matBeam,x,0.55,0,0,0,0,1,1,1));
+  }
+}
+function buildBeams(g){
+  for(var s=-1;s<=1;s+=2){
+    g.add(box(L,1.4,0.5,matBeam,0,-0.45,s*1.7,0,0,0,1,1,1));
+  }
+}
+function buildArches(g){
+  for(var s=-1;s<=1;s+=2){
+    var z=s*2.35, pts=[];
+    for(var i=0;i<=48;i++){
+      var x=-24+(i/48)*48;
+      var y=ARCH_RISE*(1-(x/24)*(x/24));
+      pts.push(new THREE.Vector3(x,y,z));
+    }
+    g.add(tube(new THREE.CatmullRomCurve3(pts), 0.3, 48, matArch));
+  }
+}
+function buildSuspenders(g){
+  for(var s=-1;s<=1;s+=2){
+    var z=s*2.35;
+    SUSP_X.forEach(function(x){
+      var ya=ARCH_RISE*(1-(x/24)*(x/24));
+      g.add(cyl(0.055, ya-0.25, matCable, x, (ya+0.25)/2, z, 0,0,0));
+      g.add(box(0.28,0.22,0.28,matBolt, x, ya+0.12, z, 0,0,0, 1,1,1));
+      g.add(box(0.3,0.16,0.3,matBolt, x, 0.33, z, 0,0,0, 1,1,1));
+    });
+  }
+}
+function buildDeck(g){
+  g.add(box(L,0.5,W,matDeck,0,0,0,0,0,0,1,1,1));
+}
+function buildRailings(g){
+  for(var s=-1;s<=1;s+=2){
+    var z=s*2.15;
+    g.add(box(L,0.09,0.14,matRail,0,1.0,z,0,0,0,1,1,1));
+    for(var x=-21;x<=21;x+=3){
+      g.add(cyl(0.05,1.0,matRail,x,0.6,z,0,0,0));
+    }
+  }
+  for(var x=-21;x<=21;x+=12){
+    for(var s=-1;s<=1;s+=2){
+      var z=s*2.35;
+      g.add(cyl(0.07,0.9,matLight,x,1.5,z,0,0,0));
+      g.add(box(0.18,0.14,0.18,matLight,x,1.3,z,0,0,0,1,1,1));
+    }
+  }
+}
+function buildJoint(g){
+  var x=12, z=2.35, ya=ARCH_RISE*(1-(x/24)*(x/24));
+  g.add(box(1.2,1.2,0.6,matArch,x,ya,z,0,0,0,1,1,1));
+  g.add(cyl(0.07, ya-0.9, matCable,x,(ya+0.35)/2,z,0,0,0));
+  g.add(box(0.6,0.14,0.6,matBolt,x,ya+0.62,z,0,0,0,1,1,1));
+  for(var dx=-0.2;dx<=0.2;dx+=0.4)for(var dz=-0.2;dz<=0.2;dz+=0.4){
+    g.add(cyl(0.045,0.12,matBolt,x+dx,ya+0.68,z+dz,Math.PI/2,0,0));
+    g.add(cyl(0.045,0.14,matBolt,x+dx,0.4,z+dz,Math.PI/2,0,0));
+  }
+  g.add(box(0.62,0.16,0.62,matBolt,x,0.41,z,0,0,0,1,1,1));
+  g.add(box(1.4,0.5,0.5,matBeam,x,0.3,z,0,0,0,1,1,1));
+}
+
+buildAbutments(stageGroups[1]);
+buildBeams(stageGroups[2]);
+buildArches(stageGroups[3]);
+buildSuspenders(stageGroups[3]);
+buildDeck(stageGroups[4]);
+buildRailings(stageGroups[5]);
+buildJoint(stageGroups[5]);
+
+// ---------- состояние ----------
+var targetStage=5, curStage=[0,1,1,1,1,1];
+var view='hero', night=false, walkT=0;
+var camPos=new THREE.Vector3(45,22,38), camLook=new THREE.Vector3(0,4,0);
+var orbit={phi:0.62,theta:0.45,dist:52};
+var orbitActive=false, orbitStart={x:0,y:0};
+var raycaster=new THREE.Raycaster(), mouse=new THREE.Vector2();
+
+// ---------- API ----------
+window.ARQ={
+  stage:function(n){
+    n=Math.max(1,Math.min(5,Math.floor(n||0)));
+    if(n!==targetStage){targetStage=n; document.getElementById('stageVal').textContent=n;}
+  },
+  view:function(s){
+    if(s==='hero'||s==='joint'||s==='walk'){
+      view=s;
+      document.querySelectorAll('.btn').forEach(function(b){b.classList.toggle('active', b.dataset.view===s);});
+    }
+  },
+  night:function(b){ night=!!b; document.getElementById('night').checked=night; },
+  walk:function(t){ walkT=Math.max(0,Math.min(1,t||0)); view='walk';
+    document.querySelectorAll('.btn').forEach(function(b){b.classList.toggle('active', b.dataset.view==='walk');});
+  }
+};
+window.ARQ.stage(5); window.ARQ.view('hero'); window.ARQ.night(false);
+
+// ---------- управление ----------
+function onPointerDown(e){ if(view==='walk') return; orbitActive=true; orbitStart={x:e.clientX,y:e.clientY}; }
+function onPointerMove(e){
+  if(orbitActive){
+    var dx=e.clientX-orbitStart.x, dy=e.clientY-orbitStart.y;
+    orbit.theta+=dx*0.004; orbit.phi+=dy*0.004;
+    orbit.phi=Math.max(0.15,Math.min(1.5,orbit.phi));
+    orbitStart={x:e.clientX,y:e.clientY};
+  }
+}
+function onPointerUp(){ orbitActive=false; }
+function onWheel(e){
+  e.preventDefault();
+  orbit.dist*=Math.pow(1.002, -e.deltaY);
+  orbit.dist=Math.max(14,Math.min(140,orbit.dist));
+}
+function onClick(e){
+  if(view!=='walk') return;
+  var rect=renderer.domElement.getBoundingClientRect();
+  mouse.x=((e.clientX-rect.left)/rect.width)*2-1;
+  mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(mouse,camera);
+  var deck=new THREE.Mesh(new THREE.PlaneGeometry(48,4), new THREE.MeshBasicMaterial());
+  deck.position.y=DECK_Y; deck.rotation.x=-Math.PI/2;
+  var int=raycaster.intersectObject(deck)[0];
+  if(int){
+    var x=Math.max(-23,Math.min(23,int.point.x));
+    walkT=(x+24)/48;
+  }
+}
+window.addEventListener('pointerdown',onPointerDown);
+window.addEventListener('pointermove',onPointerMove);
+window.addEventListener('pointerup',onPointerUp);
+window.addEventListener('wheel',onWheel,{passive:false});
+window.addEventListener('click',onClick);
+window.addEventListener('resize',function(){
+  camera.aspect=window.innerWidth/window.innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+});
+document.getElementById('night').addEventListener('change',function(){ window.ARQ.night(this.checked); });
+
+// ---------- обновление ----------
+function update(dt){
+  for(var i=1;i<=5;i++){
+    var tgt = (i<=targetStage)?1:0;
+    curStage[i]+=(tgt-curStage[i])*dt*10;
+    var s=curStage[i];
+    stageGroups[i].visible = s>0.005;
+    stageGroups[i].scale.set(s,s,s);
+  }
+  var nl = night?0.05:1.1;
+  sun.intensity += (nl-sun.intensity)*dt*2;
+  amb.intensity += (night?0.15:0.35 - amb.intensity)*dt*2;
+  scene.fog.color.set( night?0x030507:0x080b11 );
+  texWater.offset.x += dt*0.08; texWater.offset.y += dt*0.04;
+
+  var desiredPos, desiredLook;
+  if(view==='walk'){
+    var x=-24+walkT*48;
+    desiredPos=new THREE.Vector3(x,1.55,0);
+    desiredLook=new THREE.Vector3((walkT<0.99)? x+5 : x-5, 1.55, 0);
+  } else if(view==='joint'){
+    desiredPos=new THREE.Vector3(jointPos.x+2.6, jointPos.y+2.2, jointPos.z+4.2);
+    desiredLook=jointPos.clone();
+  } else {
+    var p=new THREE.Vector3(
+      orbit.dist*Math.sin(orbit.phi)*Math.sin(orbit.theta),
+      orbit.dist*Math.cos(orbit.phi),
+      orbit.dist*Math.sin(orbit.phi)*Math.cos(orbit.theta)
+    );
+    p.add(new THREE.Vector3(0,4,0));
+    desiredPos=p;
+    desiredLook=new THREE.Vector3(0,4,0);
+  }
+  camPos.lerp(desiredPos, dt*8);
+  camLook.lerp(desiredLook, dt*8);
+  camera.position.copy(camPos);
+  camera.lookAt(camLook);
+}
+
+// ---------- цикл ----------
+var last=performance.now();
+function loop(){
+  var now=performance.now(); var dt=Math.min(0.05,(now-last)/1000); last=now;
+  update(dt);
+  renderer.render(scene,camera);
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

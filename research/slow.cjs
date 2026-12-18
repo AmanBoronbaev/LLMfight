@@ -1,0 +1,8 @@
+const fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright-core'),{pathToFileURL}=require('node:url');
+const original=fs.readFileSync('audit.cjs','utf8');
+const init=eval('('+original.slice(original.indexOf('const init=')+11,original.indexOf('async function sample')).trim().replace(/;$/,'')+')');
+(async()=>{let b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',headless:true,chromiumSandbox:true,args:['--enable-gpu','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--ozone-platform=x11','--disable-background-networking','--disable-extensions']});
+try{await Promise.all(['07','13'].map(async id=>{let page=await b.newPage({offline:true,viewport:{width:1440,height:900}});await page.addInitScript(init);await page.goto(pathToFileURL(path.resolve('entries',id,'index.html')).href,{timeout:65000});await page.waitForFunction(()=>window.__audit?.frames>0 && !!window.ARQ,undefined,{timeout:40000});
+let x=await page.evaluate(async()=>{let sleep=ms=>new Promise(r=>setTimeout(r,ms)),stages=[];
+function geo(){let n=0;window.__audit.scene.traverseVisible(o=>{if((o.isMesh||o.isLine||o.isPoints)&&o.material?.visible!==false)n+=o.count||1});return n}
+for(let n of [5,4,3,2,1,2,3,4,5]){const time=performance.now(); ARQ.stage(n);await sleep(1100);let shortCount=geo();await sleep(1900);stages.push({stage:n,shortCount,count:geo(),elapsed:Math.round(performance.now()-time)})}return stages});fs.writeFileSync('qa/'+id+'/extended.json',JSON.stringify(x,null,2));console.log(id,x.map(t=>t.shortCount),x.map(t=>t.count));await page.close()}))}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
